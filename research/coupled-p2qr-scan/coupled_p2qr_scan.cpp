@@ -20,12 +20,12 @@
 // evidence only.
 
 #include "class_table.h"
+#include "scan_args.h"
 
 #include <atomic>
 #include <cinttypes>
 #include <cmath>
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
 #include <mutex>
 #include <thread>
@@ -656,26 +656,27 @@ int main(int argc, char** argv) {
         } else if (std::strncmp(argv[i], "--dump=", 7) == 0) {
             // --dump=p,q,r,FORM
             dump_form = argv[i] + 7;
-            char* comma1 = std::strchr(const_cast<char*>(dump_form), ',');
-            char* comma2 = comma1 ? std::strchr(comma1 + 1, ',') : nullptr;
-            char* comma3 = comma2 ? std::strchr(comma2 + 1, ',') : nullptr;
+            const char* comma1 = std::strchr(dump_form, ',');
+            const char* comma2 = comma1 ? std::strchr(comma1 + 1, ',') : nullptr;
+            const char* comma3 = comma2 ? std::strchr(comma2 + 1, ',') : nullptr;
             if (!comma3) {
                 std::fprintf(stderr, "--dump expects p,q,r,FORM\n");
                 return 2;
             }
-            dump_p = static_cast<unsigned>(
-                std::strtoul(dump_form, nullptr, 10));
-            dump_q = static_cast<unsigned>(
-                std::strtoul(comma1 + 1, nullptr, 10));
-            dump_r = static_cast<unsigned>(
-                std::strtoul(comma2 + 1, nullptr, 10));
+            if (!parse_scan_number("--dump p", {dump_form, comma1}, dump_p) ||
+                !parse_scan_number("--dump q", {comma1 + 1, comma2}, dump_q) ||
+                !parse_scan_number("--dump r", {comma2 + 1, comma3}, dump_r)) {
+                return 2;
+            }
             dump_form = comma3 + 1;
         } else if (std::strncmp(argv[i], "--threads=", 10) == 0) {
-            opt.threads = static_cast<unsigned>(
-                std::strtoul(argv[i] + 10, nullptr, 10));
+            if (!parse_scan_number("--threads", argv[i] + 10, opt.threads)) {
+                return 2;
+            }
         } else if (std::strncmp(argv[i], "--primes=", 9) == 0) {
-            opt.prime_limit = static_cast<unsigned>(
-                std::strtoul(argv[i] + 9, nullptr, 10));
+            if (!parse_scan_number("--primes", argv[i] + 9, opt.prime_limit)) {
+                return 2;
+            }
         } else {
             std::fprintf(stderr, "unknown argument %s\n", argv[i]);
             return 2;

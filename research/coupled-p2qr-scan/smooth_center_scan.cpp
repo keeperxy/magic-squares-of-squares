@@ -15,13 +15,15 @@
 // All arithmetic is exact in unsigned __int128; offsets fit since
 // d <= e^2 <= B^2.
 
+#include "scan_args.h"
+
 #include <algorithm>
 #include <atomic>
 #include <cinttypes>
 #include <cmath>
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
+#include <deque>
 #include <mutex>
 #include <thread>
 #include <vector>
@@ -253,10 +255,13 @@ int main(int argc, char** argv) {
     unsigned threads = 0;
     for (int i = 1; i < argc; ++i) {
         if (std::strncmp(argv[i], "--bound=", 8) == 0) {
-            bound = std::strtoull(argv[i] + 8, nullptr, 10);
+            if (!parse_scan_number("--bound", argv[i] + 8, bound)) {
+                return 2;
+            }
         } else if (std::strncmp(argv[i], "--threads=", 10) == 0) {
-            threads = static_cast<unsigned>(
-                std::strtoul(argv[i] + 10, nullptr, 10));
+            if (!parse_scan_number("--threads", argv[i] + 10, threads)) {
+                return 2;
+            }
         } else {
             std::fprintf(stderr, "unknown argument %s\n", argv[i]);
             return 2;
@@ -275,11 +280,6 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "split primes <= %u: %zu\n", prime_limit,
                  primes.size());
 
-    // Parallelize over the smallest prime factor of e.
-    struct Shard {
-        std::size_t begin;
-        std::size_t end;
-    };
     unsigned nthreads = threads ? threads
                                 : std::thread::hardware_concurrency();
     if (nthreads == 0) {
@@ -290,31 +290,28 @@ int main(int argc, char** argv) {
     std::vector<std::thread> pool;
     // Work tasks fix the two smallest prime-power blocks; finer than
     // whole first-prime shards, which would serialize on p = 5.
+    // Store indices into the immutable prime table. Only workers need
+    // growable vectors, and the queue can grow without copying old tasks.
     struct Task {
         u128 e;
-        std::size_t next;  // next prime index for the DFS
-        std::vector<Gauss> gens;
-        std::vector<int> exponents;
+        std::size_t i, j;
+        int k, m;  // m == 0 for a single block
     };
-    std::vector<Task> tasks;
+    std::deque<Task> tasks;
     for (std::size_t i = 0; i < primes.size(); ++i) {
         u128 e1 = 1;
         int k = 0;
         while (e1 <= bound / primes[i].p) {
             e1 *= primes[i].p;
             ++k;
-            tasks.push_back({e1, i + 1, {{primes[i].a, primes[i].b}}, {k}});
+            tasks.push_back({e1, i, 0, k, 0});
             for (std::size_t j = i + 1; j < primes.size(); ++j) {
                 u128 e2 = e1;
                 int m = 0;
                 while (e2 <= bound / primes[j].p) {
                     e2 *= primes[j].p;
                     ++m;
-                    tasks.push_back(
-                        {e2, j + 1,
-                         {{primes[i].a, primes[i].b},
-                          {primes[j].a, primes[j].b}},
-                         {k, m}});
+                    tasks.push_back({e2, i, j, k, m});
                 }
             }
         }
@@ -324,19 +321,23 @@ int main(int argc, char** argv) {
     for (unsigned t = 0; t < nthreads; ++t) {
         pool.emplace_back([&]() {
             Counters local;
+            std::vector<Gauss> gens;
+            std::vector<int> exponents;
             while (true) {
                 std::size_t ti = next_task.fetch_add(1);
                 if (ti >= tasks.size()) {
                     break;
                 }
                 const Task& task = tasks[ti];
-                std::vector<Gauss> gens = task.gens;
-                std::vector<int> exponents = task.exponents;
-                if (task.gens.size() == 1) {
+                gens.assign(1, {primes[task.i].a, primes[task.i].b});
+                exponents.assign(1, task.k);
+                if (task.m == 0) {
                     // single-block task: pair tasks own everything deeper
                     test_center(task.e, gens, exponents, local);
                 } else {
-                    dfs(task.e, task.next, bound, primes, gens, exponents,
+                    gens.push_back({primes[task.j].a, primes[task.j].b});
+                    exponents.push_back(task.m);
+                    dfs(task.e, task.j + 1, bound, primes, gens, exponents,
                         local);
                 }
             }

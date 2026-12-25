@@ -34,6 +34,7 @@ import sympy as sp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from ledger_io import save_ledger  # noqa: E402
 from test_coupled_p2qr_scan import load_table_classes  # noqa: E402
 from torus_curve import T1, T2, T3, pattern_equations, plane_curve  # noqa: E402
 
@@ -143,7 +144,7 @@ def main() -> int:
         entry["seconds"] = round(time.time() - started, 1)
         entry["realizable_total"] = realizable_total
         ledger[form] = entry
-        LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+        save_ledger(LEDGER, ledger)
         print(f"recorded {form}: {realizable_total} realizable points")
     return 0
 

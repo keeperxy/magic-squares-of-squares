@@ -31,6 +31,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -39,6 +40,7 @@ import sympy as sp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from ledger_io import save_ledger  # noqa: E402
 from test_coupled_p2qr_scan import load_table_classes  # noqa: E402
 from torus_curve import T1, T2, plane_curve  # noqa: E402
 
@@ -73,19 +75,20 @@ def singular_genus(terms, timeout: int) -> int:
         'LIB "normal.lib";\n'
         'genus(i);\n'
     )
-    script_path = (
-        Path("/tmp") / f"genus_{abs(hash(tuple(map(tuple, terms)))) % 10**10}.sin"
-    )
-    script_path.write_text(script)
-    try:
+    with tempfile.TemporaryDirectory() as directory:
+        script_path = Path(directory) / "genus.sin"
+        script_path.write_text(script)
         proc = subprocess.run(
             ["Singular", str(script_path)],
             capture_output=True,
             text=True,
             timeout=timeout,
         )
-    finally:
-        script_path.unlink(missing_ok=True)
+    if proc.returncode:
+        raise RuntimeError(
+            f"Singular exited with status {proc.returncode}: "
+            f"{proc.stdout[-500:]} {proc.stderr[-300:]}"
+        )
     m = re.findall(r"^\s*(\d+)\s*$", proc.stdout, re.M)
     if not m:
         raise RuntimeError(
@@ -197,7 +200,7 @@ def main() -> int:
                 "components": info,
             }
         ledger[c["form"]] = {"role": c["role"], "tables": entry}
-        LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+        save_ledger(LEDGER, ledger)
         print(f"recorded {c['form']}", flush=True)
     print(f"ledger written to {LEDGER}")
     return 0

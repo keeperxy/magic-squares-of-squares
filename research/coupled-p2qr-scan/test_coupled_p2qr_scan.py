@@ -18,6 +18,7 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from itertools import combinations
 from pathlib import Path
@@ -35,8 +36,8 @@ from three_block_p2qr_signatures import classify_all  # noqa: E402
 SCANNER = HERE / "coupled_p2qr_scan.cpp"
 
 
-def build_scanner() -> Path:
-    binary = Path("/tmp/coupled_p2qr_scan_test")
+def build_scanner(directory: Path) -> Path:
+    binary = directory / "coupled_p2qr_scan_test"
     subprocess.run(
         [
             "clang++",
@@ -228,7 +229,8 @@ class CoupledP2QRScanTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.binary = build_scanner()
+        cls.build_dir = Path(cls.enterClassContext(tempfile.TemporaryDirectory()))
+        cls.binary = build_scanner(cls.build_dir)
 
     def test_class_table_matches_upstream_classifier(self) -> None:
         patterns: dict[str, tuple[int, int | None, int | None]] = {}
@@ -347,7 +349,7 @@ class CoupledP2QRScanTests(unittest.TestCase):
         # smooth_center_scan enumerates every center root whose split prime
         # factors are all at most sqrt(bound); the Python mirror rebuilds
         # S_e from Gaussian divisors and checks the same relation forms.
-        binary = Path("/tmp/smooth_center_scan_test")
+        binary = self.build_dir / "smooth_center_scan_test"
         subprocess.run(
             ["clang++", "-O2", "-std=c++20", "smooth_center_scan.cpp",
              "-o", str(binary)],

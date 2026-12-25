@@ -30,6 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from ledger_io import save_ledger  # noqa: E402
 from test_coupled_p2qr_scan import load_table_classes  # noqa: E402
 from torus_obstruction_l2 import scan_brute, scan_linear  # noqa: E402
 from l2_linearization import class_witness, minor_data  # noqa: E402
@@ -49,10 +50,6 @@ def load_existing() -> dict:
     return {"enumeration": {}, "minor_check": {}, "witnesses": {}}
 
 
-def save(ledger: dict) -> None:
-    OUT.write_text(json.dumps(ledger, indent=2) + "\n")
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--primes", type=str, default="7,11,13,17,19,29,31")
@@ -60,6 +57,7 @@ def main() -> int:
     primes = [int(p) for p in args.primes.split(",")]
     table = [c for c in load_table_classes() if not c["excluded"]]
     ledger = load_existing()
+    updated = False
     started = time.time()
     for l in primes:
         if str(l) in ledger["enumeration"]:
@@ -78,7 +76,8 @@ def main() -> int:
                 assert brute["min_common_v"] == linear["min_common_v"]
                 entry["brute_verified"] = True
             ledger["enumeration"][str(l)][c["form"]] = entry
-        save(ledger)
+        save_ledger(OUT, ledger)
+        updated = True
     if not ledger["minor_check"]:
         for c in table:
             minors, g, rank = minor_data(c["idx"])
@@ -88,7 +87,8 @@ def main() -> int:
                 "gcd": g,
                 "rank": rank,
             }
-        save(ledger)
+        save_ledger(OUT, ledger)
+        updated = True
     for l in WITNESS_PRIMES:
         if str(l) in ledger["witnesses"]:
             continue
@@ -101,9 +101,13 @@ def main() -> int:
                 "b": w["b"],
                 "pattern": w["pattern"],
             }
-        save(ledger)
+        save_ledger(OUT, ledger)
+        updated = True
+    if not updated and "seconds" in ledger:
+        print(f"already up to date: {OUT}")
+        return 0
     ledger["seconds"] = round(time.time() - started, 1)
-    save(ledger)
+    save_ledger(OUT, ledger)
     print(f"wrote {OUT}")
     return 0
 

@@ -14,6 +14,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -36,8 +37,8 @@ def classes() -> list[dict]:
     return [c for c in load_table_classes() if not c["excluded"]]
 
 
-def build_cpp() -> Path:
-    binary = Path("/tmp/torus_rigidity_l2_test")
+def build_cpp(directory: Path) -> Path:
+    binary = directory / "torus_rigidity_l2_test"
     compiler = os.environ.get("CXX", "clang++")
     subprocess.run(
         [compiler, "-O2", "-std=c++20", "torus_rigidity_l2.cpp",
@@ -85,8 +86,9 @@ class L2PathAgreement(unittest.TestCase):
                     )
 
     def test_cpp_matches_python_with_factor_eight(self) -> None:
-        binary = build_cpp()
-        cpp = run_cpp(binary, AGREEMENT_PRIMES)
+        with tempfile.TemporaryDirectory() as directory:
+            binary = build_cpp(Path(directory))
+            cpp = run_cpp(binary, AGREEMENT_PRIMES)
         for l in AGREEMENT_PRIMES:
             for c in classes():
                 with self.subTest(l=l, form=c["form"]):

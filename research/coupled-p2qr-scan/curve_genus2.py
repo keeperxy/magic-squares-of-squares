@@ -34,6 +34,7 @@ import sympy as sp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from ledger_io import save_ledger  # noqa: E402
 from test_coupled_p2qr_scan import load_table_classes  # noqa: E402
 from torus_curve import T1, T2, T3, pattern_equations  # noqa: E402
 from curve_genus import singular_genus  # noqa: E402
@@ -150,13 +151,13 @@ def main() -> int:
                     "partial": True,
                 }
                 ledger[c["form"]] = {"role": c["role"], "tables": entry}
-                LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+                save_ledger(LEDGER, ledger)
             entry["+".join(str(x) for x in want)] = {
                 "pattern": list(pat),
                 "components": info,
             }
             ledger[c["form"]] = {"role": c["role"], "tables": entry}
-            LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+            save_ledger(LEDGER, ledger)
         print(f"recorded {c['form']}", flush=True)
     print(f"ledger written to {LEDGER}")
     return 0
