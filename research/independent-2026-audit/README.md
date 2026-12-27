@@ -5,6 +5,13 @@ independent status check performed on 2026-08-20 before making any new mathemati
 claim, and narrows the next useful attack on the 3x3 magic square of distinct positive
 integer squares.
 
+The [2026-12-27 follow-up](lavault-and-prime-support.md) compares Lavault's
+finiteness theorem with the prime-support results and checks how Long's
+proposed exclusion maps to the 16 classes identified below. It links the
+[proof for all 134 classes](../laurent-certificates/) and the
+[width-six results](../width-six/). The rest of this page records the
+August audit.
+
 ## Bottom line
 
 No complete square and no global nonexistence proof was found in this pass.

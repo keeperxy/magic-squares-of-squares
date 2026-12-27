@@ -2,7 +2,8 @@
 
 ## Status
 
-Let a primitive centered magic square of squares have center root
+Let a \(3\times3\) magic square of nine distinct positive integer squares
+have globally coprime roots and center root
 
 \[
  e=p^2qr,
@@ -13,43 +14,54 @@ where `p,q,r` are distinct rational primes.  The block-generalization in
 three-block configuration whose local indices are all balanced or extreme.
 Consequently a survivor in this exponent pattern must have one genuinely
 intermediate `p`-index.  This note first classifies the signatures that
-remain after that reduction.  It then applies the exact corner-quotient and
+remain after that reduction.  It then applies the corner-quotient and
 edge-content bounds from [`block-balance.md`](block-balance.md)
 simultaneously to all exceptional rows.
 
-The orientation classifier gives `134` physical classes.  The universal
-exceptional-row filter excludes `58`; exact aligned quotients raise the
-total to `85`; safe two-row composite blocks raise it to `95`; the general
-common-factor height raises it to `104`; coupling every admissible column
-conjugation in the divisor comparisons raises it to `110`; factoring the
-even-level axis expressions raises it to `113`; a congruence refinement of
-the skew expressions raises it to `116`; discrete prime floors raise it to
-`117`; a complementary-axis descent raises it to `118`:
+The orientation classifier gives `134` physical classes.  Sections 3--12
+explain the reduction implemented by [the monomial filter](p2qr_monomial_filter.py).
+The cumulative exclusions are `58, 85, 95, 104, 110, 113, 116, 117, 118`.
 
 \[
  \boxed{134=118+16,\qquad
- 16\text{ necessary weighted switching classes remain}.}
+ 16\text{ classes pass the implemented filter}.}
 \]
 
-The number `16` is exact relative to the inequalities proved here.  No
-remaining class is asserted to be arithmetically realizable.
+Section 13 gives three further deductions for actual primes.  They
+exclude the four `ECE`, two `EFC` and two `EEE` classes on that list.
+The [downstream table](../coupled-p2qr-scan/class_table.h) keeps the
+original 16 labels.  Passing a filter does not establish realizability.
+
+The [2026-12 follow-up](../independent-2026-audit/lavault-and-prime-support.md)
+compares these classes with Long's independent reduction and proposed
+exclusion.  [Christopher D. Long's audit][audit] identified the balanced
+valuation issue in the original proof.  Section 3 uses the corrected
+valuation.  Section 14 gives a shorter way to verify the same list.
+
+[audit]: https://github.com/long-mathematics/magic-square-of-squares/blob/01c62e5f24f399e4736a58a921f142bb3e7bd4d3/audits/schwarz-p2qr.md
 
 ## 1. Exact weighted local data
 
-Every center prime is congruent to `1` modulo `4`.  At least three of the
-four offsets are local units at each prime.  The exponent-one rows therefore
-have indices in `{-1,0,1}`: they are either extreme at all four columns, or
-have one balanced column and three extreme columns.
+Sections 1--4 of [block balance](block-balance.md) give the four distinct
+positive offsets \(a,b,a+b,|a-b|\), one Gaussian encoding of norm \(e^2\)
+per offset, and the local indices \(j_{s,c}\).  Every center prime is
+congruent to `1` modulo `4`.  At least three of the four offsets are local
+units at each prime.  The exponent-one rows have indices in `{-1,0,1}`.
+They are either extreme at all four columns or have one balanced column
+and three extreme columns.
 
-For the squared-prime row, the all-balanced/extreme alternative is already
-excluded.  Its unique nonunit column must therefore have index `+1` or `-1`;
-the other three columns have extreme index `+2` or `-2`.  Mark the
+If the squared-prime row also had only balanced or extreme indices,
+the whole matrix would satisfy (132) of
+[the three-block theorem](three-block-squarefree.md) with weights
+\((2,1,1)\), contrary to (136).  This is where the proof needs the
+transfer to prime powers.  The unique nonunit in the \(p\)-row must
+therefore have index `+1` or `-1`.  The other three columns have
+extreme index `+2` or `-2`.  Mark the
 intermediate column by `I`.
 
-The block-balance theorem supplies a separate size restriction.  A block of
-exponent one or two cannot be at least as large as its coprime complement;
-equality is impossible here.  Every survivor counted below must therefore
-satisfy
+By (10) and (22) of [block balance](block-balance.md), a dominant
+block has exponent at least three.  Equality with the coprime
+complement is impossible.  Hence
 
 \[
  p^2<qr,\qquad q<p^2r,\qquad r<p^2q.               \tag{1}
@@ -73,9 +85,19 @@ nonzero/distinctness condition
  \qquad j_c\ne\mathord\pm j_d\quad(c\ne d).       \tag{2}
 \]
 
-Every three-column `111` or `211` relation must also have a frustrated
-orientation cycle.  The classifier applies that condition to each of the
-four column deletions.
+Indeed, after division by \(e^2\) the squared encodings are, up to sign,
+\(\prod_s(\pi_s/\bar\pi_s)^{2j_{s,c}}\).  A real one has all indices
+zero.  Equal absolute imaginary parts of two unit complex numbers imply
+equality up to sign and conjugation, which gives (2) by factorization.
+
+Every three-column relation must also be incoherent, meaning that no
+column conjugations can give a constant sign in each row after ignoring
+zeros.  This follows directly from (23) below, whose proof uses only
+distinctness and the offset relations.  In a coherent triple we could
+orient every nonzero index positively.  Then each exponent on the left
+of (23) would be nonnegative and the \(p\)-exponent at least two,
+forcing \(p^2< K_o\le3\).  This applies to every deletion since the
+intermediate incidence is nonzero.
 
 ## 2. Exact physical quotient
 
@@ -91,7 +113,11 @@ physical symmetry group used here is therefore
 
 together with independent row and column orientation switches.  Corners are
 never exchanged with edges, and the intermediate marker moves with its
-physical column.
+physical column.  A row switch exchanges the Gaussian primes over that
+base.  A column switch can be realized by \(z\mapsto i\bar z\), preserving
+\(\operatorname{Im}(z^2)\) and negating all indices.  The column signs
+in a signed offset relation are still free when lifting a matrix.
+Swapping the edge roles amounts to reversing one signed corner.
 
 Write `F` when an exponent-one row has no balanced column, and write `C0`,
 `C1`, `E2`, or `E3` for its balanced corner or edge.  Up to (3), the marker
@@ -126,10 +152,25 @@ tests, before switching and pattern automorphisms.
 | `I2` | `E3,E3` | 384 | 2 |
 | **Total** |  | **14848** | **134** |
 
-All 22 marker/incidence orbits have at least one necessary signature.  The
-large residue is expected: the exceptional `p` incidence is nonzero, so it
-cannot collide projectively with any of the three magnitude-`2` incidences,
-and its marked position reduces the available physical automorphisms.
+Here is a direct enumeration of the table.
+
+1. Choose one of four marker positions and one of five choices (no
+   exception or a column) for each other row.  Minimize this triple
+   under (3), ordering `F` before columns 0 through 3.
+2. Use column switches to make every \(p\)-index negative.  Make the
+   first nonzero entry in each other row negative by a row switch.
+   The only ambiguity in the switches is simultaneous reversal of all
+   rows and columns, which acts trivially.  Thus each normalized matrix
+   counts \(2^{3+4-1}=64\) times in the raw column.
+3. Enumerate the remaining at most six signs.  Discard equal columns
+   (opposites are impossible) and discard a matrix if, on any deletion,
+   neither of the last two rows contains both signs.  The latter test
+   is exact because the first row fixes the relative column switches.
+4. For each permutation in (3) preserving the chosen triple, normalize
+   the signs again.  Keep the lexicographically least list of nonzero
+   bits in row order, writing `0` for negative and `1` for positive.
+   Restore `*` at each zero.  This gives the labels below and all
+   134 matrices in the downstream table.
 
 ## 3. Universal exceptional-row inequalities
 
@@ -142,17 +183,20 @@ has a balanced edge.  The exponent-one rows may always be interchanged.
 
 Let `s` be the base prime of a corner-exceptional block, let its block
 exponent be `k_s`, and let `M_s` be its coprime complement.  The index gap is
-one in every case here.  The exact corner quotient from
-[`block-balance.md`](block-balance.md) therefore satisfies
+one in every case here.  For the exceptional offset \(d_0\) put
+\(t_s=v_s(d_0)\).  By (1) and the calculation after (29) in
+[`block-balance.md`](block-balance.md), the corner quotient satisfies
 
 \[
- v_s(\nu_s)=4,
+ v_s(\nu_s)=2t_s\ge4,
  \qquad
  |\nu_s|s^{2k_s}<2M_s^2.                         \tag{4}
 \]
 
-The second inequality is the strict `211` height bound for the halved
-Gaussian relation.  Since `s^4` divides `nu_s`, (4) gives
+We have \(t_p=2\) at the intermediate index, whereas a balanced
+exception at \(q\) or \(r\) gives only \(t_s\ge2\).  The second
+inequality is the strict `211` height bound for the halved Gaussian
+relation.  Since \(s^4\mid\nu_s\), (4) gives
 
 \[
  \boxed{
@@ -180,8 +224,8 @@ Align their signs and, for every row `t`, put
 where `(k_p,k_q,k_r)=(2,1,1)`.  It is essential in (6) to use the actual
 intermediate magnitude `|j_(p,I)|=1`, not merely its sign.
 
-For the two equal-norm residual corner roots, let `delta` be the gcd of the
-Cartesian coordinates of their Gaussian product.  The exact content formula
+For the two equal-norm residual corner roots \(x,y\), let \(\delta\) be
+the gcd of the Cartesian coordinates of \(x\bar y\).  The content formula
 is
 
 \[
@@ -195,20 +239,24 @@ three displayed blocks.  Hence
  \delta=\prod_{t\ne s}t^{d_t}.                  \tag{7}
 \]
 
-The selected linear factor has the form `L=s^2 W`, and its norm satisfies
+For an exceptional edge \(d_0\), again put \(t_s=v_s(d_0)\ge2\).
+The selected linear factor in (24) of [block balance](block-balance.md)
+has the form \(L=s^{t_s}W\), with \(s\nmid N(W)\).  By (33) there,
 
 \[
  N(W)=2\delta z^2\quad\hbox{or}\quad4\delta z^2
  \qquad(z\in\mathbb Z\setminus\{0\}).
 \]
 
-Since `|L|<2M_s`, this gives the strict comparison
+Hence \(2s^4\delta\le 2s^{2t_s}\delta\le N(L)<4M_s^2\), giving
 
 \[
  \boxed{s^4\delta<2M_s^2.}                      \tag{8}
 \]
 
-Every edge-exceptional base also satisfies
+The full division matters for the Legendre symbol.  As \(s\nmid N(W)\)
+and \(2\) is a square modulo an edge-exceptional base, (31) of
+[block balance](block-balance.md) gives
 
 \[
  s\equiv1\pmod8,\qquad
@@ -217,8 +265,8 @@ Every edge-exceptional base also satisfies
  =\left(\frac{3\nu_s}{s}\right).               \tag{9}
 \]
 
-The congruences in (9) are retained as necessary filters; the class count
-below uses only (1), (5), and (8).
+Section 4 uses only (1), (5), and (8).  Section 11 also uses the
+first congruence in (9).
 
 ## 4. The exact monomial filter
 
@@ -246,14 +294,16 @@ Each strict comparison has the form `A dot ell < c`.  With
 Here is the exhaustive arithmetic comparison.  In the certificate column,
 `sum => (v;c)` means that the indicated nonnegative sum of bounds gives
 `v dot ell < c`.  Because every center prime is at least `5`, a
-row is contradictory as soon as
+nonempty sum with all \(v_s\ge0\) is contradictory as soon as
 
 \[
  5^{v_p+v_q+v_r}\ge2^c.                          \tag{10}
 \]
 
 An em dash means that these inequalities alone do not exclude that group.
-The edge-content triples are ordered as `(d_p,d_q,d_r)`.
+The edge-content triples are ordered as `(d_p,d_q,d_r)`.  In a bound
+for \(s\), the displayed \(d_s=2k_s\) records the alignment and is
+omitted from the product (7).
 
 | Role | Edge contents | Classes | Certificate | Result |
 | --- | --- | ---: | --- | --- |
@@ -315,14 +365,24 @@ After writing
  \qquad y\ge0,
 \]
 
-Farkas' lemma says that this
-cone contains every infeasibility certificate.  It is pointed, so its
-extreme rays suffice.  With only three output coordinates, an extreme ray
-has at most four positive multipliers.  The implementation enumerates every
+the system becomes \(Ay<b\) with \(b_i=c_i-(\log_2 5)\sum_s A_{i,s}\).
+It is infeasible exactly when (12) contains a nonzero \(\lambda\)
+with \(\lambda\cdot b\le0\).  Indeed, if infeasible, the cone
+\(\{Ay:y\ge0\}\) and the open convex set \(\{z:z<b\}\) are disjoint.
+A separating functional must be nonnegative on the cone and bounded
+above on the open set, so its coefficients satisfy (12).  The cone's
+infimum is zero and the open set's supremum is \(\lambda\cdot b\).
+Conversely such a functional contradicts strict feasibility, even if
+\(\lambda\cdot b=0\).  The multiplier cone is pointed, so its
+extreme rays suffice.  On the support of \(m\) positive multipliers an
+extreme ray needs \(m-1\) independent equalities among the three output
+coordinates.  Otherwise perturbing in the common nullspace gives a
+nontrivial decomposition into two feasible rays.  Thus \(m\le4\).
+The implementation enumerates every
 such support and its independent active output coordinates, computes the
 nullspaces over exact rational numbers, and checks (10) after clearing
-denominators to an integer comparison.  Thus `76` is not a cutoff artifact:
-it is the exact residue of (1), (5), and (8).
+denominators to an integer comparison.  Thus `76` is the exact residue
+of (1), (5), and (8) for real variables at least five.
 
 ## 5. Safe aligned-quotient comparisons
 
@@ -338,8 +398,10 @@ follows.
 
 Let `o` be the omitted column.  The relation is `111` when `o` is an edge
 and `211` when `o` is a corner.  Write `K_o=3` and `K_o=2`, respectively.
-If the aligned block is represented by the one-sided Gaussian integer
-\(\mathcal A\), its exact quotient is
+Represent the aligned block by the one-sided Gaussian integer
+\(\mathcal A\) whose norm is that block.  After removing
+\(\mathcal A^4\) from the signed sum, the residual sum \(H\)
+satisfies
 
 \[
  H=\bar{\mathcal A}^{4}n\quad(111),\qquad
@@ -378,26 +440,33 @@ The last row does not occur among the `134` frustrated signatures.  Indeed,
 the normalized `p` orientations are constant; together with an aligned row
 and the equal divisor pair, that retained relation would be coherent.
 
-There is also a divisor comparison.  Cancel the common factor of the
-divisor row in (13), then reduce modulo its conjugate.  If `beta` is the
-Gaussian prime above its underlying base prime `b`, the surviving two-term
-factor has one of the forms
+There is also a divisor comparison.  Write \(\beta\) for the prime
+above the divisor base \(b\) used by the two equally oriented extremes.
+All three terms of \(H\) contain \(\beta^2\), so the integer \(n\)
+in (13) is divisible by \(b^2\).  Reduce the **unhalved** relation
+modulo \(\bar\beta^2\).  The right side vanishes, as does the
+exceptional term, which contains both primes to at least the second
+power.  The common extreme power of \(\beta\) is invertible there.
+For the remaining base \(c=\gamma\bar\gamma\), cancel the common powers
+of \(\gamma,\bar\gamma\) in the two terms.  The powers left are
+\(\gamma^d,\bar\gamma^d\), where \(d=2|j'_{c,l}-j'_{c,r}|\) for the
+two retained extreme columns \(l,r\) of the divisor row.  This is
+positive by (2), since the aligned and divisor rows agree on that pair.
+Up to signs and conjugation we get
 
 \[
  \begin{array}{c|c}
  A_d&\bar\beta^2\mid\bar\gamma^d\mathbin\pm\gamma^d\\
  S_d&\bar\beta^2\mid2\bar\gamma^d\mathbin\pm\gamma^d
- \end{array}                                      \tag{15}
+ \end{array}.                                     \tag{15}
 \]
 
-up to conjugation and signs.  The family is `A` when the two retained
-coefficients have magnitudes `1,1`, and `S` when they have magnitudes `2,1`.
-This distinction is physical: for a corner omission the doubled retained
-corner can be the divisor exception, leaving an `A` rather than an `S`
-factor.  The level is `d=2` when the remaining exception lies in the pair
-and `d=4` when two opposite exponent-one extremes remain.  The same
-coordinate and simultaneous-square arguments as in Section 13 of
-[`three-block-squarefree.md`](three-block-squarefree.md) give
+The family is `A` when the two coefficients have magnitudes `1,1`, and
+`S` when they have magnitudes `2,1`.  For a corner omission the doubled
+corner can itself be the divisor exception, leaving an `A` factor.  In
+this section the remaining row has exponent one.  Thus \(d=2\) for
+an exception and an extreme, and \(d=4\) for opposite extremes.
+At every positive even level one has
 
 \[
  \boxed{
@@ -405,13 +474,15 @@ coordinate and simultaneous-square arguments as in Section 13 of
  S_d(b,c)\Longrightarrow b<c^{d/2}.}             \tag{16}
 \]
 
-If the remaining row were `p`, equal intermediate/extreme orientations
-would give level `2`, while opposite orientations would give level `6`;
-the corresponding bounds would be `A_2(b,p): b^2<p`,
-`S_2(b,p): b<p`, `A_6(b,p): b^2<p^3`, and
-`S_6(b,p): b<p^3`.  Exhaustion shows that none of these cases occurs, for
-the coherence reason above.  This is a useful check that the intermediate
-column has not accidentally been treated as a balanced incidence.
+Indeed, write \(\gamma^d=X+iY\).  Its two coordinates are nonzero by
+one-sided factorization and \(X^2+Y^2=c^d\).  In family `A` the expression
+in (15) is twice one coordinate up to a unit, so \(b^2\) divides that
+coordinate by conjugation.  In family `S` the norm is \(9X^2+Y^2\)
+or \(X^2+9Y^2\), divisible by \(b^2\).  If \(b\ge c^{d/2}\), the
+positive quotient would be less than 9 and congruent to 1 modulo 8,
+hence equal to 1.  This would make both the skew norm and \(X^2+Y^2\)
+squares, contrary to the simultaneous-square lemma in
+[Section 4 of the hourglass note](hourglass-sunit.md).
 
 There are exactly `86` safe comparisons in `70` of the `134` classes.  Add
 their quotient heights and (16) to the bounds of Section 4.  Since the
@@ -509,7 +580,7 @@ is the exact residue through the two-row composite stage.
 
 ## 7. The general common-factor height
 
-The preceding aligned and composite bounds are special cases of a direct
+The preceding aligned and composite height bounds follow from a direct
 common-factor calculation that does not require an extreme row.  Fix one
 deletion, order its retained columns as `c0<c1<c2`, and independently
 conjugate their Gaussian encodings.  Modulo simultaneous conjugation there
@@ -534,29 +605,19 @@ Their common minima over the retained triple are
  b_s=\min_c(2k_s-2j'_{s,c}).                    \tag{22}
 \]
 
-Let
+Form the signed sum of the three squared encodings, halving it in
+type `211`.  Its imaginary part vanishes by the offset relation.
+Halving is integral since each square is \(1\) modulo \(2\mathbb Z[i]\)
+and the coefficients sum to an even integer.  As in Sections 6--7 of
+[block balance](block-balance.md), the sum is nonzero and has absolute
+value strictly below \(K_o e^2\).  This argument uses only the common
+modulus \(e^2\), distinct absolute projections and the two coefficient
+patterns.  Its valuations above \(s\) are at least \(a_s,b_s\), since
+all center primes are odd.  As a rational integer it has equal valuations
+at both primes, hence is divisible by \(s^{\max(a_s,b_s)}\).  Thus
 
 \[
- D=\prod_s s^{\min(a_s,b_s)}
-\]
-
-be the rational part of the common Gaussian divisor, and let `Pi` be its
-remaining one-sided part.  Then
-
-\[
- N(\Pi)=\prod_s s^{|a_s-b_s|}.
-\]
-
-After cancelling the common divisor, the offset relation has
-\(\operatorname{Im}(\Pi H)=0\).  The same cube-root and equality arguments
-as before give \(H\ne0\); rationality forces \(\bar\Pi\mid H\).  In type
-`211`, all three residual terms are congruent modulo `2`, so \(H/2\) is
-integral and the identical
-argument applies after halving.  Comparing the forced divisor with the
-strict height gives
-
-\[
- D N(\Pi)<K_o e^2.
+ \prod_s s^{\max(a_s,b_s)}<K_o e^2.
 \]
 
 Equivalently, the exact monomial inequality for this sign pattern is
@@ -599,7 +660,7 @@ breakdown is
 \end{array}                                      \tag{24}
 \]
 
-Therefore the complete proved filter in this note leaves
+The filter through the common-factor stage leaves
 
 \[
  \boxed{134=104+30.}                             \tag{25}
@@ -638,15 +699,9 @@ without treating `I` as balanced:
 | `p`, `I` plus oppositely oriented extreme | `6` |
 | `p`, opposite extremes | `8` |
 
-Thus (15)--(16) apply with `d\in\{2,4,6,8\}`.  In particular, an
-opposite-extreme `p` pair is `A_8` or `S_8`, not level `4`; its axis bound
-is `b^2<p^4`.  For the skew family the coefficient magnitudes are `2,1`
-according to the actual doubled corner.  The simultaneous-square proof of
-`S_d` remains valid at levels `6` and `8`: write `\gamma^d` as the square of
-the primitive odd-norm Gaussian integer `\gamma^{d/2}`.  Its coordinates
-have the same odd/divisible-by-four parity used in (16).  An equal-monomial
-skew pair would be an immediate coprime-support contradiction; none occurs
-in the classified forms.
+Thus (15)--(16) apply with \(d\in\{2,4,6,8\}\).  In particular,
+opposite \(p\)-extremes give level 8 with axis bound \(b^2<p^4\).
+The coefficient magnitudes are determined by the actual doubled corner.
 
 The local-exponent enumerator finds exactly `300` distinct safe events in
 `114` of the `134` classes.  It adds both the rational-content quotient
@@ -735,19 +790,34 @@ impossible.  The remaining role breakdown is
 \end{array}                                      \tag{30}
 \]
 
-Hence the exact weighted residue through all bounds proved here is
+Hence the residue through the axis bounds (29) is
 
 \[
  \boxed{134=113+21.}                             \tag{31}
 \]
 
-For level `6` one may factor the original coordinate still further.  If
-`gamma=x+iy`, its real coordinate has factors
-`(x-y)(x+y)(x^2-4xy+y^2)(x^2+4xy+y^2)`, while its imaginary coordinate has
-factors `2xy(x^2-3y^2)(3x^2-y^2)`.  A center divisor prime cannot meet two
-of these factors: the only possible odd common prime is `3`, whereas every
-center prime is `1 modulo 4`.  This gives the valid refinement
-`A_6(b,c) => b^2<3c`, but it excludes no additional class in the exact cone.
+For level `6` one may factor the coordinates further.  Put
+\(\gamma=x+iy\), so \(x^2+y^2=c\) and \(\gcd(x,y)=1\).  Then
+\[
+\begin{aligned}
+ \operatorname{Re}(\gamma^6)
+   &=(x-y)(x+y)(x^2-4xy+y^2)(x^2+4xy+y^2),\\
+ \operatorname{Im}(\gamma^6)
+   &=2xy(x^2-3y^2)(3x^2-y^2).
+\end{aligned}
+\]
+No prime \(b\ge5\) divides two factors in either line.  In the first,
+substitute \(x=\pm y\) modulo \(b\) for the linear factors, and
+subtract the quadratics to obtain \(8xy\).  In the second, a zero
+coordinate leaves both quadratics nonzero, and the two quadratics
+together would force \(8x^2=8y^2=0\) modulo \(b\).
+Thus \(b^2\) must divide a single factor.  Each factor has absolute
+value below \(3c\), since \(xy\ne0\) and \(4|xy|<2c\).  We obtain
+\[
+ A_6(b,c)\ \Longrightarrow\ b^2<3c.
+\]
+This extra refinement is outside the implemented cone.  It becomes
+effective in combination with the skew bounds, as shown in Section 13.
 
 ## 10. A congruence gap for the skew expressions
 
@@ -826,9 +896,15 @@ The only square of an admissible split divisor prime in this list is
 `17^2`, whose quotient is `433`; none yields one of the four candidates.
 Thus `t>=241` at every level.
 
-The level records more information.  If a split prime `lambda` occurs to
-odd valuation in `t`, reduction at one of the Gaussian primes above
-`lambda` shows that one of `+2,-2` is a `d`-th power modulo `lambda`.
+The level records more information.  If a split prime \(\lambda\)
+occurs to odd valuation in \(t\), a Gaussian prime over \(\lambda\)
+divides \(K\).  It cannot divide either \(\gamma\) or \(\bar\gamma\),
+since these are coprime and both coefficients are units there.  Thus
+one of \(+2,-2\) is a \(d\)-th power modulo \(\lambda\).  To reproduce
+the lists below, run through \(t=1,9,17,\ldots\) below the stated
+bound, applying the preceding sieves and checking at each such prime
+whether either sign raised to \((\lambda-1)/\gcd(d,\lambda-1)\) gives 1
+modulo \(\lambda\).
 For `d=6`, the preceding sieves together with this sixth-power condition
 leave only `369` in the interval from `241` through `432`.  At the inert
 prime `11`, however, the norm-one group has order `12`, so its sixth power
@@ -901,8 +977,8 @@ Thus the exact weighted residue is
 The continuous logarithmic cone can also use two elementary congruence
 floors.  Section 3 already records that every edge-exceptional base is
 `1 modulo 8`, hence at least `17`.  A skew comparison supplies another
-floor even when its divisor row is all-extreme or corner-exceptional.
-Reducing (15) modulo the Gaussian prime above `b` gives
+floor even when its divisor row is corner-exceptional.  Reducing (15)
+in the residue field \(\mathbb Z[i]/(\bar\beta)\cong\mathbb F_b\) gives
 
 \[
  \left(\frac\gamma{\bar\gamma}\right)^d
@@ -934,13 +1010,29 @@ gives `r^2<1024`.  The final role breakdown is
 \end{array}                                      \tag{36}
 \]
 
-Accounting also for distinctness of `p,q,r` against the exact allowed prime
-sets and all six size orderings does not exclude another class.  The final
-residue in this note is
+These are lower bounds on real variables.  The algorithm does not impose
+membership in a discrete set of primes.  At this stage
 
 \[
  \boxed{134=117+17.}                             \tag{37}
 \]
+
+The following table supplies witnesses for all 17 continuous systems.
+Each pair of last rows has the indicated prefix ending in `0000/`.
+Within a row of the table, substitute the same positive real triple into
+the monomial inequalities through (35), using only the indicated floors
+for congruences.  The triples certify feasibility of these inequalities
+alone.  In particular the `ECE` triple does not consist of split primes.
+
+| Prefix | Last two rows | Roles | \((p,q,r)\) |
+| --- | --- | --- | --- |
+| `I0:0000/` | `0011/0101`, `0101/0110` | CFF | \((73,5413,5737)\) |
+| `I2:0000/` | `*001/01*1`, `*001/010*`, `*011/01*1`, `*011/011*` | ECE | \((17,23,43)\) |
+| `I2:0000/` | `0011/01*0`, `0011/010*` | EFE | \((73,5413,5737)\) |
+| `I2:0000/` | `0011/0101`, `0101/0110` | EFF | \((73,5413,5737)\) |
+| `I2:0000/` | `01*0/01*1`, `01*0/011*`, `010*/011*` | EEE | \((97,113,89)\) |
+| `I2:0000/` | `0101/*001`, `0101/*011` | EFC | \((113,3001,37)\) |
+| `I2:0000/` | `0101/00*1`, `0101/01*0` | EFE | \((89,8009,73)\) |
 
 ## 12. Complementary level-eight axes
 
@@ -950,13 +1042,22 @@ One of the `17` classes left by the separate inequalities has canonical form
 I2:0000/01*0/011*
 ```
 
-All three exceptional columns are edges.  Its two coupled comparisons are
-`A_8(r,p)` after omitting column `2` and `A_8(q,p)` after omitting column
-`3`.  For either physical assignment of the sum and difference edges, the
-corner coefficients in one relation have equal effective signs and those in
-the other have opposite signs.  Thus one divisor sees the real coordinate
-of the same Gaussian power and the other sees its imaginary coordinate;
-swapping the physical edges merely exchanges `q` and `r`.
+Here the exceptions of \(q,r\) are on different edges.  To see the
+relative signs in both comparisons at once, choose the primes over
+\(p,q,r\) so the corner squares are \(ZD,Z\bar D\), up to signs,
+where \(Z=\pi^8\) and \(D=\rho^4\sigma^4\).  This follows from the
+first two columns, and works for all three `EEE` rows in Section 11.
+Taking the sum and difference of the two projections shows that the
+edge magnitudes in either order are
+\[
+ 2|\operatorname{Re} Z\operatorname{Im} D|,\qquad
+ 2|\operatorname{Im} Z\operatorname{Re} D|.
+\]
+Neither coordinate of \(D\) is divisible by \(q\) or \(r\).  For
+example, modulo \(\rho\) only \(\bar D\) survives in \(D\pm\bar D\).
+As each exceptional offset is divisible by the square of its base,
+one of \(q^2,r^2\) divides \(\operatorname{Re} Z\) and the other
+divides \(\operatorname{Im} Z\).
 
 Call the imaginary-coordinate divisor `s` and the real-coordinate divisor
 `t`.  Write
@@ -975,44 +1076,28 @@ divisibilities give
 \]
 
 The factors in each product are coprime at the relevant divisor prime.
-Consequently `s^2` divides `A` or `B`, and hence `s<p`.  On the other hand,
-the dominant-block and exceptional-`p` bounds for this class are
+Consequently \(s^2\) divides \(A\) or \(B\), and \(t^2\) divides one of
+\(A\pm B\).  We can finish with the short coordinate argument in
+[Long's audit][audit].  Use the exceptional-\(p\) bound (8) and the
+strict size bound on \(A\pm B\).
 
 \[
- p^2<st,\qquad p^4<2s^2t^2.                     \tag{40}
+ p^4<2s^2t^2,\qquad t^2<\sqrt2\,p^2.            \tag{40}
 \]
 
-The first inequality forces `t>p`.  Since `t^2 | A-B` or `t^2 | A+B`,
-while \(0<|A\mathbin\pm B|<\sqrt2p^2\) and `t^2>p^2`, the quotient must be
-`1`.  Squaring therefore gives
+Thus \(s^2>p^2/(2\sqrt2)\).  Whichever of \(A,B\) is divisible
+by \(s^2\), the absolute quotient is a positive integer less than
+\(2\sqrt2<3\).  It cannot come from \(B\), since \(4\mid B\) and
+\(s\) is odd.  For \(A\) the quotient is odd, so it equals one.  Hence
 
 \[
- s^2\mid t^4-p^4=(t-p)(t+p)(t^2+p^2).
+ |A|=s^2,\qquad B^2+s^4=p^4.                    \tag{41}
 \]
 
-The three factors are pairwise coprime at `s`: their pairwise gcds divide
-`2p` or `2p^2`, and `s` is odd and distinct from `p,t`.  Moreover,
-`t^2<sqrt(2)p^2`, and (40) gives
-
-\[
- s^2>\frac{p^2}{2\sqrt2}>
- (1+2^{1/4})p>t+p,
-\]
-
-where the middle inequality uses `p>=17`.  Hence `s^2 | t^2+p^2`.  Put
-
-\[
- k=\frac{t^2+p^2}{s^2}
-   <2\frac{t^2}{p^2}
-       \left(\frac{t^2}{p^2}+1\right)
-   <4+2\sqrt2<7.                                \tag{41}
-\]
-
-Every exceptional base here is `1 modulo 8`, so
-`p^2=s^2=t^2=1 modulo 16` and therefore `k=2 modulo 16`.  The positive
-integer in (41) must be `k=2`.  But then
-`s^2=(t^2+p^2)/2>p^2`, contradicting `s<p`.  This excludes precisely the
-displayed `EEE` class.  The role breakdown becomes
+Since \(B\ne0\), this contradicts the elementary Fermat descent in
+[Section 2 of the two-block note](two-block-exponent-one.md).
+The implemented complementary-axis step removes this one `EEE` class,
+giving the following role breakdown.
 
 \[
 \begin{array}{c|rrrrrr}
@@ -1021,13 +1106,113 @@ displayed `EEE` class.  The role breakdown becomes
 \end{array}                                      \tag{42}
 \]
 
-Thus the final residue proved in this note is
+Thus the reduction used by the downstream calculations is
 
 \[
  \boxed{134=118+16.}                             \tag{43}
 \]
 
-## 13. Reproduction and boundary
+## 13. Further consequences for the 16 classes
+
+The distinction between the implemented inequalities and their arithmetic
+consequences matters in three places.  The following deductions leave
+the labels and counts of the original filter unchanged.
+
+### The four ECE classes
+
+In each of the four `ECE` forms the first two columns are
+\((-2,0,-1)\) and \((-2,-1,1)\).  Thus (6) gives `E_p(4,1,0)`
+and `E_r(0,1,2)`.  With the corner bound `C_q`, we have
+\[
+ p^4<2qr^2,\qquad q^3<\sqrt2\,p^2r,\qquad r^4<2p^4q.
+\]
+Square the first inequality and raise the second to the fourth power.
+Using the third in each result gives
+\[
+ p^4<8q^3,\qquad q^{11}<8p^{12}.
+\]
+Consequently \(p^{44}<8^{11}q^{33}<8^{14}p^{36}\), so
+\(p^8<8^{14}<41^8\).  The edge condition \(p\equiv1\pmod8\) forces
+\(p=17\).  Now
+\[
+ 21^3<17^4/8<q^3,\qquad q^{11}<8\cdot17^{12}<29^{11}.
+\]
+There is no prime \(q\equiv1\pmod4\) strictly between 21 and 29.
+This is why imposing exact prime membership goes further than the
+coordinate floors of Section 11.
+
+### The two EFC classes
+
+Both `EFC` forms have the comparisons \(A_6(r,p)\) and \(S_4(p,r)\).
+Align the \(q\)-row in each retained triple.  For \(A_6\), retain
+columns \(0,2,3\) in `I2:0000/0101/*001` and \(0,1,2\) in
+`I2:0000/0101/*011`.  The \(r\)-exception is at column 0 and the
+other two \(p\)-indices differ by three after alignment.  For \(S_4\),
+retain \(1,2,3\) in both forms.  The \(p\)-exception is at column 2
+and columns 1 and 3 have opposite \(r\)-indices with coefficients
+of magnitudes 2 and 1.
+
+Apply the additional factorization at the end of Section 9 together
+with (32).  These give
+\[
+ r^2<3p,\qquad 1201p^2<9r^4<81p^2,
+\]
+which is impossible.  In fact the bound \(t>81\) suffices here.
+The only candidate up to 81 after the elementary sieves of Section 10
+is 73, which forces the remaining base to be 5.  Neither level-four
+norm for that base has an admissible square divisor.
+
+### The two remaining EEE classes
+
+In `I2:0000/01*0/01*1` and `I2:0000/010*/011*` the \(q,r\)
+exceptions occur on the **same** edge.  By the corner calculation in
+Section 12 this forces \(q^2r^2\) into the same nonzero coordinate of
+\(\pi^8\).  Its absolute value is strictly less than \(p^4\), contrary
+to \(p^2<qr\) in (1).
+
+Thus of the 16 labels in (43), only two `CFF`, four `EFE` and two `EFF`
+remain after these deductions.  This statement concerns the three
+distinct primes in this note.  In particular the discrete argument for
+`ECE` does not apply unchanged to products of primes.
+
+## 14. Reproduction and boundary
+
+### A shorter verification of (43)
+
+Following [Long's audit][audit], one can check the original reduction
+with fewer inequalities.  Start from the enumeration in Section 2
+and the real floors \(p,q,r\ge5\).  Use the following steps cumulatively.
+
+| Bounds added | Classes left |
+| --- | ---: |
+| (5) and (8) | 92 |
+| All sixteen instances of (23) per class | 30 |
+| (29) for all coupled axis comparisons | 23 |
+| \(73b^2<9c^d\) for all coupled skew comparisons | 18 |
+| The coordinate floors of Section 11 | 17 |
+| The different-edge argument of Section 12 | 16 |
+
+For the weak skew bound, an integer \(t<73\) satisfying the conditions
+modulo 8 and at 3 in Section 10 could only be \(1,9,25,49\).
+The simultaneous-square obstruction excludes all four.  This route
+uses neither (1) nor the level-specific sieves in (32).
+
+For an exact elimination procedure, square each monomial inequality so
+its constant is rational.  Use strict lower bounds in the continuous
+calculation.  This is equivalent to weak floors, since any feasible
+point can be increased slightly in every coordinate while preserving
+the finitely many strict comparisons.  To eliminate a variable, keep
+all inequalities in which it has exponent zero.  Pair every positive
+exponent \(a\) with every negative exponent \(-b\), raising the
+respective inequalities to powers \(b\) and \(a\) and multiplying.
+The resulting comparisons say exactly that every lower endpoint is
+below every upper endpoint, so a value exists whenever they hold.
+An empty set of endpoints on one side imposes no condition.  After
+three eliminations only rational comparisons remain.  This also
+reproduces the counts in Sections 4--11 with their original bounds.
+The 17 labels before the last step are precisely those in Section 11.
+
+### Implemented filter
 
 Run
 
@@ -1045,17 +1230,15 @@ spanning-forest normal form.  It pins every row of the first table and the
 total `134`.
 
 The monomial filter restores the actual local-index magnitudes, computes all
-edge contents, enumerates the `86` safe quotient comparisons, `18`
-composite groupings, and `2144` general common-factor patterns, and
+edge contents and enumerates `86` safe quotient comparisons, `18`
+composite groupings, `2144` general common-factor patterns and
 `300` coupled divisor comparisons.  It enumerates each Farkas cone over
 exact rational numbers.  Its tests pin the `58/76`, `85/49`, `95/39`,
 `104/30`, `110/24`, `113/21`, `116/18`, `117/17`, and `118/16` stages,
-every role
-count, the intermediate `\pi^6` content, levels `6` and `8`, the corner/edge
+every role count, the intermediate `\pi^6` content, levels `6` and `8`, the corner/edge
 coefficient distinction, the factorized axis and sharpened skew bounds,
 the discrete prime floors, and the exact newly excluded form sets.
 
-The remaining `16` classes satisfy only necessary local, orientation, and
-monomial comparison conditions.  This note does not couple all four exact
-Gaussian quotient identities, impose the quadratic-character part of (9),
-or prove that any remaining class yields integer offsets or a magic square.
+The implementation stops at (43).  Section 13 is a separate arithmetic
+argument.  The [Laurent calculation](../laurent-certificates/) treats
+all 134 classes at every height without using these size filters.

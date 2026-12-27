@@ -1,0 +1,320 @@
+# Four full directions of the same parity
+
+**Proposed theorems and computer-assisted exclusions, 2026-12-27.**
+AI-generated research, unrefereed. This case is still open.
+
+For a primitive magic square of nine distinct positive squares
+with center $e^2$, suppose all Gaussian rows are full and exactly
+four directions of the same parity occur. A block comprises the
+prime powers in one direction. The common divisor and individual
+block results allow arbitrary multiplicities and any number of
+primes in a block.
+
+**All heights.** Form one Gaussian integer $\alpha_i$ of norm $B_i$
+from each block, with the orientations specified below. Define
+$$
+ K_i=\Re(\alpha_i^{16}),\qquad
+ d_3(k)=\prod_{q\equiv5,7\bmod12}q^{v_q(k)}
+$$
+over primes $q$. Then the four $d_3(K_i)$ must be **identical,
+including all exponents**. In fact, if $L$ is the product of the
+four outer progression gcds, any three of the $K_i$ have gcd $L$,
+and $d_3(K_i)=d_3(L)$. For the proof, a signed refinement and a
+general restriction modulo 3, see [the common divisor theorem](common-parts.md).
+In particular $e\equiv1\bmod3$.
+
+**Four prime divisors.** At least one outer progression gcd has
+a prime to odd order. In particular $L>1$. More precisely, if the
+product of the two outer gcds for step $b$ is a square, the product
+of the two blocks with $s_c=s_d$ exceeds **10000 times** the product
+of the other two. Exchanging the axes inverts this ratio. With a
+square product on at least one axis the number of grids up to
+$e\le M$ is at most $M^{3/13+o(1)}$. See
+[the axial argument and its certificate](axial-gap.md) for precise
+hypotheses, the stronger count and extensions to composite blocks.
+
+**Small individual blocks.** At most **one** block can be below
+10000. It must be one of
+~~~
+1217   2113   2593   3089   4993   5809   6649   7529   8473
+~~~
+and it forces $L=|K_i|$. If $e$ has exactly four prime divisors,
+the only possible prime powers $p^k\parallel e$ below 10000 are
+~~~
+1217   2113   2593   3089   4993   7529
+~~~
+All six are primes. These lists are necessary conditions. No block
+on either list is known here to have a completion.
+
+This improves the [previous nineteen blocks](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions)
+by comparing their individual divisors with the same four gcds.
+The local calculation in §3 forces nineteen distinct values of $L$.
+A separate character argument excludes 1249. For the other nine
+exclusions we use two additional elliptic curves, each with a
+rank-two subgroup when the signed value of $L$ agrees with $K_i$
+modulo squares.
+
+## 1. Orientation
+
+Use the [signed convention](common-parts.md#1-statement) with
+$Z_j$ and $W_j=Z_j^2$, in slot order $(a,b,c,d)=(a,b,a+b,a-b)$.
+Interchange $a,b$ if necessary. This reverses $d$ and hence
+switches parity. Orient each row to start with a plus sign. The
+ordered list of rows can now be taken to be
+$$
+ (+,+,+,+),\quad (+,+,-,-),\quad (+,-,+,-),\quad (+,-,-,+).
+$$
+For each block take the product $\alpha_i$ of the Gaussian prime
+powers oriented to give its row $s_i$. Rotate to odd real part
+and write $\beta_i=\alpha_i/\bar\alpha_i$. Equivalently,
+$$
+ Z_j=\prod_i\beta_i^{s_{ij}},\qquad
+ U_i=\prod_j Z_j^{s_{ij}}=\beta_i^4=\alpha_i^8/B_i^4,\qquad
+ H_i=\Re U_i^2=K_i/B_i^8 .
+$$
+Here orthogonality gives the middle equality. These are precisely
+the four vertex products of the common divisor theorem. In
+particular its two separate factors are
+$\Re\alpha_i^8\pm\Im\alpha_i^8$. Its formula (7) shows that the
+ordered pair of $d_3$ values on these factors is identical within
+each pair of rows with the same sign at $b$.
+
+The [oriented quartic rule](../four-prime-endpoints/quartic.md)
+gives $8\mid\Im\alpha_i$ and $B_i\equiv1\bmod8$. For any one
+block being tested we may take $\alpha_i$ with both coordinates
+positive, since a unit sign does not matter and conjugating every
+parameter negates all the offsets. This last operation permutes
+the outer progressions and preserves $L$.
+
+## 2. Two separate squares on an aligned pair
+
+Write $\ell=(-1)^{(L-1)/2}L$, so $\ell\equiv1\bmod4$. Choose
+either of the two aligned pairs of rows, i.e. those agreeing on
+$a,b$ and disagreeing on $c,d$. Denote their ordered vertex
+products by $U,V$, their block products by $B,B'$, and put
+$$
+ X=\Re(UV),\qquad Y+\mathrm i h=U/V.
+$$
+We claim that
+$$
+ \boxed{\quad (X+h/2)/\ell,\quad (X-h/2)/\ell
+            \text{ are rational squares.}\quad}
+ \tag{1}
+$$
+
+The [aligned determinant](common-parts.md#2-denominators-and-a-norm-identity)
+makes their product a square. Let $N=(BB')^4$. Both
+$N(X\pm h/2)$ are integers congruent to 1 modulo 4 by the
+normalizations at 2. At any prime of $N$ the numerator $NX$ is a
+unit since $UV$ has a pole of full order in one split component.
+At a center prime outside $N$, simultaneous vanishing of the two
+integers would give $X=0$, $Y=\pm1$ in the residue field and
+contradict fullness by the second pair equation (5) in the linked
+proof. Away from the center, the same equations show that simultaneous
+vanishing at an odd prime occurs precisely at a prime of $L$.
+
+At $q^v\parallel L$, use the expansion in
+[the common divisor proof](common-parts.md#3-where-the-common-factors-occur).
+The corner product $UV=W_a^{s_a}W_b^{s_b}$ has real part of order
+at least $v$, and $U/V=W_c^{s_c}W_d^{s_d}$ has imaginary part of
+order at least $v$. Both orders exceeding $v$ would give
+$r_m=0$ and $r_l=\pm r_n$ in that proof, contrary to its conic
+$2r_m^2=r_l^2+r_n^2$ with the three coordinates not all zero.
+Hence the two integer factors have gcd exactly $L$. Dividing them
+by $\ell$ gives coprime integers with square product, both
+$1\bmod4$, and therefore both positive squares. This proves (1).
+
+## 3. Recovering the outer product from one small block
+
+The [local certificate](common_parts.py) takes the nineteen
+possibilities from the [earlier calculation](../four-prime-endpoints/quartic.md#6-several-primes-per-direction).
+For each $B$ its Gaussian orientation is determined up to a unit
+and conjugation. For the two-prime products this uses $8\mid\Im\alpha$.
+The certificate verifies the complete factorizations of $|K|$.
+Every one is squarefree. For primality it factors $q-1$ by trial
+division and exhibits an element of order $q-1$ modulo $q$.
+
+Initially $L\mid K$ and $d_3(L)=d_3(K)$. For each of the four rows
+we retain possible $\ell$ by the following rule at the primes
+$$
+ 5,\ 11,\ 13,\ 17,\ 19,\ 41,\ 43,\ 73,\ 89.
+$$
+None divides the center. For split primes this is checked by the
+[ordinary local filter](../four-prime-endpoints/quartic.md#6-several-primes-per-direction).
+Also none divides $K$ in these nineteen examples.
+
+For such a prime $q$, enumerate all norm-one $Z=r+\mathrm i t$
+modulo $q$, working in the split algebra when appropriate. The
+group order is $n=q-(-1/q)$. All four $Z_j^{n/2}$ coincide, since
+they are products of the same four $\beta_i^{n/2}=\pm1$. Within
+each class of this sign, group the corresponding $W_j=Z_j^2$ by
+their imaginary parts. Take all four-tuples satisfying the two
+offset equations and the specified value
+$$
+ T_s=\prod_j W_j^{s_j}=\alpha^{16}/B^8
+$$
+for the row being tested. The corner and edge pairs give $X,h$
+as in §2. At least one of $X\pm h/2$ is nonzero modulo $q$ since
+$q\nmid L$. By (1) its character must be $(\ell/q)$. The certificate
+uses just the first nonzero value and keeps every character so
+obtained.
+
+In each case and each row only $\ell=K$ survives. Since the nineteen
+$K$ are distinct, no two of the blocks can occur together. In
+comparison the $d_3$ parts alone separate every pair except
+1249 and 5569, for which these parts are both one.
+
+### The exclusion for 1249
+
+Suppose $p=B=1249$. Its $|K|$ has prime factors
+$191,7352355649,3142099616639$, all quadratic residues at $p$.
+Thus every outer progression gcd is a quadratic residue at $p$.
+
+Use integral offsets $A=e^2a$, $B_0=e^2b$, $C=A+B_0$, $D=A-B_0$.
+All are nonzero fourth powers modulo $p$. In fact $2e^2R_j$
+at $p$ is the fourth power of the surviving one of a Gaussian
+parameter and its conjugate, and equals $\pm2\mathrm i e^2D_j$.
+Here $-1,2,\mathrm i$ are fourth powers. Moreover $AB_0CD$
+is an eighth power. In the product of the four surviving parameters,
+the chosen factor over $p$ occurs four times and each other block
+occurs twice in each orientation by orthogonality. Unit factors
+can be omitted in their fourth powers. The four signs have product
+one and $2^4$ is an eighth power. Consequently $t=B_0/A$ has
+$t,1+t,1-t$ nonzero fourth powers and $t(1-t^2)$ an eighth power.
+
+For integer roots $u,v,w\equiv1\bmod4$ in an outer progression
+with midpoint $v^2$ and gcd $G$, the integer
+$(2v+u+w)/4$ has square class $\pm G$. Indeed put
+$z=(u+w)/2$, $z'=(u-w)/2$. Then $v^2=z^2+z'^2$,
+$\gcd(v,z)=G$ and the two integers $(v\pm z)/2$ have gcd $G$
+and product $(z'/2)^2$. This is the
+[progression square-class calculation][progressions].
+
+Apply it to the line with midpoint $e^2+A$. Modulo $p$, its
+signed middle root is a square because $A$ is a fourth power.
+The endpoint ratios $r,s$ to the middle root satisfy
+$r^2=1+t,s^2=1-t$. Thus $2+r+s$ must be a square and cannot
+vanish, since $r^2+s^2=2$ and $t\ne0$. At the line about
+$e^2+B_0$ the same test applies to $1/t$. The certificate finds
+18 initial slopes and none passing both tests, allowing all signs.
+
+## 4. Two elliptic curves on a single block
+
+Suppose only that $\ell/K$ is a rational square for the selected
+block. This includes the conclusion of §3. Write
+$$
+ n=B^4,\qquad x+\mathrm i y=\alpha^4,\qquad
+ A+\mathrm i b=\alpha^8,\qquad
+ U=(A+\mathrm i b)/n,\qquad K=A^2-b^2 .
+$$
+Here $b$ is a coordinate, distinct from the offset in §1.
+For each sign $\sigma=\pm1$ put
+$$
+ C=3n-2(A-\sigma b),\qquad D=5n^2+8\sigma Ab,
+ \qquad E_\sigma:\quad Y^2=X(X^2-4K^2D).
+$$
+There are marked points $P,Q$ with
+$$
+ \begin{aligned}
+ X_P&=-4K^2/n,& Y_P/X_P&=-(4Ab+\sigma n^2)/\sqrt n,\\
+ X_Q&=-4KCx^2/(x+\sigma y)^2,&
+ Y_Q/X_Q&=K\sqrt n/(x(x+\sigma y)).
+ \end{aligned}
+ \tag{2}
+$$
+Indeed $X-4K^2D/X$ equals the square of the stated ratio in each
+case, using $A=x^2-y^2$, $b=2xy$, $n=x^2+y^2$.
+All denominators are nonzero since $\alpha$ has nontrivial
+Gaussian valuations and $n$ is odd.
+
+**Obstruction.** For either curve, let $T=(0,0)$ and
+$H=\langle P,Q,T\rangle$. The two marked points are independent
+modulo torsion. For every prime $p\mid B$, a proper grid requires
+rank at least three, or rank two with
+$$
+ \gcd([E_\sigma(\mathbb Q):H],\#E_\sigma(\mathbb F_p))>1.
+ \tag{3}
+$$
+In the latter case the common divisor is odd.
+
+**Proof.** By (1), with $V$ the other aligned vertex, the Gaussian
+number
+$$
+ 2K\big((2A+\sigma b)+\mathrm i(2b+\sigma A)\big)V
+        =r^2+\mathrm i t
+$$
+has rational $r,t$. Its real part is
+$4Kn(X+\sigma h/2)$ in the notation of §2. Its norm is $4K^2D$.
+Since $D\equiv5\bmod8$ this norm is nonsquare, so $r\ne0$. Therefore
+$$
+ R=(-r^2,rt)\in E_\sigma(\mathbb Q).
+$$
+Its abscissa has square class $-1$ and is integral at $p$ because
+$V$ has denominator coprime to $B$.
+
+Under the [abscissa homomorphism](../four-prime-endpoints/README.md#4-independence-for-every-rational-circle-parameter)
+the classes of $P,Q,T$ are $-1,-KC,-D$ respectively. These
+are independent. Indeed $K\equiv C\equiv1\bmod8$ and
+$D\equiv5\bmod8$. Also $C$ is positive and nonsquare by
+[the signed-coordinate lemma](../four-prime-endpoints/signed.md#3-independence)
+applied to the real coordinate $A/n$ and complementary coordinate
+$\sigma b/n$ of the circle square $U$. It is coprime to $K$.
+An odd common prime would have $A=\pm\sigma b$ with $A,b,n$
+units there. For $A=\sigma b$ it must be 3, impossible since
+$3\nmid K$. For $A=-\sigma b$ it would have $3n=4A$, giving
+$18A^2=16A^2$. Thus $|KC|$ is nonsquare, proving independence.
+
+Since $D$ is nonsquare there is just one nonidentity rational
+two-torsion point. At 3 the curve has good reduction with four
+points, since $\alpha^8=1\bmod3$. Torsion injects there. The
+nontrivial class of $T$ precludes a rational half, so $T$ is
+the only nonidentity rational torsion point. Independence now
+gives rank at least two, odd index in rank two, and
+$R'\in P+2H$ for every $R'\in H$ of class $-1$.
+
+At $p\mid B$ one has $A^2=-b^2\ne0$ in the residue field.
+Thus $K,D$ are units and reduction is good. The point $P$ reduces
+to the identity and $Q$ to a two-torsion point by (2). In fact
+$x,x+\sigma y$ are units since $x^2+y^2=n$ and $p$ is odd.
+Hence $P+2H$ reduces to the identity. But $R$ has finite reduction.
+If the rank is two, multiplying $R$ by the odd index puts it
+in $P+2H$. Its nonidentity reduction therefore has order dividing
+the index, proving (3).
+
+## 5. Certificates and scope
+
+From the repository root run
+
+~~~sh
+nice -n 10 python3 research/hadamard/common_parts.py
+nice -n 10 gp -fq -s 384M research/hadamard/aligned.gp
+~~~
+
+Use PARI/GP 2.19.1 or later. The calculation here used 2.19.1
+with one worker. The [GP certificate](aligned.gp) uses
+$\sigma=-1$ and the following blocks.
+
+~~~
+4001   4657   5569   5689   6089   9377   9697   3737   6697
+~~~
+
+For each it verifies the classes, good reductions, and an upper
+bound two from [ellrank][gp] with the two marked points supplied.
+For each odd prime $l$ dividing the reduction order at the first
+prime factor of $B$, it checks independence modulo $l$ by the
+[auxiliary prime argument](../four-prime-endpoints/README.md#6-finite-verification).
+At a good auxiliary prime $q$ with $l\mid m=\#E_\sigma(\mathbb F_q)$,
+multiplication by $m/l$ kills the reduction of any point divisible
+by $l$. The script requires elimination of all $l+1$ projective
+combinations. The largest auxiliary prime needed was 50417. This
+contradicts (3) and excludes each block, with no restrictions on
+the sizes of the three other blocks.
+
+The finite list presupposes the earlier nineteen-block reduction.
+The divisibility and rank statements do not depend on its numerical
+checks. The axial argument leaves open the case of two nonsquare
+axis products. Neither the local tests nor the elliptic obstruction
+bounds arbitrary block products.
+
+[progressions]: https://github.com/long-mathematics/magic-square-of-squares/blob/01c62e5f24f399e4736a58a921f142bb3e7bd4d3/notes/eight-progressions.md#the-squareclass-of-a-triple
+[gp]: https://pari.math.u-bordeaux.fr/dochtml/ref/Elliptic_curves.html#ellrank

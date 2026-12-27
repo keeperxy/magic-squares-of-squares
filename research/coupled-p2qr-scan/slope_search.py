@@ -1,222 +1,156 @@
 #!/usr/bin/env python3
-"""Argument-height search: rational slope triples over all 16 classes.
+"""Exhaustive signed slope box for the 16 coupled Gaussian matrices.
 
-The coupled-curve correspondence (torus_curve.py) makes the pattern
-equations depend ONLY on the generator arguments: rho = pi/conj(pi) has
-slope t = Im(pi)/Re(pi), and every scaling pi -> k*pi leaves the pattern
-untouched while freely growing the entries.  A non-degenerate rational
-slope triple (some Im(x_c) nonzero) therefore yields, for every scaling,
-a 3x3 magic square of squares -- a counterexample to the open problem.
-Conversely the committed scans bounded the norms, never the arguments,
-so this is a genuinely new search axis.
+For each row enumerate reduced b/a with |b| <= a <= H. Unit rotation
+covers the other slopes (including infinity), since rho changes by a
+sign and every exponent is even. Each ordered triple is counted as
+written, including the equivalent endpoints -1 and 1.
 
-The search enumerates t = b/a in lowest terms with 0 <= b <= a <= bound
-(the remaining quadrants and signs are covered by the class set being
-closed under per-generator conjugation and unit rotation), and for each
-slope triple checks all 16 fixed-e0 patterns of all 16 classes in exact
-Fraction arithmetic.  Hits are classified degenerate (all four Im zero)
-or not; any non-degenerate hit must immediately be re-verified with
-research/prime-power-rigidity/targeted_reconstruction.py and triple
-checked before being called a magic square.
-
-Hit classification.  A hit with exactly one zero offset is the classical
-three-distinct-value family (the proved degenerate dichotomy of the
-multimagie lineage: a non-distinct square has 1 or 3 distinct values);
-these are counted and sampled but are not candidates.  A hit with all
-four offsets nonzero is a CANDIDATE: the script immediately re-embeds
-the primitive generators and runs the exact verify_candidate of
-targeted_reconstruction.py (coupled relations, e^2 +- d squares,
-positivity, nine-fold distinctness).  A passing candidate is a
-counterexample to the open problem and must be triple-checked before
-any claim.
-
-Complementarity note: an empty candidate set at height H says no magic
-square exists whose generators can be scaled to argument height <= H in
-this 16-class monomial model; it does not bound composite-norm
-configurations outside the model.
+Use integer arithmetic after clearing the same row denominators in all
+columns. Only a triple satisfying the absolute sum/difference identity
+can solve a pattern. Check every such pattern, count the repeated-entry
+families, and re-embed every all-nonzero hit in the Gaussian integers.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import sys
-import time
 from fractions import Fraction
-from itertools import product as iproduct
-from math import gcd
+from itertools import product
 from pathlib import Path
 
+from ledger_io import save_ledger
+from torus_curve import (
+    PATTERNS,
+    cmul,
+    pattern_residuals,
+    selected_classes,
+    signed_slopes,
+    unit as unit,
+    unit_pows,
+)
+
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "prime-power-rigidity"))
 
-from test_coupled_p2qr_scan import load_table_classes  # noqa: E402
-
-
-def cmul(p, q):
-    return (p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0])
+from targeted_reconstruction import (  # noqa: E402
+    center_root, exact_offsets, verify_candidate,
+)
 
 
-def unit(t: Fraction):
-    """rho(t) = (1 + it)/(1 - it) in Q(i)."""
+def row_values(slopes, row):
+    """For each t=b/a return the four rho^(2j) scaled by (a^2+b^2)^(2m)."""
+    m = max(map(abs, row))
+    values = []
+    for t in slopes:
+        scale = (t.numerator**2 + t.denominator**2) ** (2 * m)
+        powers = unit_pows(t)
+        cols = []
+        for j in row:
+            x, y = powers[2 * j]
+            x *= scale
+            y *= scale
+            if x.denominator != 1 or y.denominator != 1:
+                raise ArithmeticError("Nonintegral scaled Gaussian column")
+            cols.append((x.numerator, y.numerator))
+        values.append(cols)
+    return values
 
-    num = (Fraction(1), t)
-    den = (Fraction(1), -t)
-    n = den[0] * den[0] + den[1] * den[1]
-    return (num[0] / n, num[1] / n)
+
+def coupled_triples(indices, slopes):
+    """Yield every class-triple passing the exact unsigned coupling filter."""
+    p, q, r = (row_values(slopes, row) for row in indices)
+    for i, j in product(range(len(slopes)), repeat=2):
+        # Reuse the four partial products for the whole third-slope loop.
+        # Only the imaginary parts of the final products are needed.
+        (a, b), (c, d), (e, f), (g, h) = map(cmul, p[i], q[j])
+        for k, ((u, v), (w, x), (y, z), (s, t)) in enumerate(r):
+            im0 = a * v + b * u
+            im1 = c * x + d * w
+            im2 = e * z + f * y
+            plus, minus = abs(im0 + im1), abs(im0 - im1)
+            if abs(im2) != plus and abs(im2) != minus:
+                continue
+            im3 = g * t + h * s
+            if (abs(im2), abs(im3)) in ((plus, minus), (minus, plus)):
+                yield (slopes[i], slopes[j], slopes[k]), (im0, im1, im2, im3)
 
 
-def unit_pows(t: Fraction):
-    """rho(t)^e for e in -4..4 (all even exponents the classes need)."""
+def verification(indices, gens):
+    v = verify_candidate(indices, gens)
+    return {
+        "offsets": list(exact_offsets(indices, gens)),
+        "coupled": v.coupled,
+        "squares": v.square_embeddings,
+        "positive": v.positive,
+        "distinct": v.distinct,
+    }
 
-    u = unit(t)
-    inv = (u[0], -u[1])  # norm one
-    out = {}
-    acc = (Fraction(1), Fraction(0))
-    for e in range(0, 5):
-        out[e] = acc
-        out[-e] = (acc[0], -acc[1])
-        acc = cmul(acc, u)
-    return out
+
+def search(bound: int):
+    slopes = signed_slopes(bound)
+    table = selected_classes()
+    report = {
+        "bound": bound,
+        "domain": "gcd(a,b)=1, |b| <= a <= bound, a > 0",
+        "slopes": len(slopes),
+        "triples": len(slopes)**3,
+        "classes": len(table),
+        "patterns": len(PATTERNS),
+        "degenerate_class_triples": 0,
+        "three_value_count": 0,
+        "three_value_samples": [],
+        "other_zero_offset_hits": [],
+        "candidates": [],
+    }
+    for cls in table:
+        for ts, ims in coupled_triples(cls["idx"], slopes):
+            if not any(ims):
+                # Each of these solves every pattern. Count once per class-triple.
+                report["degenerate_class_triples"] += 1
+                continue
+            gens = [(t.denominator, t.numerator) for t in ts]
+            scale = center_root(gens)**2
+            for pat in PATTERNS:
+                if pattern_residuals(ims, *pat) != (0, 0):
+                    continue
+                record = {
+                    "form": cls["form"],
+                    "role": cls["role"],
+                    "slopes": [str(t) for t in ts],
+                    "pattern": [1, *pat[:3], int(pat[3])],
+                    "ims": [str(Fraction(v, scale)) for v in ims],
+                }
+                if 0 not in ims:
+                    record["verification"] = verification(cls["idx"], gens)
+                    report["candidates"].append(record)
+                elif len({abs(v) for v in ims}) == 2:
+                    # Zero and one positive offset magnitude give three values.
+                    report["three_value_count"] += 1
+                    if len(report["three_value_samples"]) < 20:
+                        report["three_value_samples"].append(record)
+                else:
+                    report["other_zero_offset_hits"].append(record)
+        print(f"Completed {cls['form']}", flush=True)
+    return report
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bound", type=int, default=12)
-    parser.add_argument("--json", type=str, default="")
+    parser.add_argument("--json", type=Path)
     args = parser.parse_args()
-
-    table = [c for c in load_table_classes() if not c["excluded"]]
-    slopes = sorted(
-        {
-            Fraction(b, a)
-            for a in range(1, args.bound + 1)
-            for b in range(0, a + 1)
-            if gcd(a, b) == 1
-        }
-    )
-    print(f"{len(slopes)} slopes up to bound {args.bound}", flush=True)
-    patterns = [
-        (e1, e2, e3, swap)
-        for swap in (False, True)
-        for e1 in (1, -1)
-        for e2 in (1, -1)
-        for e3 in (1, -1)
-    ]
-    three_value: list[dict] = []
-    candidates: list[dict] = []
-    degenerate = 0
-    started = time.time()
-
-    def verify_candidate_record(record: dict) -> dict:
-        import re as _re
-
-        sys.path.insert(
-            0, str(HERE.parent / "prime-power-rigidity")
-        )
-        from targeted_reconstruction import (
-            exact_offsets,
-            verify_candidate,
-        )
-
-        def gen_from_slope(ts: str):
-            frac = Fraction(ts)
-            return (frac.denominator, frac.numerator)
-
-        cls = next(
-            cc
-            for cc in load_table_classes()
-            if cc["form"] == record["form"]
-        )
-        gens = tuple(gen_from_slope(ts) for ts in record["slopes"])
-        d = exact_offsets(cls["idx"], gens)
-        v = verify_candidate(cls["idx"], gens)
-        return {
-            "offsets": list(d),
-            "coupled": v.coupled,
-            "squares": v.square_embeddings,
-            "positive": v.positive,
-            "distinct": v.distinct,
-        }
-    triples = 0
-    for t1 in slopes:
-        p1 = unit_pows(t1)
-        for t2 in slopes:
-            p2 = unit_pows(t2)
-            for t3 in slopes:
-                p3 = unit_pows(t3)
-                triples += 1
-                for c in table:
-                    idx = c["idx"]
-                    im = []
-                    for col in range(4):
-                        z = cmul(
-                            cmul(
-                                p1[2 * idx[0][col]],
-                                p2[2 * idx[1][col]],
-                            ),
-                            p3[2 * idx[2][col]],
-                        )
-                        im.append(z[1])
-                    if all(v == 0 for v in im):
-                        # fully degenerate: the trivial all-equal square
-                        degenerate += 1
-                        continue
-                    for e1, e2, e3, swap in patterns:
-                        se, de = (3, 2) if swap else (2, 3)
-                        if (
-                            e2 * im[se] - im[0] - e1 * im[1] == 0
-                            and e3 * im[de] - im[0] + e1 * im[1] == 0
-                        ):
-                            zeros = sum(1 for v in im if v == 0)
-                            record = {
-                                "form": c["form"],
-                                "role": c["role"],
-                                "slopes": [str(t1), str(t2), str(t3)],
-                                "pattern": [1, e1, e2, e3, int(swap)],
-                                "ims": [str(v) for v in im],
-                            }
-                            if zeros == 1:
-                                # classical three-distinct-value family
-                                three_value.append(record)
-                                continue
-                            candidates.append(record)
-                            print(
-                                "CANDIDATE (all offsets nonzero):",
-                                record,
-                                flush=True,
-                            )
-                            verdict = verify_candidate_record(record)
-                            print("  verify_candidate:", verdict, flush=True)
-        print(
-            f"t1={t1}: {triples} triples done, "
-            f"{len(candidates)} candidates, {len(three_value)} three-value,"
-            f" {time.time() - started:.0f}s",
-            flush=True,
-        )
-    report = {
-        "bound": args.bound,
-        "slopes": len(slopes),
-        "triples": triples,
-        "classes": len(table),
-        "three_value_count": len(three_value),
-        "three_value_samples": three_value[:20],
-        "candidates": candidates,
-        "degenerate_class_triples": degenerate,
-        "seconds": round(time.time() - started, 1),
-    }
-    tag = (
-        "NONE"
-        if not candidates
-        else f"{len(candidates)} -- VERIFICATION OUTPUT ABOVE"
-    )
-    print(
-        f"bound {args.bound}: candidates (all offsets nonzero): {tag}; "
-        f"three-value degenerate family: {len(three_value)}"
-    )
+    report = search(args.bound)
+    print(f"{report['triples']} triples, "
+          f"{report['degenerate_class_triples']} all-zero class-triples, "
+          f"{report['three_value_count']} three-value pattern hits, "
+          f"{len(report['other_zero_offset_hits'])} other zero-offset hits, "
+          f"{len(report['candidates'])} all-nonzero pattern hits")
+    for record in report["candidates"]:
+        print(record)
     if args.json:
-        Path(args.json).write_text(json.dumps(report, indent=2) + "\n")
-        print(f"wrote {args.json}")
+        save_ledger(args.json, report)
     return 0
 
 

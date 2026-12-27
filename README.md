@@ -26,42 +26,151 @@ searches can live here without changing the project identity.
 
 ## Current results
 
-The first research package studies the prime support of the square root of the
-center entry. Its main conclusions are:
+**The general existence problem remains open.** Our arguments restrict
+the prime factors of the center root `e` after dividing the nine roots by
+their common gcd. The latest results are proposed computer-assisted proofs
+at every height.
 
-- the center root of a primitive square cannot be supported on exactly two
-  rational primes, with arbitrary positive exponents;
-- a center root supported on exactly three prime-power blocks is impossible
-  when every local Gaussian index is balanced or extreme; in particular,
-  no squarefree center root `p q r` is possible;
-- for the first unresolved exponent pattern `p^2 q r`, exact physical
-  classification produces 134 weighted switching classes, of which 118 are
-  excluded by the proved arithmetic filters and 16 remain necessary cases;
-- several bounded exact searches found no local `111` or `211` relation.  The
-  largest rational-parameter scan tested 383,106,118,780 unordered pairs
-  through primitive Pythagorean hypotenuse `H = 5,500,000`; these searches are
-  evidence only and are not used as global proofs.
+The four offsets about the center have Gaussian indices, one row of
+four integers for each prime dividing `e`. Their **rank** is the number
+of linearly independent columns over the rationals. Divide each row by
+its gcd and call the largest absolute entry its width.
 
-These statements do **not** prove that the full magic-square problem has no
-solution.  The general intermediate-index case remains open, and none of the
-16 surviving `p^2 q r` signatures is asserted to be realizable.
+- **At least three distinct primes are necessary.** The
+  [edge inequality](research/prime-support/edge-norm.md) forces rank
+  at least three. If all widths equal one, the
+  [endpoint theorem](research/endpoints/) forces rank four. In
+  particular, a squarefree `e` needs at least four distinct primes.
+- **Rank three requires at least nine prime factors with multiplicity.**
+  The [rank-three proof](research/rank-three/) gives a lower bound of
+  nine for the sum of the widths, one per prime. In particular every
+  three-prime `e` with at most eight factors counted with multiplicity
+  is excluded.
+- **Two different rows must have width above one in rank three.** The
+  [one-wide-row proof](research/one-wide-row/) and its
+  [extension to more rows](research/one-wide-row/more-rows.md)
+  exclude all `e = p^k q r` for distinct primes and arbitrary `k`.
+  For example, `p^100 q r` passes the numerical factor count but
+  has at most one row of width above one.
+- **For three distinct primes the two smaller exponents sum to at
+  least five.** The [variable-width proof](research/variable-width/)
+  treats `(k,2,1)`, `(k,2,2)` and `(k,3,1)` at every width `k > 1`.
+  Combined with the preceding results it also excludes `p^k q^2 r`,
+  `p^k q^2 r^2` and `p^k q^3 r`, even when a row has a nontrivial gcd.
+  At total multiplicity nine, these bounds leave just the exponent
+  lists `(4,4,1)`, `(4,3,2)` and `(3,3,3)` to investigate.
+- **A squarefree center root with exactly four prime divisors needs
+  at least three full primes.** A prime is full if it divides none
+  of the eight noncentral roots. If exactly three are full, their
+  four signs have the same product in each row. The
+  [signed-root proofs](research/global-gaussian/) and
+  [half-angle calculation](research/split-edge/) give these
+  restrictions even for arbitrary prime powers if all rows have
+  width one. The four-prime case is still open.
+- **The case `e = p^2 q r` has a separate proof.** The original filter
+  left 16 of 134 classes. The [Laurent certificates](research/laurent-certificates/)
+  treat all 1,072 signed systems before size filters. This calculation
+  and the [proof for widths `(3,2,1)` and `(2,2,2)`](research/width-six/)
+  also allow groups of primes sharing a normalized row up to sign.
 
-The 2026-08 coupled-identity package adds: the exact four-offset system per
-class is now fully explicit in the three Gaussian primes, complete scans
-place no solution with `p, q, r <= 2*10^4` in any of the 134 classes
-(and none in the 16 survivors through `1.4*10^5` for centers
-`e <= 1.2*10^19`, under the proved block-balance inequalities), and ten of
-the sixteen survivors are *modularly rigid* at
-explicit small auxiliary primes - every realization of any size must have
-those primes dividing all four offsets.  See
-[research/coupled-p2qr-scan/](research/coupled-p2qr-scan/) and
-[research/prime-power-rigidity/](research/prime-power-rigidity/)
-(for six of the ten, `16` divides all four offsets as well).
+The [bounded searches](research/coupled-p2qr-scan/) and
+[prime-power rigidity calculations](research/prime-power-rigidity/)
+are separate evidence. The largest rational-parameter scan tested
+383,106,118,780 unordered pairs through primitive Pythagorean hypotenuse
+`H = 5,500,000`. The question of isolated three-offset relations
+remains distinct from existence of a full square.
+
+## Finiteness and prime support (2026-12)
+
+Antoine Lavault's preprint [*A Lean 4 proof of finiteness for 3 × 3 magic squares
+of distinct rational squares*](https://hexagonmath.org/pdf/2612.08411v1)
+reports finiteness up to a common rational square factor. Equivalently,
+there are only finitely many primitive integer solutions, possibly none.
+The proof gives no upper bound for a search.
+
+[Reference 9 on page 25](https://hexagonmath.org/pdf/2612.08411v1#page=25)
+mentions U. Schwarz for the squarefree `p q r` exclusion via
+[Drew Carlson's comparison with this project](https://github.com/drew2apps/magic-square-of-squares-lean/blob/b24197c9a763fe8be6679394ca737483718877f7/experiments/centre_primes/nine_three_primes_squarefree/THREE_PRIMES_SQUAREFREE.md#8-agreement-with-schwarzs-proof-and-what-is-his).
+The Lean proof does not verify our prime-support arguments.
+
+For `p^2 q r`, Christopher D. Long [reproduced the 134-to-16 reduction][audit]
+and [proposes an exclusion of all 16 classes][exclusion] at every height.
+We matched all 16 matrices and weights. Our calculation builds on
+Long's idea of removing possible denominators with the coupled equations.
+It uses newly generated expressions and local expansions at 2. The
+width-six proof addresses the two three-prime patterns in
+[Long's list at equality][six]. The rank-three proof covers his other
+three cases and also treats total widths seven and eight.
+It includes a [replacement for a faulty doubled-corner calculation](research/endpoints/README.md#6-the-two-pairs)
+in Long's research notes. The [comparison](research/independent-2026-audit/lavault-and-prime-support.md)
+explains the scope of each result and corrections to the earlier work.
+
+[six]: https://github.com/long-mathematics/magic-square-of-squares/blob/01c62e5f24f399e4736a58a921f142bb3e7bd4d3/notes/rank-three-five-factors.md#the-remaining-cases-at-equality
+[audit]: https://github.com/long-mathematics/magic-square-of-squares/blob/01c62e5f24f399e4736a58a921f142bb3e7bd4d3/audits/schwarz-p2qr.md
+[exclusion]: https://github.com/long-mathematics/magic-square-of-squares/blob/01c62e5f24f399e4736a58a921f142bb3e7bd4d3/notes/rank-three-intermediate.md
 
 ## Start here
 
-- [Research report](paper/prime-support-restrictions.pdf) - a compact account
-  of the problem, results, proof architecture, computations, and open boundary.
+- [Rank three](research/rank-three/) gives the proof by width list
+  with all dependencies, certificates and verification commands.
+- [One row of arbitrary width](research/one-wide-row/) combines
+  uniform inequalities, simultaneous approximations and a finite
+  calculation with Jacobi symbols.
+- [Three rows with one width unrestricted](research/variable-width/)
+  verifies an interval of exponent ratios with one Laurent calculation.
+  [Interpolation at 2](research/variable-width/interpolation.md)
+  handles the cases with large coefficients.
+- With [two wide rows and a full row](research/two-wide-full/) all
+  four pairs of signs must occur. Each intermediate magnitude must
+  be at least three quarters of its row width.
+  [Comparing the gaps](research/near-full/) bounds either ratio of
+  width to gap in terms of the other.
+- With [three intermediate rows](research/three-near-full/) whose
+  sign patterns are distinct up to reversal and have the same sign
+  product, some intermediate magnitude exceeds two thirds of its
+  width. This rules out that part of `(3,3,3)`.
+- [Three corner exceptions](research/intermediate-roots/) exclude
+  `e = p^k q^l r` at all exponents if each of the three primes
+  divides both roots of some opposite corner pair. The positions
+  of those pairs may differ.
+- [The slope Jacobian](research/global-descent/) gives a restriction
+  independent of prime count. A proper square would force rational
+  rank at least 352 on a specific Jacobian of dimension 321.
+  This rank measures rational points on the Jacobian and differs
+  from the Gaussian matrix rank above.
+- [Four-prime endpoint results](research/four-prime-endpoints/)
+  give elliptic constraints. With four full rows of the
+  [same parity](research/hadamard/) at most one of the four prime
+  powers can be below 10,000. The [three-to-one parity split](research/full-parity-split/)
+  and [one balanced prime](research/one-balanced/) have separate
+  restrictions on the sizes of the prime powers. In the squarefree
+  four-prime case with three full primes, if the fourth divides both
+  roots of an opposite edge pair then it [exceeds a billion](research/one-balanced/sieve.md#5-completed-calculation).
+- [No proportional pair in ratio two](research/phase-square/) proves that
+  one offset phase cannot be the square or inverse square of another.
+  The proof includes a quartic-field descent for two edges.
+  At [any proportional ratio](research/proportional-columns/),
+  at least four distinct primes are needed. If the smaller index
+  is at most four fifths of the larger one, at least six are needed.
+  Among reduced ratios with larger index at most ten, only `10:7`
+  for two edges remains open.
+- The [three-term](research/three-term-characters/),
+  [unequal](research/unequal-character/) and
+  [repeated](research/repeated-six/) coefficient arguments restrict
+  multiplicative relations among triples of phases. The
+  [paired weights four](research/paired-characters/) and
+  [paired weights three and six](research/paired-six/) calculations
+  treat relations involving all four phases. The
+  [common ordering argument](research/paired-wide/) rules out a
+  relation with absolute weights `M,M,N,N` for exactly three
+  distinct center primes whenever `0 < M < N`, without bounding
+  either weight. The [weights `1,1,2,4`](research/doubled-character/)
+  require at least thirteen distinct center primes.
+- The [three-offset results](research/three-offsets/) concern seven
+  squares around a common center and their elliptic points.
+- [Earlier research report](paper/prime-support-restrictions.pdf) - the
+  original classification and searches. See the updated notes for the
+  corrected block-balance argument and subsequent exclusions.
 - [LaTeX source](paper/prime-support-restrictions.tex) - source for the report.
 - [Prime-support proof archive](research/prime-support/README.md) - detailed
   derivations, classification notes, scanners, and tests.
@@ -69,7 +178,7 @@ those primes dividing all four offsets.  See
   bounded source review and explicit novelty caveats.
 - [Independent 2026 audit and next-attack map](research/independent-2026-audit/README.md)
   - additional primary sources, incomparable search-height conventions, and a
-  tested exact local-index exporter for the 16 unresolved `p^2 q r` classes,
+  tested exact local-index exporter for the 16 `p^2 q r` filter survivors,
   plus the multimagie.com lineage review (Buell/Pech/Morgenstern/Zimmermann/
   Woll/Roberts-Underwood) with its rigidity cross-validation.
 - [Coupled-identity scan and modular rigidity](research/coupled-p2qr-scan/README.md)
@@ -88,13 +197,32 @@ those primes dividing all four offsets.  See
 
 ## Reproduce the checks
 
-Requirements:
+The main classification scripts below use Python 3.11 or newer.
+The regression suite also uses a C++20 compiler (`clang++` or `g++`).
+The number field certificates require PARI/GP 2.19.0 or later.
+Additional calculations use SymPy or [NumPy and python-flint](research/global-gaussian/)
+as specified in their proof directories. The earlier report builds with
+[Tectonic](https://tectonic-typesetting.github.io/).
 
-- Python 3.11 or newer;
-- a C++20 compiler (`clang++` or `g++`);
-- [Tectonic](https://tectonic-typesetting.github.io/) to rebuild the PDF.
+Reconstruct the width lists and verify the integer certificates with the
+Python standard library. The [proof guide](research/rank-three/) identifies
+the additional mathematical arguments and the PARI/GP calculations.
+Use a release with the [2.19.0 correction to `bnfcertify`, item 11](https://fossies.org/diffs/pari/2.17.4_vs_2.19.0/CHANGES-diff.html).
+Earlier versions can omit checks in number fields of degree above two.
 
-Run the full regression suite:
+```sh
+python3 research/laurent-certificates/verify.py
+python3 research/width-six/verify.py
+python3 research/rank-three/verify.py
+python3 research/variable-width/verify.py
+python3 research/two-wide-full/verify.py
+python3 research/two-wide-full/ranges.py
+gp -q -f -s 128M research/paired-characters/verify.gp
+UNEQUAL_FAMILY=rank gp -q -f -s 64M research/unequal-character/verify.gp
+gp -q -f -s 256M research/paired-six/verify.gp
+```
+
+Run the regression suite with
 
 ```sh
 make test

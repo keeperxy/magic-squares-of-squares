@@ -18,7 +18,7 @@ The factor `2` is covered by a regression test. Numerical conclusions from the i
 
 ## Files
 
-- `classes.py` — exact local-index matrices for the 16 unresolved switching classes, generated from the existing exporter.
+- `classes.py` — exact local-index matrices for the 16 historical filter survivors, now covered by the [Laurent proof](../laurent-certificates/), generated from the existing exporter.
 - `prime_power_rigidity.py` — exact modular Gaussian arithmetic, half-slope parametrization, coupled equations, exhaustive low-level enumeration, and bitwise lifting.
 - `scan_prime_powers.py` — turnkey 2-adic scan driver; lifts every solution branch of every class and records branch counts and forced common offset valuations (`scan_2adic_12.json` is the committed ledger through `2^12`).
 - `deep_regular_lift.py` — deep 2-adic lift: the exact affine lift matrix at `bits >= 7`, the deflated rank-2 regularity criterion (some 2x2 lift minor with `v2` exactly 6), the theorem that regular branches never die, and one dual-path-verified witness branch per class lifted to `2^60` (`deep_regular_lift_60.json`).

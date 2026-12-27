@@ -1,397 +1,259 @@
-"""Correspondence tests for the slope-coordinate coupled curves.
-
-The discipline: rational slope triples solving a pattern in exact Q(i)
-arithmetic must lie on the eliminated plane curve of that pattern (the
-projection direction of torus_curve.py), degenerate points must exist
-(the trivial square), and the committed degree table must reproduce for
-a pinned entry.
-"""
+"""Regression checks for the normalized Gaussian phases and bounded searches."""
 
 from __future__ import annotations
 
 import json
-import random
-import re
 import sys
 import unittest
+from collections import Counter
+from fractions import Fraction
+from itertools import product
+from math import prod
 from pathlib import Path
 
 import sympy as sp
 
-HERE = Path(__file__).resolve().parent
-
-from test_coupled_p2qr_scan import load_table_classes  # noqa: E402
-from torus_curve import (  # noqa: E402
+from curve_genus import smooth_grid_point
+from rational_point_search import rational_lifts, rational_points_on
+from slope_search import coupled_triples, unit
+from torus_curve import (
+    PATTERNS,
+    SLOPES,
     T1,
     T2,
-    component_degrees,
-    plane_curve,
+    T3,
+    pattern_equations,
+    pattern_key,
+    projection_polynomial,
     search_pattern_solutions,
+    selected_classes,
+    signed_slopes,
+    slope_imaginaries,
     slopes_to_pattern_residuals,
 )
 
-DEGREE_TABLE = HERE / "torus_curve_degrees.json"
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "prime-power-rigidity"))
+
+from targeted_reconstruction import (  # noqa: E402
+    center_root,
+    column_monomial,
+    verify_candidate,
+)
+
+CLASSES = {c["form"]: c["idx"] for c in selected_classes()}
+CFF = "I0:0000/0011/0101"
+EFC = "I2:0000/0101/*001"
+EFE = "I2:0000/0011/01*0"
+KEYS = {pattern_key(*pat) for pat in PATTERNS}
 
 
-def classes() -> list[dict]:
-    return [c for c in load_table_classes() if not c["excluded"]]
+def ledger(name):
+    return json.loads((HERE / name).read_text())
+
+
+def generators(ts):
+    return [(t.denominator, t.numerator) for t in ts]
 
 
 class CurveCorrespondence(unittest.TestCase):
-    def test_degenerate_origin_on_every_curve(self) -> None:
-        # The trivial square: rho = sigma = tau = 1 (all slopes zero)
-        # satisfies every pattern, so t1 = t2 = 0 lies on every plane
-        # curve of every class.
-        for c in classes()[:4]:
-            for swap in (False, True):
-                for e1 in (1, -1):
-                    for e2 in (1, -1):
-                        for e3 in (1, -1):
-                            r1, r2 = slopes_to_pattern_residuals(
-                                c["idx"], (0, 0, 0), e1, e2, e3, swap
-                            )
-                            self.assertEqual((r1, r2), (0, 0))
-
-    def test_pattern_solutions_lie_on_their_curves(self) -> None:
-        c = classes()[10]  # I2:0000/*001/01*1 (ECE)
-        hits = search_pattern_solutions(c["idx"], bound=4)
-        # Only fully degenerate points exist at this height: the origin
-        # (all generators real) and (0, 1, 1) (pi real, beta = gamma).
-        self.assertEqual(
-            sorted({tuple(h["slopes"]) for h in hits}),
-            [("0", "0", "0"), ("0", "1", "1")],
-        )
-        # Both degenerate points give the trivial all-equal square via
-        # the exact reconstruction (offsets all zero, distinctness fails).
-        sys.path.insert(0, str(HERE.parent / "prime-power-rigidity"))
-        from targeted_reconstruction import exact_offsets, verify_candidate
-
-        for gens in (((1, 0), (1, 1), (1, 1)), ((1, 0), (1, 0), (1, 0))):
-            v = verify_candidate(c["idx"], gens)
-            self.assertEqual(
-                exact_offsets(c["idx"], gens), (0, 0, 0, 0)
+    def test_gaussian_phase(self):
+        self.assertEqual(unit(1), (0, 1))
+        self.assertEqual(unit(Fraction(-1, 2)), (Fraction(3, 5), Fraction(-4, 5)))
+        ts = (Fraction(1, 2), Fraction(-2, 3), Fraction(1, 4))
+        gens = generators(ts)
+        for form, idx in CLASSES.items():
+            ims = tuple(
+                Fraction(column_monomial(idx, gens, c)[1], center_root(gens)**2)
+                for c in range(4)
             )
-            self.assertTrue(v.coupled and v.square_embeddings and v.positive)
-            self.assertFalse(v.distinct)
-        # Every hit satisfies its pattern in Q(i) and lies on its curve.
-        seen = 0
-        for h in hits:
-            tvals = tuple(sp.Rational(s) for s in h["slopes"])
-            _, e1, e2, e3, swap = h["pattern"]
-            r1, r2 = slopes_to_pattern_residuals(
-                c["idx"], tvals, e1, e2, e3, bool(swap)
-            )
-            self.assertEqual((r1, r2), (0, 0))
-            if seen < 3:
-                F = plane_curve(c["idx"], e1, e2, e3, bool(swap))
-                val = sp.simplify(F.subs({T1: tvals[0], T2: tvals[1]}))
-                self.assertEqual(val, 0)
-                seen += 1
+            self.assertEqual(slope_imaginaries(idx, ts), ims, form)
+            for pat in PATTERNS:
+                self.assertEqual(slopes_to_pattern_residuals(idx, (0, 0, 0), *pat),
+                                 (0, 0), (form, pat))
 
-    def test_non_solutions_generally_off_the_curve(self) -> None:
-        # The resultant vanishing is necessary, not sufficient (the t3
-        # fiber may be algebraic only); but random non-solutions must
-        # almost surely miss the curve.
-        c = classes()[10]
-        F = plane_curve(c["idx"], 1, 1, 1, False)
-        rng = random.Random(20260823)
-        off_curve = 0
-        trials = 8
-        for _ in range(trials):
-            tv = (
-                sp.Rational(rng.randint(-9, 9), rng.randint(1, 9)),
-                sp.Rational(rng.randint(-9, 9), rng.randint(1, 9)),
-                sp.Rational(rng.randint(-9, 9), rng.randint(1, 9)),
-            )
-            r1, r2 = slopes_to_pattern_residuals(
-                c["idx"], tv, 1, 1, 1, False
-            )
-            if r1 == 0 and r2 == 0:
-                continue
-            val = sp.simplify(F.subs({T1: tv[0], T2: tv[1]}))
-            if val != 0:
-                off_curve += 1
-        self.assertGreaterEqual(off_curve, trials - 2)
+    def test_audit_denominator_example(self):
+        # Adding the four unscaled numerators gave first residual 18.
+        idx = CLASSES[EFC]
+        ts = (1, 0, sp.Rational(1, 2))
+        pat = (1, -1, 1, False)
+        self.assertEqual(slope_imaginaries(idx, ts),
+                         tuple(Fraction(v, 25) for v in (0, -24, 24, 24)))
+        self.assertEqual(slopes_to_pattern_residuals(idx, ts, *pat), (0, 0))
+        eqs = pattern_equations(idx, *pat)
+        self.assertEqual([eq.subs(dict(zip(SLOPES, ts))) for eq in eqs], [0, 0])
+        self.assertEqual(projection_polynomial(*eqs)(1, 0), 0)
+        polys = [sp.Poly(eq, *SLOPES) for eq in eqs]
+        self.assertIsNone(rational_lifts(polys, 1, 0))  # every t3 works here
 
+    def test_signed_nonzero_residuals_scale_by_one_denominator(self):
+        ts = (sp.Rational(-1, 2), sp.Rational(2, 3), sp.Rational(-1, 4))
+        scale = prod((1 + t**2)**n for t, n in zip(ts, (4, 2, 2)))
+        for form in (CFF, EFC, "I2:0000/*001/01*1", "I2:0000/010*/011*"):
+            idx = CLASSES[form]
+            pat = (-1, 1, -1, True)
+            eqs = pattern_equations(idx, *pat)
+            residuals = slopes_to_pattern_residuals(idx, ts, *pat)
+            self.assertEqual([sp.Poly(eq, *SLOPES)(*ts) for eq in eqs],
+                             [scale * v for v in residuals], form)
 
-class DegreeTablePins(unittest.TestCase):
-    def test_table_covers_all_classes_and_patterns(self) -> None:
-        table = json.loads(DEGREE_TABLE.read_text())
-        self.assertEqual(len(table), 16)
-        for form, entry in table.items():
-            self.assertEqual(len(entry["degrees"]), 16, form)
+    def test_signed_box_matches_integer_monomials(self):
+        slopes = signed_slopes(2)
+        self.assertEqual(slopes, [-1, Fraction(-1, 2), 0, Fraction(1, 2), 1])
+        idx = CLASSES[EFC]
+        expected = {}
+        for ts in product(slopes, repeat=3):
+            gens = generators(ts)
+            if verify_candidate(idx, gens).coupled:
+                expected[ts] = tuple(column_monomial(idx, gens, c)[1] for c in range(4))
+        self.assertEqual(dict(coupled_triples(idx, slopes)), expected)
+        hits = search_pattern_solutions(idx, bound=2)
+        self.assertEqual({tuple(map(Fraction, h["slopes"])) for h in hits}, set(expected))
+        self.assertIn({"slopes": ["1", "0", "-1/2"], "pattern": [1, 1, -1, 1, 0]}, hits)
 
-    def test_pinned_entry_reproduces(self) -> None:
-        # The first ECE class, pattern (1,1,1,1) without swap: a line
-        # (the t1 = 0 degenerate component) plus an irreducible curve of
-        # degree 91.  All patterns of this class give degree 91 or 92
-        # components.
-        table = json.loads(DEGREE_TABLE.read_text())
-        expected = table["I2:0000/*001/01*1"]["degrees"]["e=(1,1,1),swap=0"]
-        self.assertEqual(expected, [1, 91])
-        c = next(x for x in classes() if x["form"] == "I2:0000/*001/01*1")
-        F = plane_curve(c["idx"], 1, 1, 1, False)
-        self.assertEqual(component_degrees(F), expected)
-
-    def test_pinned_degree_tables(self) -> None:
-        # Every class's 16 patterns give exactly the degree tables below.
-        # The factorizations split into small components (lines and
-        # conics) carrying the degenerate and three-distinct-value
-        # families, plus a genuine coupled component of degree 23..92.
-        table = json.loads(DEGREE_TABLE.read_text())
-        pinned = {
-            "I0:0000/0011/0101": ((21,), (23,)),
-            "I0:0000/0101/0110": ((21,), (23,)),
-            "I2:0000/*001/01*1": ((1, 91), (92,)),
-            "I2:0000/*001/010*": ((1, 87), (88,)),
-            "I2:0000/*011/01*1": ((1, 91), (92,)),
-            "I2:0000/*011/011*": ((1, 87), (88,)),
-            "I2:0000/0011/01*0": ((81,), (92,)),
-            "I2:0000/0011/010*": ((81,), (92,)),
-            "I2:0000/0011/0101": ((23,),),
-            "I2:0000/01*0/01*1": ((1, 1, 1, 80), (92,)),
-            "I2:0000/010*/011*": ((1, 1, 1, 2, 2, 64), (92,)),
-            "I2:0000/0101/*001": ((81,), (92,)),
-            "I2:0000/0101/*011": ((81,), (92,)),
-            "I2:0000/0101/00*1": ((92,),),
-            "I2:0000/0101/01*0": ((92,),),
-            "I2:0000/0101/0110": ((23,),),
-        }
-        self.assertEqual(set(table), set(pinned))
-        for form, expected in pinned.items():
-            sizes = sorted({tuple(v) for v in table[form]["degrees"].values()})
-            self.assertEqual(sizes, sorted(expected), form)
-
-    def test_genuine_component_present(self) -> None:
-        # Each class has at least one pattern whose curve is a single
-        # irreducible component of degree >= 23 (the genuine coupled
-        # curve, not a degenerate family).
-        table = json.loads(DEGREE_TABLE.read_text())
-        for form, entry in table.items():
-            best = 0
-            for degs in entry["degrees"].values():
-                if len(degs) == 1:
-                    best = max(best, degs[0])
-            self.assertGreaterEqual(best, 21, form)
+    def test_height_20_counts_and_sample(self):
+        run = ledger("slope_search_20.json")
+        self.assertEqual((run["bound"], run["slopes"], run["triples"]), (20, 257, 257**3))
+        self.assertEqual((run["classes"], run["patterns"]), (16, 16))
+        self.assertEqual(run["degenerate_class_triples"], 16 * 3**3)
+        self.assertEqual(run["three_value_count"], 60832)
+        self.assertEqual(run["candidates"], [])
+        self.assertEqual(run["other_zero_offset_hits"], [])
+        for row in run["three_value_samples"]:
+            idx = CLASSES[row["form"]]
+            ts = tuple(map(Fraction, row["slopes"]))
+            self.assertEqual(list(map(str, slope_imaginaries(idx, ts))), row["ims"])
+            self.assertEqual(slopes_to_pattern_residuals(idx, ts, *row["pattern"][1:]), (0, 0))
+            self.assertEqual(len(set(verify_candidate(idx, generators(ts)).entries)), 3)
 
 
-class FinitenessPieces(unittest.TestCase):
-    """The three computational pillars of the Faltings finiteness argument.
+class ProjectionData(unittest.TestCase):
+    def test_quadratic_reduction_matches_direct_quartic_elimination(self):
+        eqs = pattern_equations(CLASSES[CFF], 1, 1, 1, False)
+        for t, other in ((T3, T2), (T2, T3)):
+            # An ordinary specialization keeps the direct Sylvester calculation small.
+            pair = (sp.Rational(1, 2), sp.Rational(-1, 3))
+            f, g = (sp.Poly(eq.subs({T1: pair[0], other: pair[1]}), t) for eq in eqs)
+            self.assertEqual((f.degree(), g.degree()), (4, 4))
+            r = projection_polynomial(*eqs, t)(*pair)
+            self.assertNotEqual(r, 0)
+            self.assertEqual(r**2, f.resultant(g))
 
-    (i) exceptional components are exactly the lines t1 in {0, +-1} (and,
-    for I2:0000/010*/011*, two vertical conics without rational points);
-    (ii) those lines are unrealizable at prime support (slope 0 or +-1
-    forces the generator norm to be a square or twice a square);
-    (iii) the t3-fiber of the projection is finite at every (t1, t2).
-    Genus values live in curve_genus.json (pinned separately).
-    """
+    def test_factor_pin(self):
+        form = "I2:0000/*001/01*1"
+        pat = (1, 1, 1, False)
+        eqs = pattern_equations(CLASSES[form], *pat)
+        factors = projection_polynomial(*eqs).factor_list()[1]
+        self.assertEqual({f.as_expr() for f, m in factors if f.total_degree() == 1},
+                         {T1, T1 - 1, T1 + 1})
+        expected = ledger("torus_curve_degrees.json")[form]["degrees"][pattern_key(*pat)]
+        self.assertEqual(sorted(f.total_degree() for f, m in factors), expected)
+        self.assertEqual(expected, [1, 1, 1, 43])
 
-    EXCEPTIONAL = {
-        "I2:0000/*001/01*1": ["t1"],
-        "I2:0000/*001/010*": ["t1"],
-        "I2:0000/*011/01*1": ["t1"],
-        "I2:0000/*011/011*": ["t1"],
-        "I2:0000/01*0/01*1": ["t1", "t1 + 1", "t1 - 1"],
-        "I2:0000/010*/011*": [
-            "t1", "t1 + 1", "t1 - 1",
-            "t1**2 + 2*t1 - 1", "t1**2 - 2*t1 - 1",
-        ],
-    }
-
-    def _first_pattern_with_small_factor(self, form):
-        import json
-
-        deg = json.loads((HERE / "torus_curve_degrees.json").read_text())
-        for key, v in deg[form]["degrees"].items():
-            if any(d <= 2 for d in v):
-                m = re.match(
-                    r"e=\((-?\d+),(-?\d+),(-?\d+)\),swap=(\d)", key
-                )
-                return (
-                    int(m.group(1)), int(m.group(2)),
-                    int(m.group(3)), bool(int(m.group(4))),
-                )
-        return None
-
-    def test_exceptional_components_pinned(self) -> None:
-        for form, expected in self.EXCEPTIONAL.items():
-            pat = self._first_pattern_with_small_factor(form)
-            self.assertIsNotNone(pat, form)
-            c = next(x for x in classes() if x["form"] == form)
-            F = plane_curve(c["idx"], *pat)
-            small = sorted(
-                str(sp.factor(f))
-                for f, _ in sp.factor_list(F)[1]
-                if sp.Poly(f, T1, T2).total_degree() <= 2
-            )
-            self.assertEqual(small, sorted(expected), form)
-        # the other ten classes have no exceptional components at all
-        for c in classes():
-            if c["form"] in self.EXCEPTIONAL:
-                continue
-            pat = self._first_pattern_with_small_factor(c["form"])
-            self.assertIsNone(pat, c["form"])
-
-    def test_excluded_lines_unrealizable_at_prime_support(self) -> None:
-        # slope b/a = 0, 1, or -1 with pi = k(a + bi), norm = k^2(a^2+b^2):
-        # 0 -> k^2 a^2 (a square), +-1 -> 2k^2a^2 (twice a square); neither
-        # is ever an odd prime = 1 mod 4.
-        for t in (0, 1, -1):
-            for a in range(1, 30):
-                for k in range(1, 30):
-                    b = t * a
-                    n = k * k * (a * a + b * b)
-                    if sp.isprime(n):
-                        self.assertNotEqual(n % 4, 1, (t, a, k, n))
-
-    def test_conics_have_no_rational_points(self) -> None:
-        # t1^2 +- 2 t1 - 1: roots are 1 +- sqrt(2), never rational, so the
-        # vertical components carry no Q-points.
-        for expr in (T1**2 + 2 * T1 - 1, T1**2 - 2 * T1 - 1):
-            for root in sp.roots(sp.Poly(expr, T1)):
-                self.assertFalse(root.is_rational, root)
-
-    def test_t3_fiber_finite(self) -> None:
-        # The two t3-quartics vanish identically only at (t1, t2) in
-        # {(0, 0), (0, 1), (0, -1)}, and only for the two EFC classes'
-        # mixed-sign patterns (8 of the 256 class-pattern pairs; full
-        # sweep 2026-08-23).  Those points lie on the excluded
-        # real-generator line t1 = 0 with t2 of excluded slope, so every
-        # prime-support point has finite fiber.
-        from torus_curve import T3, pattern_equations
-
-        checks = [
-            ("I0:0000/0011/0101", (1, -1, -1, False), []),
-            ("I2:0000/*001/01*1", (1, 1, 1, False), []),
-            (
-                "I2:0000/0101/*001",
-                (1, 1, 1, False),
-                [{T1: 0, T2: -1}, {T1: 0, T2: 0}, {T1: 0, T2: 1}],
-            ),
-        ]
-        for form, pat, expected in checks:
-            c = next(x for x in classes() if x["form"] == form)
-            eq1, eq2 = pattern_equations(c["idx"], *pat)
-            coeffs = (
-                sp.Poly(eq1, T3).all_coeffs()
-                + sp.Poly(eq2, T3).all_coeffs()
-            )
-            sols = sp.solve(coeffs, [T1, T2], dict=True)
-            self.assertEqual(sols, expected, (form, pat))
-
-
-class GenusTablePins(unittest.TestCase):
-    def test_genus_ledger_ge_two(self) -> None:
-        ledger = json.loads((HERE / "curve_genus.json").read_text())
-        self.assertGreaterEqual(len(ledger), 2)
-        for form, entry in ledger.items():
-            for table, info in entry["tables"].items():
-                for comp in info["components"]:
-                    if comp.get("degree", 0) >= 3 and "genus" in comp:
-                        self.assertGreaterEqual(
-                            comp["genus"], 2, (form, table, comp)
-                        )
-
-    def test_t2_model_ledger(self) -> None:
-        # The t2-eliminated plane models: CFF genera reproduce the t3
-        # values (model-independence), and every completed component of
-        # the ten finiteness-complete classes has genus >= 2.
-        ledger = json.loads((HERE / "curve_genus2.json").read_text())
-        self.assertGreaterEqual(len(ledger), 12)
-        cff = [78, 105]
-        for form in ("I0:0000/0011/0101", "I0:0000/0101/0110"):
-            genera = sorted(
-                comp["genus"]
-                for t in ledger[form]["tables"].values()
-                for comp in t["components"]
-                if comp.get("model_degree", 0) >= 3 and "genus" in comp
-            )
-            self.assertEqual(genera, cff, form)
+    def test_all_degree_tables(self):
+        table = ledger("torus_curve_degrees.json")
+        self.assertEqual(set(table), set(CLASSES))
+        # Count all patterns, keeping equal-degree factors within a pattern.
         expected = {
-            "I2:0000/0011/01*0": [90, 105],
-            "I2:0000/0011/010*": [90, 105],
-            "I2:0000/0101/00*1": [105],
-            "I2:0000/0101/01*0": [98],
-            "I2:0000/0101/*001": [89, 105],
-            "I2:0000/0101/*011": [89, 98],
-            "I2:0000/0011/0101": [105],
-            "I2:0000/0101/0110": [98],
+            CFF: {(23,): 16},
+            "I0:0000/0101/0110": {(23,): 16},
+            "I2:0000/*001/01*1": {(1, 1, 1, 43): 8, (46,): 8},
+            "I2:0000/*001/010*": {(1, 1, 44): 8, (1, 45): 8},
+            "I2:0000/*011/01*1": {(1, 1, 1, 43): 8, (46,): 8},
+            "I2:0000/*011/011*": {(1, 1, 44): 8, (1, 45): 8},
+            EFE: {(1, 2, 2, 2, 39): 8, (46,): 8},
+            "I2:0000/0011/010*": {(46,): 16},
+            "I2:0000/0011/0101": {(23,): 16},
+            "I2:0000/01*0/01*1": {(1, 1, 1, 40): 8, (46,): 8},
+            "I2:0000/010*/011*": {(1, 1, 1, 2, 2, 32): 8, (46,): 8},
+            EFC: {(44,): 4, (46,): 12},
+            "I2:0000/0101/*011": {(44,): 4, (46,): 12},
+            "I2:0000/0101/00*1": {(1, 2, 2, 2, 39): 8, (46,): 8},
+            "I2:0000/0101/01*0": {(46,): 16},
+            "I2:0000/0101/0110": {(23,): 16},
         }
-        for form, want in expected.items():
-            genera = sorted(
-                comp["genus"]
-                for t in ledger[form]["tables"].values()
-                for comp in t["components"]
-                if comp.get("model_degree", 0) >= 3 and "genus" in comp
-            )
-            self.assertEqual(genera, want, form)
+        for form, entry in table.items():
+            self.assertEqual(set(entry["degrees"]), KEYS, form)
+            self.assertEqual(Counter(map(tuple, entry["degrees"].values())),
+                             expected[form], form)
 
-    def test_genus_spot_check_regenerates(self) -> None:
-        import shutil
-
-        if not shutil.which("Singular"):
-            self.skipTest("Singular not available")
-        from curve_genus import homogenized_terms, singular_genus
-
-        c = next(x for x in classes() if x["form"] == "I0:0000/0011/0101")
-        F = plane_curve(c["idx"], 1, -1, -1, False)
-        f21 = next(
-            f
-            for f, _ in sp.factor_list(F)[1]
-            if sp.Poly(f, T1, T2).total_degree() == 21
-        )
-        g = singular_genus(homogenized_terms(f21, 21), 3600)
-        self.assertEqual(g, 78)
+    def test_projection_specific_genus_samples(self):
+        # No Singular runs in the regression suite. Check the actual factors
+        # and witnesses attached to the four offline computations.
+        for filename, var in (("curve_genus.json", T3), ("curve_genus2.json", T2)):
+            data = ledger(filename)
+            self.assertEqual(data["eliminate"], str(var))
+            samples = data["classes"][CFF]
+            for pat, genus in (((1, 1, 1, False), 101), ((1, -1, -1, False), 85)):
+                eqs = pattern_equations(CLASSES[CFF], *pat)
+                (factor, m), = projection_polynomial(*eqs, var).factor_list()[1]
+                row, = samples[pattern_key(*pat)]
+                self.assertEqual((row["degree"], row["resultant_multiplicity"]),
+                                 (factor.total_degree(), 2*m))
+                self.assertEqual(smooth_grid_point(factor), [0, 0])
+                self.assertEqual(row["smooth_grid_point"], [0, 0])
+                self.assertEqual(row["singular_genus"], genus)
 
 
-class RationalPointPins(unittest.TestCase):
-    GRID = [("0", "-1"), ("0", "0"), ("0", "1"),
-            ("1", "-1"), ("1", "0"), ("1", "1")]
+class RationalPoints(unittest.TestCase):
+    def test_large_close_roots_and_vertical_specialization(self):
+        m = 10**40
+        f = (T1 - 1) * (T2 - 1) * (m * (T2 - 1) - 1)**2
+        close = sp.Rational(m + 1, m)
+        self.assertEqual(list(rational_points_on(f, 1)),
+                         [(-1, 1), (-1, close), (0, 1), (0, close), (1, None)])
 
-    def test_small_curves_carry_only_the_unrealizable_grid(self) -> None:
-        # Both CFF and both EFF classes (the four classes whose genuine
-        # components have degree <= 23), all distinct pattern curves:
-        # the only rational points with t1-height <= 30 and
-        # t2-denominator <= 2*10^5 are the six grid points.
-        ledger = json.loads(
-            (HERE / "rational_points.json").read_text()
-        )
-        for form in (
-            "I0:0000/0011/0101",
-            "I0:0000/0101/0110",
-            "I2:0000/0011/0101",
-            "I2:0000/0101/0110",
-        ):
-            entry = ledger[form]
-            self.assertGreaterEqual(entry["bound"], 30)
-            self.assertEqual(len(entry["curves"]), 8)
-            self.assertEqual(entry["realizable_total"], 0)
-            for pat, c in entry["curves"].items():
-                self.assertEqual(
-                    sorted(map(tuple, c["points"])),
-                    sorted(map(tuple, self.GRID)),
-                    (form, pat),
+    def test_off_grid_fibers(self):
+        pat = (1, 1, -1, False)
+        eqs = pattern_equations(CLASSES[EFE], *pat)
+        projected = projection_polynomial(*eqs)
+        half = sp.Rational(1, 2)
+        points = [b for a, b in rational_points_on(projected, 2) if a == half]
+        self.assertEqual(points, [-3, -half, sp.Rational(1, 3), 2])
+        polys = [sp.Poly(eq, *SLOPES) for eq in eqs]
+        for b in points:
+            self.assertEqual(rational_lifts(polys, half, b), [-half, 2])
+            for t in (-half, 2):
+                self.assertEqual(slopes_to_pattern_residuals(CLASSES[EFE], (half, b, t), *pat),
+                                 (0, 0))
+
+    def test_complete_height_30_ledger(self):
+        data = ledger("rational_points.json")
+        self.assertEqual((data["bound"], data["slopes"]), (30, 557))
+        self.assertEqual(set(data["classes"]), set(CLASSES))
+        grid = ["-1", "0", "1"]
+        families = Counter()
+        vertical = free = ordinary = 0
+        for form, groups in data["classes"].items():
+            patterns = [key for group in groups for key in group["patterns"]]
+            self.assertCountEqual(patterns, KEYS)
+            for group in groups:
+                n = len(group["patterns"])
+                result = group["result"]
+                lines = result["vertical_t1"]
+                self.assertTrue(set(lines) <= set(grid))
+                if lines:
+                    # Only ECE or EEE matrices occur here.
+                    self.assertIn(selected_classes(form)[0]["role"], ("ECE", "EEE"))
+                vertical += n * len(lines)
+                self.assertCountEqual(
+                    [(a, b) for a, b, _ in result["fibers"]],
+                    [(a, b) for a in grid if a not in lines for b in grid],
                 )
-
-    def test_rational_point_spot_check_regenerates(self) -> None:
-        # Live regeneration at a small bound for one curve: the grid
-        # points must all be found (the search is exhaustive in t2).
-        from fractions import Fraction
-
-        from rational_point_search import rational_points_on
-
-        c = next(
-            x for x in classes() if x["form"] == "I0:0000/0011/0101"
-        )
-        F = plane_curve(c["idx"], 1, -1, -1, False)
-        f21 = next(
-            f
-            for f, _ in sp.factor_list(F)[1]
-            if sp.Poly(f, T1, T2).total_degree() == 21
-        )
-        pts = rational_points_on(f21, 8, 10**6)
-        for a, b in self.GRID:
-            self.assertIn((Fraction(a), Fraction(b)), pts)
+                for _, _, roots in result["fibers"]:
+                    if roots == "all":
+                        self.assertEqual(CLASSES[form][2][0], 0)
+                        free += n
+                    else:
+                        self.assertEqual(roots, grid)
+                        ordinary += n
+                if "family" in result:
+                    family = result["family"]
+                    self.assertEqual(len(family), 4)
+                    self.assertTrue(all(len(roots) == 2 for _, roots in family))
+                    families[form] += n
+        self.assertEqual((vertical, free, ordinary), (144, 72, 1800))
+        self.assertEqual(families, {EFE: 8, "I2:0000/0101/00*1": 8})
 
 
 if __name__ == "__main__":

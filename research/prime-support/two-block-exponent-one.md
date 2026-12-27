@@ -596,8 +596,8 @@ there then forces \(p\equiv1\pmod8\), and the dominant-index bound also gives
 \(k\ge3\).
 
 The smaller block cannot have a corner exception either.  Indeed, suppose
-the \(q\)-exception is a corner and put \(g=\ell-|j_q|\ge1\).  The exact
-corner quotient valuation from Section 9 of
+the \(q\)-exception is a corner and put \(g=\ell-|j_q|\ge1\).  The
+corner quotient lower bound following (29) in
 [block-balance.md](block-balance.md) gives
 
 \[
@@ -706,7 +706,9 @@ U=S^2+\bar S^2=2(r^2-s^2),\qquad
 V=S^2-\bar S^2=4irs.
 \]
 
-The exact valuation \(v_p(U)=2h\) and
+Since the dominant index \(j_p\) is nonzero, (18) of
+[block-balance.md](block-balance.md) and its proof give
+\(v_\pi(U)=v_{\bar\pi}(U)=2h\).  This and
 \(\gcd(r-s,r+s)=1\) show that exactly one of \(r-s,r+s\) is divisible by
 \(p^{2h}\).  With
 
@@ -805,6 +807,8 @@ H_q=\nu\bar\rho^{4\ell},
 
 The same two sign branches, now with the roles of \(p,q\) interchanged, make
 the associated small norm \(n_q\) equal to \(2z_q^2\) or \(4z_q^2\).
+Here \(j_q\ne0\) by Section 6, so the exact power removed from the
+selected factor is \(q^{2g}\) and \(q\nmid z_q\).
 Repeating the edge norm calculation before (31) of
 [block-balance.md](block-balance.md), but retaining the quotient \(\nu\),
 gives

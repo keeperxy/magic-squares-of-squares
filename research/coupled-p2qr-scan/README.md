@@ -5,6 +5,19 @@ identities" attack recommended in
 [`../independent-2026-audit/README.md`](../independent-2026-audit/README.md)
 for the sixteen `p^2 q r` classes left open by the monomial filters.
 
+The [2026-12 comparison with Lavault and Long](../independent-2026-audit/lavault-and-prime-support.md)
+maps these classes to Long's proposed exclusion. The
+[Laurent proof](../laurent-certificates/) now treats all 134 classes
+at every height. Shorter separate arguments cover
+[two ECE classes](two-ece-classes.md) and
+[four angular classes](four-angular-classes.md).
+
+The [corrected slope analysis](coupled-curves.md) replaces the old
+genus and point tables. It excludes distinct entries through first slope
+height 30 with unrestricted rational values of the other slopes. The
+earlier ten-class finiteness argument has been withdrawn. The integer
+prime scans use the Gaussian monomials directly.
+
 ## The exact model
 
 For a fixed class, the four offsets are **explicit monomials in the three
@@ -42,23 +55,19 @@ the derivation and the exact sufficiency argument.
   counts, plus the constructive `l^2` cap theorem (rigidity never doubles
   at odd primes).  Outcomes pinned per rigid prime in
   [l2_rigidity_ledger.json](l2_rigidity_ledger.json).
-- [torus_curve.py](torus_curve.py) /
-  [coupled-curves.md](coupled-curves.md) - the pattern equations as
-  algebraic curves in the rational generator slopes (the argument
-  parametrization; primality never needed for the monomial construction).
-  Degree table of all pattern curves in
-  [torus_curve_degrees.json](torus_curve_degrees.json): genuine coupled
-  components of degree 21-92 plus degenerate/3-value genus-0 components.
-- [slope_search.py](slope_search.py) - exhaustive argument-height search
-  over rational slope triples (bound 20: 2.1M triples, zero candidates;
-  [slope_search_20.json](slope_search_20.json)).
-- [rational_point_search.py](rational_point_search.py) /
-  [curve_genus.py](curve_genus.py) - the Faltings finiteness program:
-  Singular normalization genera (ledger
-  [curve_genus.json](curve_genus.json); CFF classes: genus 78/105) and
-  `t2`-height-capped rational point searches (ledger
-  [rational_points.json](rational_points.json); every swept class: zero
-  realizable points beyond the unrealizable six-point grid).
+- [torus_curve.py](torus_curve.py) and [coupled-curves.md](coupled-curves.md)
+  give the common-denominator slope equations and
+  [projected degrees](torus_curve_degrees.json) for all 256 signed
+  matrix and edge patterns. The largest distinct irreducible factor has
+  degree 46.
+- [slope_search.py](slope_search.py) checks 16,974,593 signed slope
+  triples of height at most 20. The [results](slope_search_20.json) have
+  no all-nonzero hits.
+- [rational_point_search.py](rational_point_search.py) checks
+  [all 557 signed first slopes](rational_points.json) through height 30.
+  [curve_genus.py](curve_genus.py) and [curve_genus2.py](curve_genus2.py)
+  compute [two sample genera](curve_genus.json) of 101 and 85 and
+  [check the other projection](curve_genus2.json).
 - [modular_obstruction.cpp](modular_obstruction.cpp) - a third
   implementation enumerating Gaussian units directly.
 - [smooth_center_scan.cpp](smooth_center_scan.cpp) - exhaustive relation

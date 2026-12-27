@@ -1,255 +1,253 @@
-# The coupled curves: slope coordinates and the rational-point problem
+# Coupled Gaussian equations in rational slopes
 
-## Status
+## Status on 2026-12-27
 
-This note records the 2026-08-23 reduction of the sixteen surviving
-`p^2 q r` classes to explicit algebraic curves, the verified
-correspondence between rational points and (potential) magic squares, the
-committed degree table of the curves, and the first argument-height
-search.  Nothing here is a proof of nonexistence and no counterexample is
-claimed; the global problem remains open.
+**Bounded result.** For the 16 matrices marked `false` in
+[class_table.h](class_table.h) and all 16 sign and edge patterns per
+matrix, every solution with first slope height at most 30 has a zero
+offset. This rules out nine distinct entries at these heights. The other
+two slopes are unbounded in this calculation. Section 4 gives the search and
+the treatment of exceptional fibers. This leaves larger first slopes
+and the unrestricted existence question open.
 
-## 1. The correspondence
+**Correction.** The [audit examples](../independent-2026-audit/lavault-and-prime-support.md#why-the-slope-computations-need-a-separate-check)
+identify two errors in the code at `de45dd8`. The rational paths used
+$(1+it)/(1+t^2)$ as the phase, and the symbolic paths added imaginary
+numerators with different denominators. The old height counts, degree
+table, six-point search, genus tables and ten-class finiteness argument
+are withdrawn. All five JSON files linked below replace those results.
+The previous versions remain in Git. The integer prime scans used the
+Gaussian monomials directly. A [separate finiteness argument](../independent-2026-audit/lavault-and-prime-support.md#a-smaller-geometric-argument-for-our-matrices)
+concerns primitive squares.
 
-Fix a class with local-index matrix `j` and a fixed-`e0` sign/edge
-pattern.  Parametrize each generator quotient `rho = pi/conj(pi)` by the
-slope of `pi` itself:
+## 1. Normalization and search domain
 
-```
-rho(t) = (1 + i t)/(1 - i t),   t = Im(pi)/Re(pi).
-```
+Take three nonzero Gaussian integers $g_s=a_s+i b_s$, block exponents
+$k=(2,1,1)$, index matrix $j$, and center root $e=\prod_s N(g_s)^{k_s}$.
+As in [the Gaussian model](rigidity.md), put
 
-Every rational slope is realized by a Gaussian integer and conversely;
-`t -> rho(t)` is exact in `Q(i)`.  The normalized column
-`x_c = rho^(2 j_p) sigma^(2 j_q) tau^(2 j_r)` is then a `Q(i)` point at
-rational slopes, and the two pattern equations are two polynomials in
-`(t1, t2, t3)` after clearing the never-rationally-vanishing factors
-`(1 + t^2)`.  Eliminating `t3` (resultant of two quartics) gives a plane
-curve `F(t1, t2)`.
+$$
+ z_c=\prod_s g_s^{k_s+j_{s,c}}\bar g_s^{k_s-j_{s,c}},
+ \qquad
+ x_c=\frac{z_c^2}{e^2}=\prod_s\rho(t_s)^{2j_{s,c}},
+ \qquad
+ \rho(t)=\frac{1+it}{1-it}=\frac{(1+it)^2}{1+t^2}.
+$$
 
-Two facts make this correspondence interesting.
+Here $t_s=b_s/a_s$. We have $N(z_c)=e^2$, so the signed offsets
+$e^2 D_c=\operatorname{Im}(z_c^2)$, with $D_c=\operatorname{Im}(x_c)$,
+give squares $e^2\pm e^2D_c=(\operatorname{Re}z_c\pm\operatorname{Im}z_c)^2$.
+The construction allows composite norms too. Zero or repeated offset
+magnitudes force repeated entries. Scaling any generator by a nonzero
+integer leaves the normalized equations unchanged.
 
-**(a) Primality is never needed for the construction.**  For *any*
-Gaussian integers `(pi, beta, gamma)` with `N(pi)^2 N(beta) N(gamma) =
-e^2`, the monomial `z_c` gives `d_c = |Im(z_c^2)|` in `S_e`
-(`e^2 +- d_c = (Re z_c +- Im z_c)^2`), and the pattern equations depend
-only on the slopes.  Scaling `pi -> k*pi` changes nothing in the pattern
-and freely grows the entries.  Hence a slope triple with all four offsets
-nonzero that solves some pattern yields, for every scaling, a genuine
-`3 x 3` magic square of (distinct, positive) squares -- a counterexample
-to the open problem, *provided* the nine entries check out in
-`verify_candidate`.  Conversely:
+Use reduced slopes $b/a$ with $a>0$, $|b|\le a$ and height
+$\max(a,|b|)=a$. A unit rotation of the generator changes $\rho$ at most
+by a sign and preserves this height after reduction. It sends a steep
+slope to $-1/t$ and a vertical generator to a real one. Thus this interval
+covers all directions for these even exponents. Both endpoints are
+counted. Conjugating one generator can change the relative phases,
+so both signs are searched independently in each bounded coordinate.
 
-**(b) Prime-support solutions live on the curves.**  Every solution with
-prime `p, q, r = 1 mod 4` is classified by the committed switching-class
-machinery into one of the 134 classes, and the sixteen survivors carry
-the monomial model above; its slopes are rational.  Therefore:
+The columns are the two corners followed by the two edges. Fix the
+overall sign by $e_0=1$, choose $e_1,e_2,e_3\in\{-1,1\}$, and let
+$(s,d)=(2,3)$ or $(3,2)$ according to `swap`. The residuals are
 
-> If all sixteen classes' curves have only degenerate rational points
-> (points whose four `Im(x_c)` all vanish or repeat so that `verify_candidate`
-> fails on distinctness), then no magic square of squares with
-> prime-support center root `p^2 q r` exists, of any size.
+$$
+ e_2D_s-D_0-e_1D_1,\qquad e_3D_d-D_0+e_1D_1.
+$$
 
-This is the "couple then project globally" attack of the independent
-audit, now with exact objects.  Note the honest asymmetry: for
-composite-norm centers the sixteen monomial models cover only part of the
-configuration space, so the converse implication is one-sided there.
+For each column the denominator before cancellation is
+$L_c=\prod_s(1+t_s^2)^{2|j_{s,c}|}$. Multiply its numerator by $L/L_c$
+before forming the sums, where $L=\prod_s(1+t_s^2)^{2k_s}$ is positive
+at every rational triple. For `I2:0000/0101/*001` at $(1,0,1/2)$ the
+four $D_c$ are $(0,-24,24,24)/25$. Both equations vanish for
+$(e_1,e_2,e_3)=(1,-1,1)$ without a swap. The old first polynomial gave
+18. This example has a zero corner.
 
-The projection `F` vanishing is *necessary* for a rational solution (the
-`t3` fiber may be algebraic only); the correspondence tests pin the
-solution-direction, and any candidate from a search is re-verified in
-full Gaussian arithmetic before anything is claimed.
+## 2. Resultants and degrees
 
-## 2. The degree table
+[torus_curve.py](torus_curve.py) forms the two polynomials $L$ times
+the residuals. Write $t=t_3$. Each quartic has the form
 
-`torus_curve.py` builds every pattern's resultant and factors it over
-`Q` (ledger: [torus_curve_degrees.json](torus_curve_degrees.json)).  The
-outcome is uniform in structure across all sixteen classes: the curve
-splits into **small components -- lines and conics -- plus one genuine
-coupled component**:
+$$
+ f(t)=a(1-t^2)^2+b(1-t^2)t+ct^2.
+$$
 
-| class (role) | component degrees over the 16 patterns |
-| --- | --- |
-| `I0:0000/0011/0101` (CFF) | (21) or (23) |
-| `I0:0000/0101/0110` (CFF) | (21) or (23) |
-| `I2:0000/*001/01*1` (ECE) | (1, 91) or (92) |
-| `I2:0000/*001/010*` (ECE) | (1, 87) or (88) |
-| `I2:0000/*011/01*1` (ECE) | (1, 91) or (92) |
-| `I2:0000/*011/011*` (ECE) | (1, 87) or (88) |
-| `I2:0000/0011/01*0` (EFE) | (81) or (92) |
-| `I2:0000/0011/010*` (EFE) | (81) or (92) |
-| `I2:0000/0011/0101` (EFF) | (23) |
-| `I2:0000/01*0/01*1` (EEE) | (1, 1, 1, 80) or (92) |
-| `I2:0000/010*/011*` (EEE) | (1, 1, 1, 2, 2, 64) or (92) |
-| `I2:0000/0101/*001` (EFC) | (81) or (92) |
-| `I2:0000/0101/*011` (EFC) | (81) or (92) |
-| `I2:0000/0101/00*1` (EFE) | (92) |
-| `I2:0000/0101/01*0` (EFE) | (92) |
-| `I2:0000/0101/0110` (EFF) | (23) |
+This follows from the real and imaginary parts of $(1\pm it)^4$
+and the balanced factor $(1+t^2)^2$. The code checks the coefficient
+identities and works with $q(X)=aX^2+bX+c$. For the two equations,
 
-The small components are not noise: they carry the degenerate families.
-The line `t1 = 0` is the real-generator locus, and the genus-0 conics of
-`I2:0000/010*/011*` carry the **three-distinct-value family** -- the
-classical degenerate squares of the multimagie lineage (a non-distinct
-square has 1 or 3 distinct values; the 3-value family is parametrizable,
-and here it literally sits on rational curves inside the coupled
-variety).  The genuine components have degrees 21-92; a smooth plane
-curve of degree `d >= 4` already has genus `>= 3`, so if the genuine
-components are irreducible of geometric genus `>= 2`, Faltings gives
-*finitely many* rational points per (class, pattern) -- the next target
-of this attack (singularity analysis pending; see Section 4).
+$$
+ \operatorname{Res}_t(f_1,f_2)=
+ \operatorname{Res}_X(q_1,q_2)^2.
+$$
 
-## 3. The argument-height search
+Indeed, over a splitting field each root $\alpha$ contributes
+$1-t^2-\alpha t$. The resultant for a pair of such factors is
+$-(\alpha-\beta)^2$. There are four pairs, and leading coefficients
+give the same powers on both sides. The polynomial identity persists
+under specialization with the original degree conventions. It also
+applies to the quartics in $t_2$ used in Section 5.
 
-[slope_search.py](slope_search.py) enumerates rational slope triples
-`b/a`, `0 <= b <= a <= bound`, over all 16 classes and all 16 patterns,
-in exact `Fraction` arithmetic, and classifies hits:
+The [degree table](torus_curve_degrees.json) lists total degrees of
+**distinct irreducible factors over $\mathbb Q$** of the $t_3$ resultant.
+A repeated number means different factors of that degree. Multiplicities
+of the factors are omitted. Each line below applies separately to every
+listed class. Indices count the 16 retained matrices in file order from
+zero, as in the [audit](../independent-2026-audit/lavault-and-prime-support.md#which-16-cases-long-treats).
 
-- fully degenerate (all four `Im = 0`): the trivial all-equal square;
-- exactly one zero offset: the three-distinct-value family (counted,
-  sampled, not candidates);
-- all four offsets nonzero: a **candidate**, immediately re-embedded and
-  run through `verify_candidate`; a pass would be a counterexample.
-
-Verified outcome at `bound = 12` (46 slopes, 103,823 triples, 16
-classes): **zero candidates**; 1,128 three-value hits; 25 fully
-degenerate class-triples.  At `bound = 20` (129 slopes, 2,146,689
-triples, ~1.6 h): **zero candidates**, 3,096 three-value hits (ledger
-[slope_search_20.json](slope_search_20.json)).  The committed exhaustive
-scans bound the *norms* of the generators (`p, q, r <= 2*10^4`); this
-search bounds the *arguments* -- a genuinely new axis, and by the
-scaling remark in Section 1 an empty candidate set at height `H` cannot
-be contradicted by any entry-size bound (a hit would scale to
-arbitrarily large entries).
-
-## 4. Finiteness (Faltings)
-
-The computational pillars of a finiteness theorem per class, all
-machine-verified:
-
-**(i) Exceptional components are unrealizable or empty.**  The only
-pattern-curve components that are not genuine coupled curves are lines
-`t1 = 0` (the ECE classes and `I2:0000/01*0/01*1`), the lines
-`t1 = +-1` (both EEE classes), and the two vertical conics
-`t1^2 +- 2 t1 - 1` (`I2:0000/010*/011*` only).  A generator slope of
-`0` or `+-1` forces its norm to be a square or twice a square -- never
-an odd prime `= 1 mod 4` -- so prime-support points avoid every line;
-the conics have no rational point at all (their `t1`-values are
-`1 +- sqrt(2)`).
-
-**(ii) Genuine components have high genus.**  Genus is a birational
-invariant, so any plane model of the pattern curve works: eliminating
-`t2` (degree 4 in both equations) instead of `t3` gives a second plane
-model of the same curve, usually irreducible of degree 22-23, which
-Singular normalizes in seconds where the degree-81-92 `t3`-models exceed
-4 h.  Driver [curve_genus2.py](curve_genus2.py), ledger
-[curve_genus2.json](curve_genus2.json) (the `t3`-model ledger
-[curve_genus.json](curve_genus.json) keeps the original CFF values and
-the honest timeout record):
-
-| class (role) | t2-model degree(s) | geometric genus |
+| Indices | Role | Degree lists and number of patterns |
 | --- | --- | --- |
-| `I0:0000/0011/0101` (CFF) | 23 | 78 and 105 |
-| `I0:0000/0101/0110` (CFF) | 23 | 78 and 105 |
-| `I2:0000/0011/01*0` (EFE) | 23 | 90 and 105 |
-| `I2:0000/0011/010*` (EFE) | 23 | 90 and 105 |
-| `I2:0000/0101/00*1` (EFE) | 23 | 105 |
-| `I2:0000/0101/01*0` (EFE) | 23 | 98 |
-| `I2:0000/0101/*001` (EFC) | 23 | 89 and 105 |
-| `I2:0000/0101/*011` (EFC) | 22/23 | 98 and 89 |
-| `I2:0000/0011/0101` (EFF) | 23 | 105 |
-| `I2:0000/0101/0110` (EFF) | 23 | 98 |
+| 0, 1 | CFF | (23) × 16 |
+| 2, 4 | ECE | (1, 1, 1, 43) × 8 and (46) × 8 |
+| 3, 5 | ECE | (1, 1, 44) × 8 and (1, 45) × 8 |
+| 6, 13 | EFE | (1, 2, 2, 2, 39) × 8 and (46) × 8 |
+| 7, 14 | EFE | (46) × 16 |
+| 8, 15 | EFF | (23) × 16 |
+| 9 | EEE | (1, 1, 1, 40) × 8 and (46) × 8 |
+| 10 | EEE | (1, 1, 1, 2, 2, 32) × 8 and (46) × 8 |
+| 11, 12 | EFC | (44) × 4 and (46) × 12 |
 
-The CFF rows double as the model-independence cross-check: the `t2`
-model reproduces the `t3`-model genera 78/105 exactly.  **Ten of the
-sixteen classes are finiteness-complete** (all components of genus
-72-105, far beyond 2).  The four ECE classes and two EEE classes have no
-small plane model (`t2`-models of degree 64-92, `t1`-model 120); their
-full normalizations are **memory-infeasible on this machine** (Singular
-RSS climbs past 4.85 GiB under a hard watchdog; smaller caps kill
-earlier, and modular `modNormal` does not accept the projective
-presentation).  Completing their genus table needs either a bigger-RAM
-host, Macaulay2 with Maple's integral-basis engine, or the
-per-singularity Hamburger-Noether delta route; the ledger records the
-attempts honestly.  The ten-class finiteness theorem is unaffected.
+A rational solution must project to a zero of the resultant. Some
+projected points may have common roots only over an extension or at
+infinity. Low-degree factors matter here. For instance, indices 6 and
+13 have lines and conics with rational points away from the grid.
 
-Geometrically reducible components would also give finiteness (rational
-points of a `Q`-irreducible but geometrically split curve lie in
-conjugate-intersections), so genus `>= 2` is a sufficient, not necessary,
-record.
+## 3. Direct search through height 20 in all three slopes
 
-**(iii) The `t3`-fiber is finite at every realizable point.**  The two
-`t3`-quartics vanish identically only at `(t1, t2)` in
-`{(0, 0), (0, +-1)}`, and only for eight mixed-sign patterns of the two
-EFC classes (full 16 x 16 sweep, 2026-08-23) -- points on the excluded
-real-generator line with excluded `t2`-slope.  Everywhere else the fiber
-has at most 16 points.
+[slope_search.py](slope_search.py) precomputes each row's phase powers
+scaled by $N(g_s)^{2k_s}$. Their column products give the Gaussian
+integers $z_c^2$. A sign pattern is possible only when the two absolute
+edge values are $|D_0+D_1|,|D_0-D_1|$ in some order. This filter works
+for either sign on the second corner. The script checks the individual
+patterns on surviving nonzero tuples and sends every all-nonzero hit to
+[the integer verifier](../prime-power-rigidity/targeted_reconstruction.py).
 
-**Theorem (finiteness, status: verified for ten of the sixteen classes).**
-For each class whose genuine components all have normalization genus
-`>= 2`: only finitely many rational slope triples solve its patterns
-outside the excluded lines (Faltings on each component, plus (iii));
-each slope triple corresponds to at most finitely many prime-support
-generator triples (the primitive representative is unique up to units);
-hence the class has at most **finitely many** prime-support `p^2 q r`
-realizations, of any size.  Verified so far for both CFF, all four EFE,
-both EFC, and both EFF classes (the ECE and EEE genera are being
-computed).  Stated honestly: this is finiteness, not
-emptiness -- exhibiting or excluding the finitely many points per curve
-(Chabauty / Mordell-Weil sieve) is the next step, and the
-argument-height searches (Section 3) found none through bound 20 for the
-full sweep direction.
+The [height-20 run](slope_search_20.json) used 257 slopes per coordinate,
+16,974,593 ordered triples and all 16 matrices. The units of counting
+differ for the first two rows.
 
-## 4b. The six-point grid: rational points of the CFF curves
+| Outcome | Count |
+| --- | ---: |
+| All four offsets zero, counted once per matrix and slope triple | 432 |
+| Zero and one positive offset magnitude, counted per matrix, triple and pattern | 60,832 |
+| Other pattern hits with a zero offset | 0 |
+| Pattern hits with all four offsets nonzero | 0 |
 
-[rational_point_search.py](rational_point_search.py) enumerates `t1`
-with `0 <= b <= a <= bound` and finds every rational `t2` on each
-genuine component with denominator up to `2*10^5`: the specialized
-univariate is solved numerically to 40 digits, candidates are
-recognized by continued fractions, and every recognition is verified
-exactly by substitution (ledger
-[rational_points.json](rational_points.json)).
+## 4. Exact search with first slope height at most 30
 
-Verified outcome (the four classes with small genuine components -- both
-CFF and both EFF -- all 32 distinct pattern curves, `t1`-height `<= 30`):
-every genuine component carries **exactly the six rational points**
-`{0, 1} x {-1, 0, 1}` -- the same grid for every curve, with no further
-rational point of `t2`-denominator `<= 2*10^5` -- and every grid point
-has unrealizable `t1` (a square or twice a square norm, never an odd
-`1 mod 4` prime).  In particular **no realizable rational point exists
-on any CFF/EFF pattern curve with `t1`-height `<= 30` and
-`t2`-denominator `<= 2*10^5`**, so no prime-support realization of these
-four classes has `t1`-height `<= 30`.  The remaining twelve classes'
-curves (genuine degrees 64-92) are being swept at `t1`-height `<= 12`.
+[rational_point_search.py](rational_point_search.py) used all 557 signed
+first slopes with height at most 30. The former numerical search omitted
+negative first slopes, discarded some factors by degree, skipped failed
+root solves and reduced approximations to machine precision. Its point
+records did not check rational lifts.
 
-Conjecture (emptiness target): the six grid points are the *complete*
-rational point sets of the genuine components (all classes).  Combined
-with the finiteness theorem this would make every class empty of
-prime-support realizations: every prime-support solution projects to a
-rational point of some pattern curve, and all such points are
-unrealizable.  Proving the conjecture -- Chabauty on a quotient of the
-genus-78/105 curves, a covering argument, or a Mordell-Weil sieve
-against the known grid -- is the next step of this attack.
+For each pattern the new calculation specializes the resultant square
+root in Section 2 at every first slope. SymPy's `ground_roots` extracts
+every linear factor over the rationals, with no bound on $t_2$. A zero
+polynomial is recorded as a vertical line. For every other projected
+point we factor the gcd of the two original specialized equations in
+$t_3$ over the rationals. If both equations are identically zero the
+fiber is all of $\mathbb Q$. Otherwise each rational root is checked in
+the original phase equations. Failed calculations terminate the run.
 
-## 5. Next steps
+Only proportional projection polynomials share a root list. Every
+pattern gets its own lift calculation. The [point ledger](rational_points.json)
+groups identical results afterwards. A `family` represents the exact
+same formulas at **every** scanned $t_1$ with $0<|t_1|<1$. The formulas
+are used only to compress the output. Expanding the ledger recovered
+all 256 raw pattern records.
 
-1. **Genus of the genuine components.**  Singularity analysis of the
-   degree 21-92 factors (and of the degree-21/23 CFF and EFF curves,
-   the smallest); geometric genus `>= 2` plus Faltings gives finiteness
-   of rational points per class-pattern.  Note the clean classes'
-   components (81-92) are the big ones; the rigid classes own the small
-   genuine curves.
-2. **Structure of the three-value locus.**  The conic components deserve
-   exact parametrization -- they are the classical family seen from the
-   coupled side, and their intersection with the genuine components
-   constrains where degenerate points can lie.
-3. **Deeper argument-height searches** (and eventually `t3`-fiber-aware
-   curve-point search instead of box search).
+### The 554 first slopes with $0<|t_1|<1$
 
-## Reproduce
+Fourteen matrices had no rational projected point here. The other two
+each gave points for eight patterns. Define
+
+$$
+ A(s)=\left\{s,-1/s,\frac{1+s}{1-s},\frac{s-1}{s+1}\right\}.
+$$
+
+For index 6 (`I2:0000/0011/01*0`) the four $t_2$ values are $A(-t_1)$.
+For index 13 (`I2:0000/0101/00*1`) they are $A(t_1)$. For both matrices
+$t_3$ runs over either the first pair or the last pair of $A(-t_1)$,
+according to the pattern. This gives
+$2\cdot8\cdot554\cdot4=35{,}456$ projected points counted with matrix
+and pattern, and 70,912 rational lifts.
+
+These points are degenerate. Put $U=\rho(t_1)^2$, $V=\rho(t_2)^2$ and
+$W=\rho(t_3)^2$. The four transforms in $A(s)$ preserve $\rho(s)^2$
+up to sign, so $W=\pm U^{-1}$. For index 6, $V=\pm U^{-1}$ and
+$x_0=U^{-2}V^{-1}W^{-1}=\pm1$. For index 13, $V=\pm U$ and
+$x_1=U^{-2}VW^{-1}=\pm1$. In each case the other three columns equal
+$\pm U^{-2}$. Direct integer evaluation of all 70,912 lifts also gave
+one zero corner and one common nonzero magnitude.
+
+### The three first slopes in $G=\{-1,0,1\}$
+
+For these slopes $U=\pm1$. Counting each matrix and pattern separately,
+the calculation gave the following cases.
+
+* At 1,800 isolated projected points both remaining slopes are in $G$
+  with all three choices of $t_3$ available. All four offsets vanish.
+* At 72 further points $t_2\in G$ and every rational $t_3$ works. They
+  belong to indices 11 and 12, where the third row is zero at column
+  0. Thus $x_0=\pm1$.
+* At 144 specializations the resultant vanishes for every $t_2$.
+  The program records these vertical lines without enumerating their
+  lifts. They occur only in the ECE and EEE matrices.
+
+The last case also forces a zero offset, as follows directly from the
+rows. In the EEE matrices one edge has both lower indices zero. In the
+ECE matrices write $V=\exp(iq)$ and $W=\exp(ir)$. The corner magnitudes are
+$|\sin r|$ and $|\sin(r-q)|$, and one edge has magnitude $|\sin q|$.
+A pattern would imply
+$\sin^2 r=(\sin(r-q)\pm\sin q)^2$. Subtracting
+$\sin^2(r-q)+\sin^2 q$ from both sides gives
+
+$$
+ 2\sin(r-q)\sin q\,(\cos r\mp1)=0.
+$$
+
+Each possibility makes at least one of the three offsets zero. This
+settles distinctness on the vertical lines without determining their
+rational point sets. Together these cases establish the bounded result
+at the start of this note for exactly the 16 matrices under study.
+
+## 5. Sample genera of projected factors
+
+[Eliminating $t_3$](curve_genus.json) and [eliminating $t_2$](curve_genus2.json)
+were computed independently for two patterns of `I0:0000/0011/0101`.
+Each of the four resultants has one degree-23 factor of multiplicity
+four. The origin is a smooth rational point on each factor. This
+certifies geometric irreducibility because distinct conjugate components
+of a rationally irreducible curve would all pass through any rational
+point, making it singular.
+
+| $(e_1,e_2,e_3)$, no swap | Genus in $(t_1,t_2)$ | Genus in $(t_1,t_3)$ |
+| --- | ---: | ---: |
+| $(1,1,1)$ | 101 | 101 |
+| $(1,-1,-1)$ | 85 | 85 |
+
+The [first driver](curve_genus.py) and [second driver](curve_genus2.py)
+use Singular `normal.lib` on the homogenized factors. Equal degrees
+already give different genera in this sample. Agreement between the two
+projections for a given pattern establishes no birational map. No genus
+is assigned to the original three-slope locus or to uncomputed patterns.
+A general finiteness argument via these projections would also have to
+handle exceptional components and fibers.
+
+## Reproduction
+
+Run in this directory with Python and SymPy. The last two commands
+also require Singular. The recorded calculations used SymPy 1.14.0
+and Singular 4.4.1. Use `--raw` on the point search to emit each
+individual finite fiber.
 
 ```sh
-python3 -m unittest -v test_torus_curve.py   # correspondence + degree pins
-python3 slope_search.py --bound 12           # ~4 minutes
-python3 torus_curve.py --json /tmp/deg.json  # full degree table (~1 h)
+python3 torus_curve.py --json torus_curve_degrees.json
+python3 slope_search.py --bound 20 --json slope_search_20.json
+python3 rational_point_search.py --bound 30 --json rational_points.json
+python3 curve_genus.py --classes I0:0000/0011/0101 --pattern 1 1 1 0 --pattern 1 -1 -1 0 --json curve_genus.json
+python3 curve_genus2.py --classes I0:0000/0011/0101 --pattern 1 1 1 0 --pattern 1 -1 -1 0 --json curve_genus2.json
 ```

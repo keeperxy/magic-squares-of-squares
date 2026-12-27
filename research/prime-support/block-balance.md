@@ -463,9 +463,8 @@ the omitted fourth opposite pair.
 
 ## 9. Divisibility forced by the exceptional offset
 
-The unique-exception case has an additional two-sided divisibility that is
-not part of the height argument.  This does not yet exclude the case, but it
-gives a smaller exact identity on which a further descent would have to act.
+We first work with any block having a unique exception.  Dominance will
+only be assumed where indicated.  Write \(d_0\) for the exceptional offset.
 
 Let the exceptional offset have local index \(j\), with \(|j|<k\), and put
 
@@ -524,24 +523,26 @@ Since \(R\) is rational, it has the same \(\bar\pi\)-valuation.  Looking at
 \tag{17}
 \]
 
-In fact this valuation is exact.  The valuation of \(R\) is
-\(2h+4|j|>2h\), so the two terms on the right of (15) must cancel at
-valuation \(2h\).  Hence
+Put \(t=v_{\bar\pi}(U)\), which is finite since
+\(\operatorname{Im}(\pi^{4k}U)=d_0>0\).  If \(j\ne0\), (16) gives
+\(v_{\bar\pi}(R)>2h\), forcing cancellation at valuation \(2h\) in
+(15).  For \(j=0\) the two known valuations are equal.  Thus
 
 \[
-v_{\bar\pi}(U)=2h.
+t\ge 2h,\qquad t=2h\ \text{if }j\ne0.
 \]
 
-The partner \(V\) is a \(\bar\pi\)-unit.  For example, if \(c\) is
-exceptional, the exact unit relation says
+The partner \(V\) is a \(\bar\pi\)-unit.  Indeed, let \(F\) be the
+residual square of the remaining unit offset, the one outside the pair
+used to form \(U,V\).  In every row of the table, Section 7 gives
 
 \[
-F_a-F_b=F_d-n\bar\pi^{4k}
+F=V+\nu T,\qquad T=\bar\pi^{4k},\qquad
+\nu\in\mathbb Z\setminus\{0\}.
 \]
 
-for an integer \(n\), so \(V\equiv F_d\not\equiv0\pmod{\bar\pi}\).
-The other three rows follow from the other three relations in exactly the
-same way.
+For a corner exception this uses the halved relation.  Hence
+\(V\equiv F\not\equiv0\pmod{\bar\pi}\).
 
 The two residual squares used to form \(U,V\) have equal norm.  Consequently
 
@@ -549,15 +550,23 @@ The two residual squares used to form \(U,V\) have equal norm.  Consequently
 \operatorname{Re}(U\bar V)=0,
 \]
 
-so \(U/V\in i\mathbb Q\).  Write \(U/V=i r/s\) with coprime rational
-integers \(r,s\).  Because \(V\) is a \(\bar\pi\)-unit, (17) says that
-\(p^{2h}\mid r\).  A rational integer has the same \(\pi\)- and
-\(\bar\pi\)-valuation, and therefore
+so \(U/V\in i\mathbb Q\).  Its valuations at \(\pi,\bar\pi\) are
+equal, giving \(v_\pi(U)=t+v_\pi(V)\ge t\).  In particular
 
 \[
-\boxed{p^{2h}\mid U\quad\text{in }\mathbb Z[i].}
+\boxed{p^{2h}\mid p^t\mid U\quad\text{in }\mathbb Z[i].}
 \tag{18}
 \]
+
+Now \(U+V\) is a unit at both primes over \(p\), being a residual square
+or twice one.  Thus \(v_\pi(V)=0\) and \(v_\pi(U)=t\).  In
+\[
+ 2i d_0=\pi^{4k}U-\bar\pi^{4k}\bar U
+\]
+the two \(\bar\pi\)-valuations are \(t\) and \(4k+t\).  Consequently
+\(t=v_p(d_0)\), including any extra divisibility of a balanced offset
+in (1).  [Christopher D. Long's audit](https://github.com/long-mathematics/magic-square-of-squares/blob/01c62e5f24f399e4736a58a921f142bb3e7bd4d3/audits/schwarz-p2qr.md)
+identified the missing \(j=0\) case in the earlier inference after (17).
 
 There is a substantially stronger size consequence than the triangle bound
 on \(U\).  Absorb the sign between its two residual squares into one square
@@ -573,8 +582,8 @@ and for an exceptional corner write
 2U=x^2+y^2,
 \]
 
-where \(N(x)=N(y)=M^2\).  Since \(p\) is odd, (18) makes
-\(\pi^{2h}\) divide one of \(x+iy,x-iy\); the two factors are coprime at
+where \(N(x)=N(y)=M^2\).  Since \(p\) is odd, exactly one of
+\(x+iy,x-iy\) has \(\pi\)-valuation \(t\).  The other is a unit at
 \(\pi\) because \(x,y\) are local units.  Equal norms give the identities
 
 \[
@@ -583,21 +592,22 @@ where \(N(x)=N(y)=M^2\).  Since \(p\) is odd, (18) makes
 \overline{x-iy}= iM^2\frac{x-iy}{xy}.
 \]
 
-The multipliers are local units at \(p\).  Thus whichever linear factor is
-divisible by \(\pi^{2h}\) is also divisible by \(\bar\pi^{2h}\), and hence by
-the rational integer \(p^{2h}\).  Its modulus is strictly less than \(2M\):
-equality in the triangle inequality would make \(x=\pm iy\), forcing
+The multipliers are local units at \(p\).  The selected factor therefore
+has valuation \(t\) at both primes, so \(p^t\) divides it.
+Its modulus is strictly less than \(2M\).
+Equality in the triangle inequality would make \(x=\pm iy\), forcing
 \(x^2+y^2=0\), whereas the exceptional offset is positive.  Moreover,
 \(x\) and \(y\) are odd Gaussian integers, so \(x\pm iy\) is divisible by
 \(1+i\).  This factor is coprime to \(p\).  Therefore
 
 \[
-\boxed{\sqrt2\,p^{2h}<2M,\quad\text{or equivalently}\quad
-p^{2h}<\sqrt2\,M.}
+\boxed{p^{2h}\le p^t<\sqrt2\,M.}
 \tag{19}
 \]
 
-In particular, a dominant block cannot have a balanced exceptional
+### Consequences of dominance
+
+Suppose \(p^k>M\).  A dominant block cannot have a balanced exceptional
 representation.  If \(|j|=0\), then \(h=k\), while
 \(p^k>M\) and (19) would give \(M^2<p^{2k}<2M\), impossible here
 (the balance bound already forces \(M>1\), and \(M\) is odd).  Hence every
@@ -681,7 +691,9 @@ k\ge3,\qquad
 \tag{22}
 \]
 
-Finally put \(U=p^{2h}U_0\).  Dividing (15) by
+### Identities for an arbitrary exceptional block
+
+Drop the dominance assumption.  Put \(U=p^{2h}U_0\).  Dividing (15) by
 \(p^{2h}\pi^{4|j|}\) and using (16) yields the exact descended identity
 
 \[
@@ -695,44 +707,35 @@ G_0-\pi^{4h}U_0=n_0\bar\pi^{4|j|},
 Thus the original exponent \(k=h+|j|\) splits into a rational divisibility
 of \(U\) and a new pure Gaussian divisor of exponent \(|j|\).
 
-There is an exact small-factor normal form for the same reduction.  In the
-linear-factor argument leading to (19), both factors satisfy
+In the factorization leading to (19), change the sign of \(y\) if
+necessary and remove the full power of \(p\) from the selected factor.
 
 \[
-v_\pi(x\mathbin\pm iy)=v_{\bar\pi}(x\mathbin\pm iy),
-\]
-
-by the two displayed conjugation identities.  Their product is \(U\) in the
-edge case and \(2U\) in the corner case.  Since
-\(v_{\bar\pi}(U)=2h\), the factor selected there has valuation exactly
-\(2h\) at both primes above \(p\), and the other factor is a \(p\)-unit.
-After changing the sign of \(y\), write the selected factor as
-
-\[
-L=x+iy=p^{2h}W,
+L=x+iy=p^tW,
 \qquad p\nmid N(W),
 \qquad 1+i\mid W.
 \tag{24}
 \]
 
-Put \(n=N(W)\).  Then \(n\) is a positive even integer, and the strict
-triangle estimate together with dominance and (22) gives
+Put \(n=N(W)\).  It is a positive even integer.  The triangle estimate
+gives the first bound below, and dominance gives the second.
 
 \[
-0<n<\frac{4M^2}{p^{4h}}<4p^{2(|j|-h)}.
+0<n<\frac{4M^2}{p^{2t}},
+\qquad p^k>M\ \Longrightarrow\ n<4p^{2(|j|-h)}.
 \tag{25}
 \]
 
 The equal-norm conjugation identity gives
-\(iy/W=\overline{x/W}\).  Hence there is a \(t\in\mathbb Q\) such that,
-with \(P=p^{4h}\) and \(m=M^2\),
+\(iy/W=\overline{x/W}\).  Hence there is a \(\lambda\in\mathbb Q\)
+such that, with \(P=p^{2t}\) and \(m=M^2\),
 
 \[
-x=W\left(\frac{p^{2h}}2+it\right),
+x=W\left(\frac{p^t}2+i\lambda\right),
 \qquad
-y=W\left(-t-i\frac{p^{2h}}2\right),
+y=W\left(-\lambda-i\frac{p^t}2\right),
 \qquad
-m=n\left(\frac P4+t^2\right).
+m=n\left(\frac P4+\lambda^2\right).
 \tag{26}
 \]
 
@@ -744,31 +747,29 @@ x^2-y^2=\frac{W^2}{n}(nP-2m).
 \]
 
 Up to an overall sign, the partner \(V\) is the right side of (27) for an
-edge exception and half that value for a corner exception.  The exact
-unit-triple identity therefore becomes, with \(T=\bar\pi^{4k}\),
+edge exception and half that value for a corner exception.  Thus
+\(|V+\nu T|=m\) gives
 
 \[
-\left|\frac{W^2}{n}(nP-2m)\mathbin\pm T\right|=m
+\left|\frac{W^2}{n}(nP-2m)\mathbin\pm\nu T\right|=m
 \quad\text{(edge)},
 \]
 
 or
 
 \[
-\left|\frac{W^2}{2n}(nP-2m)\mathbin\pm T\right|=m
+\left|\frac{W^2}{2n}(nP-2m)\mathbin\pm\nu T\right|=m
 \quad\text{(corner)}.
 \tag{28}
 \]
 
-The corner equation has a stronger form even without dominance.  Retain the
-integer quotient \(\nu\ne0\) in the coefficient-\(\{2,1,1\}\) identity, so
-that its last term is \(\nu T\), and put
+Here \(\nu=\pm1\) for a dominant block.  In both cases put
 
 \[
 E=nP-2m,\qquad C=\operatorname{Re}(W^2\bar T)\in\mathbb Z.
 \]
 
-Squaring and multiplying by \(n\) gives
+For a corner exception, squaring and multiplying by \(n\) gives
 
 \[
 n\left(m^2-\nu^2p^{4k}-\frac{E^2}{4}\right)=\pm\nu EC.
@@ -781,42 +782,38 @@ Here \(p\nmid C\).  Indeed,
 2C=W^2\bar T+\bar W^2T,
 \]
 
-and reduction modulo \(\pi\) kills the first term but not the second:
-\(\bar W\) is a \(\pi\)-unit by (24), and
-\(T=\bar\pi^{4k}\) is also a \(\pi\)-unit.  On the other hand,
-\(E\) is a \(p\)-unit, and direct expansion of the left side of (29) is
+and modulo \(\pi\) only the second term survives, since (24) makes
+\(\bar W\) a \(\pi\)-unit.  Also \(E\equiv-2m\not\equiv0\pmod p\).
+Moving the quadratic term in \(\nu\) across in (29) gives
 
 \[
-np^{4h}
-\left(
-nm-\frac{n^2}{4}p^{4h}-\nu^2p^{4(k-h)}
-\right).
+n^2p^{2t}\left(m-\frac n4p^{2t}\right)
+=\nu\left(n\nu p^{4k}\mathbin\pm EC\right).
 \]
 
-It follows first that \(v_p(\nu)\ge4h\).  With this information, the
-parenthesized factor is congruent to \(nm\not\equiv0\pmod p\).  Hence every
-corner exception satisfies the exact quotient valuation
+Both parentheses are \(p\)-units, as is \(n\).  This calculation works
+even if \(2t>4k\).  Every corner exception therefore satisfies
 
 \[
-\boxed{v_p(\nu)=4h.}
+\boxed{v_p(\nu)=2t=2v_p(d_0)\ge4h.}
 \]
 
-For a dominant block, Section 7 gives \(|\nu|=1\), which contradicts this
-valuation.  Therefore
+Equality with \(4h\) follows for \(j\ne0\).  For a dominant block,
+Section 7 gives \(|\nu|=1\), which contradicts the lower bound.  Therefore
 
 \[
 \boxed{\text{a dominant prime-power block cannot have a corner exception}.}
 \tag{30}
 \]
 
-The surviving edge case also has an exact quotient restriction.  Retain its
-integer coefficient-\(\{1,1,1\}\) quotient \(\nu\).  Squaring gives
+For any edge exception, squaring the first equation of (28) gives
 
 \[
 n\bigl(m^2-\nu^2p^{4k}-E^2\bigr)=\pm2\nu EC.
 \]
 
-Modulo \(p\), the left side is \(-3nm^2\), a unit.  Hence \(p\nmid\nu\),
+Modulo \(p\), the left side is \(-3nm^2\), a unit by (24) and \(p\ge5\).
+Hence \(p\nmid\nu\),
 and
 
 \[
@@ -827,7 +824,8 @@ On the other hand, reduction of
 \(2C=W^2\bar T+\bar W^2T\) modulo \(\pi\) gives
 \(2C\equiv\bar W^2T\).  The right side is a square in the residue field:
 \(T=\bar\pi^{4k}\) is a fourth power.  Since an edge exception forces
-\(p\equiv1\pmod8\), the numbers \(2,-1\), and \(m=M^2\) are also quadratic
+\(p\equiv1\pmod8\) by the independent residue argument in Section 10,
+the numbers \(2,-1\), and \(m=M^2\) are also quadratic
 residues.  Therefore
 
 \[
@@ -868,10 +866,10 @@ square, while `c` plus or minus its odd leg is twice a square.  Hence every
 nonzero selected factor has norm \(2\delta s^2\) or
 \(4\delta s^2\) for an integer `s`.
 
-Equation (24) is the exact division \(L=p^{2h}W\), with
+Equation (24) is the exact division \(L=p^tW\), with
 \(p\nmid N(W)\).  Also \(p\nmid2\delta\), because `p` is odd and
 \(N(x\bar y)=M^4\) is a `p`-unit.  Taking norms therefore forces
-\(p^{2h}\mid s\).  Therefore, for some nonzero integer `z`,
+\(p^t\mid s\).  Hence, for some nonzero integer \(z\),
 
 \[
  \boxed{n=N(W)=2\delta z^2\quad\text{or}\quad4\delta z^2.}       \tag{33}
@@ -922,13 +920,11 @@ parity orientation, so \(x^2-y^2\in8\mathbb Z[i]\).  Taking norms in (27)
 gives \(8\mid E\); writing \(n=2r\) then gives \(r\equiv1\pmod4\).
 The other possibility is \(v_2(n)\ge2\).
 
-Thus every remaining dominant exception is an edge and has a Gaussian
-direction \(W^2/n\)
-whose even norm is bounded solely in terms of the index gap
-\(|j|-h\).  This is a genuine reduction, but not yet a closed descent: no
-argument above proves that \(U_0\) retains the equal-norm square structure of
-the original three encodings, and the edge equation in (28) has not been
-shown impossible for all admissible \(n\).
+Thus every remaining dominant exception is an edge.  Its Gaussian
+direction \(W^2/n\) has norm one, and \(W\) has even norm
+\(n<4p^{2(|j|-h)}\).  A descent would still have to show that \(U_0\)
+retains the equal-norm square structure of the original three encodings
+or rule out the edge equation in (28) for all admissible \(n\).
 
 ## 10. The modulo-8 refinement
 

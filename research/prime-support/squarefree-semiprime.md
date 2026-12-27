@@ -275,8 +275,9 @@ or
 \]
 
 Let \(j_p\) be the local index of the \(p\)-exception.  Its valuation is
-\(2(k-|j_p|)>0\).  Since neither \(x\) nor \(y\) is divisible by \(p\), the
-displayed formulas force
+at least \(2(k-|j_p|)>0\), with equality if \(j_p\ne0\), by (1) of
+[block-balance.md](block-balance.md).  Since neither \(x\) nor \(y\) is
+divisible by \(p\), the displayed formulas force
 
 \[
 p^{2(k-|j_p|)}\mid u\ \text{or}\ v.

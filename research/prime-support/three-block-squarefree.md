@@ -74,9 +74,9 @@ Hadamard form
  \end{pmatrix}.                                     \tag{3}
 \]
 
-No factor in (2) is real or purely imaginary: otherwise its two valuations
-above the underlying rational prime would agree, although they are \(4k,0\),
-or the analogous pair.  Thus
+A real or purely imaginary factor in (2) would have equal valuations
+above its underlying rational prime.  The valuations of \(U\) are
+\(2k,-2k\), and similarly for the other factors.  Thus
 
 \[
  x=\tan\arg U,\qquad y=\tan\arg V,\qquad z=\tan\arg W
@@ -92,7 +92,9 @@ four signed projections are
 \end{aligned}
 \]
 
-Their absolute values must equal the four values in (1).
+Their absolute values, multiplied by the common factor
+\(e^2|\cos\arg U\cos\arg V\cos\arg W|\), must equal the four values in
+(1).  The scale cancels from both homogeneous relations.
 
 Assign the \(S_i\) bijectively to the roles \((a,b,c,d)\), and independently
 choose their four absolute-value signs.  The \(4!2^4=384\) possibilities are
@@ -143,16 +145,32 @@ A full 2-descent on (7) has Kummer candidates
  b_2\in\{\mathord\pm1,\mathord\pm2\}.
 \]
 
-The real components leave eight pairs.  Four are the rational two-torsion
-classes.  A primitive point in any other class would give
+Here the two classes record \(X,X+1\) away from the roots.  At a prime
+where \(X\) has negative valuation, all three factors have that valuation
+and it is even.  At other primes an odd valuation must be shared with a
+second factor, so only primes dividing the corresponding root differences
+can occur.  The real components require equal signs.  Of the eight
+pairs, \((1,1),(5,1),(-1,-1),(-5,-1)\) are the rational two-torsion
+classes, using the product of the other two factors at a root.  A point
+in any other class would give a primitive integral solution of
 
 \[
  b_2U_2^2-b_1U_1^2=T_0^2,\qquad
  b_1b_2U_3^2-b_1U_1^2=5T_0^2.
 \]
 
-The classes \((1,2),(5,2)\) make all four variables even by reduction modulo
-8; the classes \((-1,-2),(-5,-2)\) make them all divisible by 5.  Counts
+For \((1,2)\), odd \(U_2\) forces \(U_1,T_0\) odd and then
+\(2U_3^2\equiv6\pmod8\).  For \((5,2)\), odd \(U_2\) makes
+\(T_0^2\equiv2-5U_1^2\pmod8\) impossible.  Thus \(U_2\) is even
+in both cases.  The first equation modulo 4 forces \(U_1,T_0\) even
+and the second then forces \(U_3\) even.
+
+For \((-1,-2)\) reduce the second equation modulo 5 and then the first.
+The nonresidue \(-2\) forces first \(U_1,U_3\), then \(U_2,T_0\)
+to be multiples of 5.  For \((-5,-2)\) use the first equation modulo 5
+and then the second divided by 5 to obtain the same contradiction.
+Since the four two-torsion points account for the whole Kummer image,
+the rank is zero.  Counts
 \(\#E(\mathbb F_3)=\#E(\mathbb F_7)=4\) at good primes exclude further
 torsion.  Hence
 
@@ -204,8 +222,49 @@ forbidden slope of magnitude one or to a strictly positive rational square
 
 A 2-isogeny descent gives rank zero and the complete \(T\)-coordinate set
 \(\{0,-1,-9,3,-3\}\), with no strictly positive rational square.  The
-detailed sign normalization and descent are kept in
-`hourglass-sunit.md`; only the conclusion (10) is used below.
+detailed sign normalization and descent are in
+[Section 4 of the hourglass note](hourglass-sunit.md).
+
+To match its denominator convention, divide an offset by \(e^2\).
+At \(s^k\parallel e\), (1) of [block balance](block-balance.md)
+gives reduced denominator exponent \(2|j_{s,c}|\), including zero
+when the index is balanced.  Equivalently, removing the common
+rational factor \(s^{k-|j_{s,c}|}\) from the Gaussian root leaves
+one of the two primes over \(s\) to exponent \(2|j_{s,c}|\).
+Thus the nonzero signs in the index matrix are exactly the incidence
+signs tested by (10), up to row and column switches.
+
+### A shorter check for three balanced or extreme rows
+
+For the application here one can also obtain the required incoherence
+directly from [block balance](block-balance.md).  Write \(S=s^k\) for
+any of the three blocks and \(M=e/S\).  Suppose first that all three
+rows have a balanced exception.  For a corner exception, the bound after
+(29) of that note gives \(S^4\mid\nu\), hence \(S^6<2M^2\).  For an edge
+exception, (24) and (33) give \(S^4\delta_S<2M^2\), with \(\delta_S\)
+the content after aligning the two corners at \(s\).  Multiplying the
+three inequalities cancels \(e^4\) and gives
+\[
+ \prod_{\text{corner rows}} S^2
+ \prod_{\text{edge rows}} \delta_S < 8.
+\]
+Even one corner factor is at least 25.  If all exceptions are edges,
+the corners are extreme in all rows.  Two rows must have the same
+relative sign between their corners.  Aligning one of them aligns
+the other as well, so (34) of that note puts the square of the other
+block into the first one's content.  This again contradicts the bound.
+
+Thus a solution in this regime has an all-extreme row, say at \(S\).
+In a coherent triple orient every nonzero index positively.  The
+signed sum of squared encodings is a nonzero rational integer of
+absolute value less than \(3e^2\), after halving for type \(211\).
+This is the equal-length argument in Sections 6--7 of the same note.
+Above each \(s^k\parallel e\), the common exponent at the chosen
+Gaussian prime is at least \(2k\), and at the all-extreme row it is
+\(4k\).  The integer has the same valuations at the conjugate primes,
+so \(e^2S^2\) divides it, which is impossible.  This proves the
+needed deletion test and independently rules out the six forms with
+no all-extreme row treated in Sections 5--9.
 
 ## 3. Exact squarefree distinctness
 
@@ -315,9 +374,8 @@ in this normal form, put
  z=\frac{\sigma^4}{r^2}=e^{i\gamma}.               \tag{15}
 \]
 
-Independent column switches only multiply the following directions by
-signs, which do not affect their absolute imaginary parts.  The four column
-directions are
+Independent column switches conjugate the directions, preserving their
+absolute imaginary parts.  The four column directions are
 
 \[
  z,\qquad xy,\qquad x\bar y z,\qquad x\bar y\bar z.\tag{16}
@@ -1136,9 +1194,8 @@ The exact squarefree residue is now
 
 ## 12. Rigidity of the four remaining two-`F` classes
 
-The four surviving two-`F` classes admit a sharper arithmetic normal form.
-Relabel their two all-extreme primes so that \(p\ge q\), normalize the
-`p`-row to `0000`, and choose Gaussian primes with
+Keep the two all-extreme rows in the displayed order, with the
+\(p\)-row normalized to \(0000\), and choose Gaussian primes with
 
 \[
  P=\pi^4,\qquad Q=\rho^4,\qquad R=\sigma^4,
@@ -1155,6 +1212,21 @@ with the same extreme `r`-orientation.
 | `0000/0101/*001` | `0,1,2` | edge `3` | `111` |
 | `0000/0011/01*0` | `0,2,3` | corner `1` | `211` |
 | `0000/0101/00*1` | `0,1,2` | edge `3` | `111` |
+
+Only in the two forms with second row \(0011\) do we impose \(p\ge q\).
+In these forms one can interchange the full rows and reverse the signs
+in columns 2 and 3 to restore the first row.  This flips the extreme bits of the
+last row in those columns.  For the corner exception, exchanging the
+two edges restores the form.  For the edge exception, exchanging the
+corners and switching the last row restores it.  In the two forms with
+second row \(0101\), keep both size orders.
+
+Throughout Sections 12--16 choose signed projections \(D_j\) with
+\(D_2=D_0+D_1\) and \(D_3=D_0-D_1\).  This is possible in either
+physical edge order by choosing the relative sign of the corners.
+The signs of the four Gaussian squares implement these choices.
+Conjugating a column in a second alignment reverses its projection
+sign.  This convention keeps both relations on the same four offsets.
 
 Align the common `p`-orientation in the indicated triple and form its
 Gaussian sum `H` as in [`block-balance.md`](block-balance.md).  Every
@@ -1179,28 +1251,26 @@ conjugation also gives \(\bar\sigma^2\mid n\), and therefore
  \qquad |m|p^2<2q^2\quad(211).                     \tag{76}
 \]
 
-In type `111`, `n` and hence `m` are odd; since \(p\ge q\), the first
-inequality forces \(|m|<3\) and therefore \(m=\mathord\pm1\).  In type
-`211`, the second inequality gives \(|m|<2\), which has the same conclusion
-without a parity assumption.  Thus every remaining two-`F` class satisfies
+When \(p\ge q\), the first inequality forces \(|m|<3\) in type
+\(111\), where \(n\) and hence \(m\) are odd.  The second gives
+\(|m|<2\) in type \(211\).  Thus
 
 \[
- \boxed{n=\mathord\pm r^2.}                        \tag{77}
+ \boxed{p\ge q\ \Longrightarrow\ n=\mathord\pm r^2.} \tag{77}
 \]
 
-There is a common exact identity for the three `111` forms.  After absorbing
-all coefficient and quotient signs into
-\(\varepsilon_j\in\{\mathord\pm1\}\), it is
+In all three \(111\) forms, write \(\mu=m\) for the signed multiplier,
+and \(\varepsilon_j\in\{\mathord\pm1\}\) for the effective signs.  Then
 
 \[
  \varepsilon_0Qr^2+R(\varepsilon_1Q+\varepsilon_2\bar Q)
-   =\varepsilon_3r^2\bar P.                        \tag{78}
+   =\mu r^2\bar P.                                 \tag{78}
 \]
 
 Rearranging and cancelling one factor \(\sigma^2\) gives
 
 \[
- \bar\sigma^2(\varepsilon_3\bar P-\varepsilon_0Q)
+ \bar\sigma^2(\mu\bar P-\varepsilon_0Q)
    =\sigma^2(\varepsilon_1Q+\varepsilon_2\bar Q). \tag{79}
 \]
 
@@ -1214,13 +1284,13 @@ coordinates nonzero and each has absolute value strictly below \(q^2\).
 Consequently the three `111` classes obey
 
 \[
- \boxed{r<q\le p.}                                 \tag{80}
+ \boxed{r<q.}                                      \tag{80}
 \]
 
 More explicitly, if that coordinate is \(r^2k\), then
 
 \[
- \varepsilon_3\bar P-\varepsilon_0Q=2kuR,
+ \mu\bar P-\varepsilon_0Q=2kuR,
  \qquad k\in\mathbb Z\setminus\{0\},
  \quad u\in\{\mathord\pm1,\mathord\pm i\}.       \tag{81}
 \]
@@ -1551,19 +1621,52 @@ Normalize the projection sign in column `0` to \(e_0=-1\).  Aligning the
 \end{aligned}                                                   \tag{101}
 \]
 
-The two height estimates give \(p^2<3q^2\) and
-\(|h|q^2<2p^2\), hence \(|h|<6\).  Reduction of the first line modulo `8`
-allows only
+We give the sign calculation for both (101) and the edge-exception
+system (115) in Section 16.  Both alignments contain a common Gaussian
+square above \(r\), so the argument of (75) gives nonzero integers
+\(\mu,h\).  The two height estimates give
 
 \[
- (e_1,e_2;\mu)=(-1,-1;1),(1,-1;-1),(1,1;1).
+ |\mu|p^2<3q^2,\qquad |h|q^2<2p^2,\qquad |\mu h|<6.
 \]
 
-In the second line, \(e_2=e_3\) gives \(h\equiv1\pmod8\),
-\((e_2,e_3)=(-1,1)\) gives \(h\equiv0\pmod8\), and
-\((e_2,e_3)=(1,-1)\) gives \(h\equiv2\pmod8\).  The middle case would have
-\(h=0\); the bound fixes the other two quotients as \(h=1,2\).  Thus there
-are exactly four rows:
+In particular neither multiplier requires an ordering assumption.
+Modulo \(16\), each of \(P,Q,R\) is \(1\) or \(9+8i\) according as
+the corresponding base \(p,q,r\) is \(1\) or \(5\) modulo \(8\),
+as in (133).
+Thus \(Q\equiv\bar Q\) and \(w=R/r^2\equiv1\pmod8\).  The coefficient
+of \(w\) in each first line after division by \(r^2\) is even, giving
+\[
+ \mu\bar P\equiv(1+e_2-e_1)Q\pmod{16}.
+\]
+Both \(\mu\) and \(1+e_2-e_1\) are odd.  The imaginary parts give \(P\equiv Q\)
+modulo \(16\), and then \(\mu\equiv1+e_2-e_1\pmod{16}\).
+The second line of (101) gives \(h\equiv1+(e_2-e_3)/2\pmod8\),
+since \(P\equiv\bar P\pmod{16}\).  The same holds for (115), where
+the edge exception gives \(r\equiv1\pmod8\) and \(w\equiv1\pmod{16}\).
+The bounds \(|\mu|,|h|<6\) therefore fix both multipliers exactly.
+
+There is one extra possibility when \(p<q\).  If \(\mu=3\), then
+\(e_1=-1,\ e_2=1\) and \(|\mu h|<6\) forces \(h=e_3=1\).
+In either system the first equation becomes \(3\bar P=Q+2Xw\).
+Writing \(w=u+iv\) gives
+\[
+ 3A=X(1+2u),\qquad 3B+Y=-2Xv.
+\]
+Here \(Xv\ne0\) and \(u^2+v^2=1\).  Substitute these coordinates
+into the second equation of each system.
+
+| System | Second equation | Real part | Imaginary part |
+| --- | --- | --- | --- |
+| (101) | \(\bar Q=P+iBw\) | \(3Bv=2X(u-1)\) | \((2-u)B=-2Xv\) |
+| (115) | \(2\bar Q=P+(2P-\bar P)w\) | \(9Bv=X(u-1)(2u+5)\) | \(3(5-3u)B=X(2u-11)v\) |
+
+Eliminating \(B\) and cancelling \(X(u-1)\) gives
+\(2-u=3(u+1)\) in the first case and
+\((5-3u)(2u+5)=-3(2u-11)(u+1)\) in the second.  Both give
+\(u=-1/4\), impossible because \(u=U/r^2\) has odd denominator.
+This excludes \(\mu=3\) in both systems.  Removing also \(h=0\)
+leaves exactly four rows.
 
 | \(e_1\) | \(e_2\) | \(e_3\) | \(\mu\) | \(h\) |
 | ---: | ---: | ---: | ---: | ---: |
@@ -1752,9 +1855,8 @@ It remains to exclude `0000/0101/00*1`.  With \(e_0=-1\), aligning the
 \end{aligned}                                                   \tag{115}
 \]
 
-Here \(h\in\mathbb Z\setminus\{0\}\).  The strict height estimates are
-\(p^2<3q^2\) and \(|h|q^2<2p^2\), so \(|h|<6\).  The same modulo-`8`
-calculation as in Section 14.2 leaves exactly
+The joint calculation in Section 14.2, including the exclusion of
+\(\mu=3\) for (115), leaves the following cases for either size order.
 
 | \(e_1\) | \(e_2\) | \(e_3\) | \(\mu\) | \(h\) |
 | ---: | ---: | ---: | ---: | ---: |
@@ -1763,11 +1865,7 @@ calculation as in Section 14.2 leaves exactly
 | \(1\) | \(1\) | \(1\) | \(1\) | \(1\) |
 | \(1\) | \(1\) | \(-1\) | \(1\) | \(2\) |
 
-Indeed, the first line of (115) allows only
-\((e_1,e_2;\mu)=(-1,-1;1),(1,-1;-1),(1,1;1)\).  In the second,
-\(e_2=e_3\) gives \(h=1\), the pair \((-1,1)\) would give \(h=0\), and
-the pair \((1,-1)\) gives \(h=2\).  Reduction modulo `16` also gives
-\(p\equiv q\pmod8\) and \(r\equiv1\pmod8\).
+We also have \(p\equiv q\pmod8\) and \(r\equiv1\pmod8\).
 
 Put \(w=R/r^2\).  The four rows of the table are, in order,
 
@@ -1861,14 +1959,15 @@ In particular,
    =(\pi^2+i\bar\rho^2)(\pi^2-i\bar\rho^2).     \tag{122}
 \]
 
-The rational coefficient is an `r`-unit.  The two factors on the right are
-coprime at \(\bar\sigma\): a common divisor would divide both
+Put \(H=\max(p,q)\).  The rational coefficient is an \(r\)-unit.
+The two factors on the right are coprime at \(\bar\sigma\) since
+a common divisor would divide both
 \(2\pi^2\) and \(2\bar\rho^2\).  Hence one factor contains all of
 \(\bar\sigma^4\), and
 
 \[
  r^4\le N(\pi^2\mathord\pm i\bar\rho^2)
-       \le(p+q)^2\le4p^2.                         \tag{123}
+       \le(p+q)^2\le4H^2.                         \tag{123}
 \]
 
 For the imaginary row, the first identity gives
@@ -1911,10 +2010,14 @@ coefficient is an `r`-unit.  If it is a linear factor, then
 
 \[
  r^4\le N(\pi\mathord\pm\bar\rho)
-       \le(\sqrt p+\sqrt q)^2\le4p.               \tag{127}
+       \le(\sqrt p+\sqrt q)^2\le4H.               \tag{127}
 \]
 
-If it is the quadratic factor, (123) holds instead.
+If it is the quadratic factor, the analogue of (123) is
+
+\[
+ r^4\le N(\pi^2+\bar\rho^2)\le(p+q)^2\le4H^2.
+\]
 
 It remains only to compare these factor bounds with the exact coordinate
 height.  Let \(F_R,F_I\) be the numerators of \(g_R^2p^4\) and
@@ -1929,13 +2032,19 @@ height.  Let \(F_R,F_I\) be the numerators of \(g_R^2p^4\) and
 \end{aligned}                                                   \tag{128}
 \]
 
-Thus in either row
+For \(q\), (121) and (125) give respectively
+\[
+ g_R^2q^4=C^2r^4+D^2(5D^2-3C^2)^2,\qquad
+ g_I^2q^4=D^2r^4+C^2(5C^2-3D^2)^2.
+\]
+Each is strictly less than \(25r^6\) since
+\(C^2+D^2=r^2\) and \(CD\ne0\).  Thus in either row
 
 \[
- p^4<25r^6,\qquad p^2<5r^3.                       \tag{129}
+ H^4<25r^6,\qquad H^2<5r^3.                       \tag{129}
 \]
 
-The linear case of (127) would give \(r^8\le16p^2<80r^3\), hence
+The linear case of (127) would give \(r^8\le16H^2<80r^3\), hence
 \(r^5<80\), impossible for the odd prime `r`.  In every remaining case,
 (123) and (129) give
 \(r^4<20r^3\), hence \(r<20\).  Since already \(r\equiv1\pmod8\), one
@@ -2058,7 +2167,7 @@ uniform substitution
 | --- | --- | --- |
 | 5--7 | Rational phases and reduced coordinates | Replace \(\pi^4/p^2\) by \(\Pi^4/\mathsf P^2\), and similarly in the other rows.  Disjoint one-sided products are primitive; reduction modulo the underlying Gaussian prime shows that their cross-coordinate is coprime to the full block denominator.  The terminal equation is \((\mathsf P\mathsf Q)^4+S^2=\mathsf R^4\), so the same rational quartic applies. |
 | 8--11 | Half-angle slopes, factors `2` and `3`, and quartic norms | The primitive block squares \(\Pi^2\), \(\varrho^2\Sigma^2\), and their conjugate variants have exactly the parity and coprimality used there.  Cancelling at most `3`, or exactly the displayed factor `2`, is unchanged.  The simultaneous-square and quartic lemmas are statements about arbitrary nonzero integers. |
-| 12 | Integral quotient rigidity | A balanced residual factor is \(\mathsf R^2=\Sigma^2\bar\Sigma^2\), while an extreme one is \(\Sigma^4\).  Hence \(\Sigma^2\mid n\), rationality gives \(\mathsf R^2\mid n\), and the same height bounds force \(n=\mathord\pm\mathsf R^2\) after ordering \(\mathsf P\ge\mathsf Q\). |
+| 12 | Integral quotient rigidity | The common factor \(\Sigma^2\mid n\) gives \(\mathsf R^2\mid n\) by rationality.  For the two forms with second row \(0011\) the specified switches allow \(\mathsf P\ge\mathsf Q\), so \(n=\mathord\pm\mathsf R^2\).  For \(0101\), Section 14.2 uses \(\lvert\mu h\rvert<6\) and excludes \(\mu=3\) by oddness of \(\mathsf R\) in both systems. |
 | 13 | The four divisor comparisons | Use the block comparison lemma below.  The two forced row deletions therefore give the same contradictory strict inequalities between \(\mathsf Q\) and \(\mathsf R\). |
 | 14--15 | Coupled quotients, congruences, and unit-circle elimination | The displayed Gaussian identities are homogeneous in the three balanced factors and fourth powers.  Equation (133), the block height bounds, primitivity, and the rational unit-circle arguments reproduce every sign row and every contradiction verbatim.  In (98)--(100), for example, one obtains \(k_0^2+\ell_0^2=\mathsf R^2\) and \(\mathsf P^4+\mathsf Q^4=2\mathsf R^6\), followed by the same Fermat descent. |
 | 16 | UFD factor placement and the final height | The only apparent use of a prime rather than a block is the last small-value step; it is checked separately below. |
@@ -2112,13 +2221,14 @@ or
     (\Pi^2+\bar\varrho^2).
 \]
 
-Consequently the exact transferred bounds are
+Consequently, with \(\mathsf H=\max(\mathsf P,\mathsf Q)\), the
+transferred bounds are
 
 \[
- \mathsf P^4<25\mathsf R^6,\qquad
- \mathsf R^4\le4\mathsf P^2
+ \mathsf H^4<25\mathsf R^6,\qquad
+ \mathsf R^4\le4\mathsf H^2
  \quad\text{or, for a linear factor,}\quad
- \mathsf R^4\le4\mathsf P.                       \tag{135}
+ \mathsf R^4\le4\mathsf H.                       \tag{135}
 \]
 
 The linear alternative gives \(\mathsf R^5<80\), impossible because

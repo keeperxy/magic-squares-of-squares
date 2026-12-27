@@ -4,9 +4,15 @@ This directory is the detailed proof and computation archive for the first
 public research package in this repository. It concerns the unresolved `3 x 3`
 magic square of distinct positive integer squares.
 
-- [block-balance.md](block-balance.md) gives a corrected and strengthened
-  Gaussian valuation argument, including the exact squareclass and Legendre
-  filter for the remaining dominant edge factor.  It also excludes a
+- [edge-norm.md](edge-norm.md) bounds both corner ratios at each
+  exceptional edge. It gives an independent proof that the Gaussian
+  index matrix has rank at least three. The [endpoint argument](../endpoints/)
+  and [rank-three proof](../rank-three/) explain the consequences
+  for arbitrary prime supports.
+- [block-balance.md](block-balance.md) gives a Gaussian valuation argument
+  using the full valuation of the exceptional offset.  It gives the
+  corner quotient valuation and the squareclass and Legendre filter for
+  the remaining dominant edge factor.  It also excludes a
   dominant three-block center when both complementary blocks are extremal at
   all four offsets.
 - [squarefree-semiprime.md](squarefree-semiprime.md) excludes a center root
@@ -54,9 +60,9 @@ magic square of distinct positive integer squares.
   final UFD height argument exclude all 28 physical switching classes.  A
   block-substitution audit extends the conclusion to arbitrary exponents when
   every local index is balanced or extreme.  In particular, no squarefree
-  three-prime center is admissible, and a hypothetical \(p^2qr\) center must
-  have the unique nonextreme `p`-index \(\mathord\pm1\).  General
-  intermediate-index configurations remain open.
+  three-prime center is admissible. For `p^2 q r`, this step forces
+  a single intermediate index of magnitude one in the `p`-row,
+  the starting point of the next exclusion.
   [three_block_signatures.py](three_block_signatures.py) and
   [three_block_squarefree.py](three_block_squarefree.py) reproduce the finite
   classifications.
@@ -65,11 +71,17 @@ magic square of distinct positive integer squares.
   aligned-quotient, composite-block, general common-factor, and coupled
   divisor-comparison inequalities, followed by factorized axis and
   congruence-sharpened skew bounds and discrete prime floors, reduce the 134
-  weighted switching classes to 16 necessary survivors.  The
-  independent implementations in
+  weighted switching classes to the 16 used in the downstream table.
+  Section 13 rules out another eight of those classes for distinct
+  primes by exact prime membership, a level-six factorization and a
+  shared edge divisibility.  The implementations in
   [three_block_p2qr_signatures.py](three_block_p2qr_signatures.py) and
   [p2qr_monomial_filter.py](p2qr_monomial_filter.py), with their tests,
-  reproduce every stage; no surviving class is asserted realizable.
+  reproduce the original 134-to-16 reduction.  The eight further
+  exclusions are proved separately in the note. The
+  [Laurent proof](../laurent-certificates/) treats every class
+  directly and the [width-six proof](../width-six/) covers two
+  further normalized three-row patterns.
 
 Nothing in this directory is a proof of existence or global nonexistence. The
 material is public for independent review and has not been peer reviewed.
