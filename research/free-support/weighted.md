@@ -62,7 +62,10 @@ effectively finite. In the three-to-one case this admits all
 three intervals joining the minority to the majority directions,
 with arbitrary mixtures of full, balanced and intermediate rows,
 subject to the one prescribed sign. The [full-row version](three-to-one.md)
-is the vertex case.
+is the vertex case. For this three-to-one pattern a separate
+[integer argument](../axial-mixed/intermediate.md) now rules out
+$E_{\rm out}=0$ at every height. Inequality (1) also controls
+positive weight outside the pattern.
 
 **Corollary for four primes.** Suppose all four outer gcds are
 squares and at most four distinct primes divide $e$. At each

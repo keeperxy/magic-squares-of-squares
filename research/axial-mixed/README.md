@@ -31,6 +31,13 @@ prime divisors. Indeed at least one of the three majority
 directions is matching on a given axis, and its sole prime gives
 coherence.
 
+The [extension to intermediate indices](intermediate.md) also
+allows each prime to lie between the minority direction and any
+of the three majority directions. The prescribed sign must agree
+at **every** prime incident to the chosen majority direction,
+even when it is the farther endpoint. The proof works with
+arbitrary exponents and includes zero indices.
+
 This first certificate excludes cases **b and c** in the [three-to-one table](../free-support/three-to-one.md#4-a-finite-calculation-on-the-special-fiber).
 The minority block can have any mixture of signs. There are no limits
 on the number of primes in any block or on their exponents. The only

@@ -43,8 +43,12 @@ has just one prime, so each local sign is constant within that block.
   the contradiction using just one matching majority sign.
 
 The same arguments apply with any number of primes per block when
-the indicated signs agree within their blocks. The arguments below
-for effective finiteness also control departures from those directions.
+the indicated signs agree within their blocks. The
+[three-to-one extension](../axial-mixed/intermediate.md) also
+excludes intermediate rows between the minority and any majority
+direction, with one sign prescribed at all primes incident to a
+matching majority direction. The arguments below for effective
+finiteness also control departures from those directions.
 
 **Arbitrary support.** The [weighted theorem](weighted.md)
 gives an effective lower bound $(\log e)/30000-C$ on weight
