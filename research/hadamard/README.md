@@ -36,21 +36,23 @@ hypotheses, the stronger count and extensions to composite blocks.
 **Small individual blocks.** At most **one** block can be below
 10000. It must be one of
 ~~~
-1217   2113   2593   3089   4993   5809   6649   7529   8473
+2113   2593   3089   4993   5809   6649   7529   8473
 ~~~
 and it forces $L=|K_i|$. If $e$ has exactly four prime divisors,
 the only possible prime powers $p^k\parallel e$ below 10000 are
 ~~~
-1217   2113   2593   3089   4993   7529
+2113   2593   3089   4993   7529
 ~~~
-All six are primes. These lists are necessary conditions. No block
+All five are primes. These lists are necessary conditions. No block
 on either list is known here to have a completion.
 
 This improves the [previous nineteen blocks](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions)
 by comparing their individual divisors with the same four gcds.
 The local calculation in §3 forces nineteen distinct values of $L$.
-A separate character argument excludes 1249. For the other nine
-exclusions we use two additional elliptic curves, each with a
+A separate character argument excludes 1249. A
+[Gaussian descent for 1217](block-1217.md) excludes that block
+regardless of the outer gcds. For nine more exclusions we use
+two additional elliptic curves, each with a
 rank-two subgroup when the signed value of $L$ agrees with $K_i$
 modulo squares.
 

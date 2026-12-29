@@ -27,10 +27,12 @@ case. For $e=pqrs$ squarefree, all four primes must therefore
 be $1\bmod8$. With arbitrarily many primes per direction,
 [five composite products](quartic.md#6-several-primes-per-direction)
 join the displayed list. In particular every Hadamard block is at
-least 1217, regardless of the other three. The
-[common divisor argument](../hadamard/) further reduces the list
-of prime powers from fourteen to six. It also shows that at most
-one block is below 10000.
+least 1217 by these calculations. The
+[common divisor argument](../hadamard/) and the
+[Gaussian descent at 1217](../hadamard/block-1217.md) further
+reduce the list of prime powers from fourteen to five. At most
+one block is below 10000. With two nonsquare axis products
+[every block is at least 10000](../hadamard/outer-classes.md).
 
 There are two elliptic calculations. The first, proved below,
 attaches one curve with two independent marked points to a full
