@@ -1,6 +1,6 @@
 # A descent for proportional columns
 
-**Proposed computer-assisted proof, 2026-12-27.** This is AI-generated
+**Proposed computer-assisted proof, 2026-12-29.** This is AI-generated
 mathematics and has not been peer reviewed. The [main note](README.md)
 explains the Gaussian formulation, the elementary cases and the scope.
 No height or prime-support cutoff occurs in the descent.
@@ -356,7 +356,7 @@ the two square classes. At a divisible root either choice of sign
 in (6) gives an available half.
 
 All ranks and image tests use exact linear algebra over $\mathbb F_2$.
-The 76 fields in the following table satisfy (8) and **fail** (9).
+The 77 fields in the following table satisfy (8) and **fail** (9).
 The odd part of the order index is one except at the two edge ratios
 $8:5$ and $9:4$, where it is respectively 61 and 29. Both primes
 are $5\bmod8$.
@@ -365,7 +365,51 @@ are $5\bmod8$.
 |---|---|---:|
 | (2), $b=2$, difference | Both odd, $3\le n\le19$ | 41 |
 | (2), $b=1$ | Both odd, $3\le n\le9$, difference always, sum if $3\mid nm$ | 15 |
-| (3) | Opposite parity, $3\le n\le9$, plus $10:1,10:3,10:9$ | 20 |
+| (3) | Opposite parity, $3\le n\le10$ | 21 |
+
+### Two edges at 10:7
+
+To reproduce just this case from the repository root with PARI/GP
+2.19.1, run
+
+~~~sh
+gp -fq -s 384M <<'GP'
+read("research/proportional-columns/fields.gp");
+if(lex(version()[1..3],[2,19,0])<0,print("PARI 2.19.0 or later required");quit(1));
+iferr(descent(edge_polynomial(10,7),1), err, print(err); quit(1))
+GP
+~~~
+
+The certificate prints the following line only after checking (9)
+has no solution.
+
+~~~text
+   degree 20, odd index 1, places 4, ranks 14 34
+~~~
+
+Here $G$ is irreducible, with order index $2^{144}$ and field
+discriminant $2^{18}\cdot19\cdot127217\cdot136138479619514185061$.
+The certified class number is one. Since $G(0)=1$ and
+$G(i)G(-i)=2^{36}$, both $r$ and $1+r^2$ are units away from 2.
+Thus $S$ consists of the four dyadic places, $d=10+4=14$ and the
+required rank of $M$ is $2d+8-2=34$.
+Section 3 now gives a contradiction for every initial $j\ge2$.
+
+There is also a way to see the local agreement directly from the
+class number. In [the two-edge argument, §4](edge-fields.md#4-opposite-parity),
+the orders $j$ at dyadic places other than $v_0$ divide $10-7$ or
+$10+7$ and exceed one, so are 3 or 17. Since $2\equiv-1\bmod3$
+and $2^4\equiv-1\bmod17$, the involution of $K_v(i)$ fixing $r$
+acts by inversion on a residue root of order $j$. It acts nontrivially
+on the residue field, so $K_v(i)/K_v$ is unramified quadratic.
+Consequently a global class with even odd-prime valuations and local
+classes $\pm1$ above 2 can be multiplied by a single sign to become
+square at $v_0$ and unramified everywhere else. By class number one
+and the absence of real places, the adjusted class is globally trivial.
+As $-1$ is nonsquare at every dyadic place, the original local signs
+all agree. Applied to both coordinates in (5) of that argument, this
+gives detection and agreement. The Hilbert symbol with 2 then rules
+out the last half.
 
 [unequal]: ../unequal-character/README.md#3-comparing-local-and-global-square-classes
 [two]: ../phase-square/README.md#2-a-pair-of-edges

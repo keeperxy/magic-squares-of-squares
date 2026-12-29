@@ -180,8 +180,8 @@ in Long's research notes.
   At [any proportional ratio](research/proportional-columns/),
   at least four distinct primes are needed. If the smaller index
   is at most four fifths of the larger one, at least six are needed.
-  Among reduced ratios with larger index at most ten, only `10:7`
-  for two edges remains open.
+  All reduced ratios with larger index at most ten are excluded,
+  including [two edges at `10:7`](research/proportional-columns/descent.md#two-edges-at-107).
 - The [three-term](research/three-term-characters/),
   [unequal](research/unequal-character/) and
   [repeated](research/repeated-six/) coefficient arguments restrict

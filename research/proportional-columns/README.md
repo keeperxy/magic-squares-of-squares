@@ -1,6 +1,6 @@
 # Proportional Gaussian columns
 
-**Proposed results, 2026-12-27.** This is unrefereed AI-generated
+**Proposed results, 2026-12-29.** This is unrefereed AI-generated
 mathematics. All height and support sizes are allowed. The
 [number-field certificate](verify.gp) requires PARI/GP 2.19.0 or later.
 
@@ -15,12 +15,12 @@ columns of indices, not the numerical values of the offsets.
 * **Two odd indices** are impossible in every placement for
   $3\le n\le19$.
 * **Two edges with opposite parities** are impossible for
-  $3\le n\le9$ and at $10:1,10:3,10:9$.
+  $3\le n\le10$.
 
 The [separate square-relation argument](../phase-square/) treats
-$n=2$. The only placement left open here through $n=10$ is
-$10:7$ for two edges. The general question of two proportional
-columns remains open.
+$n=2$. Thus **every placement is excluded through $n=10$**, including
+[two edges at $10:7$](descent.md#two-edges-at-107). The general
+question of two proportional columns remains open.
 
 There are also restrictions without a cutoff on $n$.
 

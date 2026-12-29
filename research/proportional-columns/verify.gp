@@ -16,12 +16,13 @@ verify_family() = {
     ))
   ));
   for(n=3,10,for(m=1,n-1,
-    if(gcd(n,m)>1 || (n-m)%2==0 || (n==10 && m==7),next);
+    if(gcd(n,m)>1 || (n-m)%2==0,next);
     print("Opposite-parity edges ",n,"/",m);
     descent(edge_polynomial(n,m),1);
     count++
   ));
+  require(count==77,"incomplete field list");
   print("Certified ",count," fields.")
 };
 
-verify_family()
+iferr(verify_family(), err, print(err); quit(1))
