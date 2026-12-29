@@ -126,8 +126,9 @@ on the other, and square central gcds at both edges.
 exactly three signs must change and the center root must be the
 square of the smaller denominator. All [six possible primitive
 rows](cube-relations.md#2-all-six-rows-are-necessary) must occur,
-all of width two. The smaller denominator is at least 715,641,265
-and exceeds $10^{16}$ if it is square. The exclusion of
+all of width two. The smaller denominator
+[exceeds $10^{28}$](cube-height.md) and even $10^{30}$ if
+the unchanged slot is an edge. The exclusion of
 one sign change uses two independent descents with the doubled
 coefficient on [an edge](edge-1112.md) or [a corner](corner-1112.md).
 Both exclude the corresponding relation at every height.

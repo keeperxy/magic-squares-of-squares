@@ -26,7 +26,10 @@ $$
         L^2\mid K,\qquad \gcd(L,K/L^2)=1.
 $$
 If the unchanged slot is an edge, $L=1$ and every prime of $N$
-is $1\bmod8$, giving $N\ge49635891049$. These conditions leave the general cube question open.
+is $1\bmod8$, giving $N\ge49635891049$. A separate
+[projective sieve](cube-height.md) strengthens these bounds to
+$N>10^{28}$ in general and $N>10^{30}$ for an unchanged edge.
+These conditions leave the general cube question open.
 
 ## 1. The three sign patterns
 
