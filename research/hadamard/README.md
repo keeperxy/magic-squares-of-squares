@@ -14,9 +14,9 @@ primes in a block.
 [every whole prime power exceeds one million](../axial-integers/#corollary-for-four-prime-divisors).
 The lists below record intermediate results. With arbitrarily many
 primes the same bound holds on each block if neither axis product
-is square. The [two squarefree parts](axial-twist.md) then have
-product at least 57,657,599. Any two oriented blocks determine the
-two axis products exactly, even when either is a square.
+is square. The [two squarefree parts](twist-pairs.md) then have
+product at least 59,335,489. Any [two oriented blocks](axial-twist.md)
+determine the two axis products exactly, even when either is a square.
 
 **All heights.** Form one Gaussian integer $\alpha_i$ of norm $B_i$
 from each block, with the orientations specified below. Define

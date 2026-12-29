@@ -31,6 +31,8 @@ $\chi_q$ for the quadratic character modulo $q$.
 * **If neither axis product is a square**, then
   $D_aD_b\ge 57\,657\,599$ and $\max(D_a,D_b)\ge8831$.
   Section 4 gives a finite calculation independent of any height bound.
+  The [intersection argument](twist-pairs.md) then raises the
+  product bound to $59\,335\,489$.
   Section 5 excludes all nineteen candidate blocks below 10000
   under the same two nonsquare assumptions.
 
