@@ -335,5 +335,5 @@ Every matching direction among these three must have **both**
 axial signs, again counting five at its endpoint. Otherwise it
 would supply the coherent majority direction. It follows that
 there are at least four distinct center primes if $s$ is matching,
-and at least five if $s$ is nonmatching. This argument leaves open
-the configurations with the indicated sign splittings.
+and at least five if $s$ is nonmatching. The [two descents at denominator five](../vertex-five/)
+exclude the remaining sign splittings without a coherence assumption.

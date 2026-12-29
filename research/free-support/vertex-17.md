@@ -19,8 +19,10 @@ either signed coordinate gives $|K_s|=|a^2-b^2|=7$ in the
 exceptional case. The [common divisor theorem](../hadamard/common-parts.md)
 then forces the product $L$ of the four outer root gcds to equal
 seven, since 3 is a nonsquare modulo 7. Hence the exception is
-impossible at every vertex with $|K_s|/L$ nonsquare. The argument
-does not exclude a grid with a vertex of denominator five.
+impossible at every vertex with $|K_s|/L$ nonsquare. The remaining
+possibility is excluded by [two separate descents at denominator
+five](../vertex-five/). Thus the exceptional triple cannot occur
+in a grid, regardless of the center primes.
 
 All finite calculations are in [vertex_17.py](vertex_17.py).
 Run `python3 -B research/free-support/vertex_17.py` with Python
@@ -229,6 +231,10 @@ impossible since the left side is rational and the two signs agree.
 Thus $t=2$, and coprimality gives the claimed triple.
 
 ## 4. An extra rank-four curve at denominator five
+
+The following calculation records the rank test before applying the
+[denominator-five exclusion](../vertex-five/). It gives an independent
+check on the marks for this triple.
 
 [Christian's theorem][ranks] attaches forty curves with distinct
 $j$-invariants to any proper grid, five to each vertex. It requires

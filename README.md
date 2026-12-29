@@ -229,9 +229,12 @@ in Long's research notes.
   [Christian's vertex theorem](https://github.com/keeperxy/magic-squares-of-squares/blob/e5ca1527492add8939a21201a38fa5c7c235f98f/research/hadamard/vertex-ranks.md)
   requires 36 of forty distinct elliptic curves to have rational
   rank at least three, including 16 of rank at least four. A
-  [second proof of the exceptional triple](research/free-support/vertex-17.md)
-  uses one curve over the eighth cyclotomic field. These tests
-  apply independently of the number of center primes.
+  [classification over the eighth cyclotomic field](research/free-support/vertex-17.md)
+  isolates one exceptional triple, $(5,3,4)$. Two descents using
+  [different projections](research/vertex-five/) rule out denominator
+  five for every signed product of the four Gaussian phases, so the
+  exception cannot occur. These tests apply independently of the
+  number of center primes.
 - [Boundary heights with arbitrary prime support](research/free-support/)
   restrict the distribution of Gaussian indices when the gcds of
   the roots on two opposite outer lines of the coefficient array

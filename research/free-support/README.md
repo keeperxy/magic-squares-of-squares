@@ -136,8 +136,8 @@ repository arguments linked in the individual notes.
   conditions from quadratic characters for all supports.
 * [The exceptional triple at 17](vertex-17.md) recovers the single
   exception in [Christian's rank argument](https://github.com/keeperxy/magic-squares-of-squares/blob/e5ca1527492add8939a21201a38fa5c7c235f98f/research/hadamard/vertex-ranks.md)
-  by comparing four embeddings at 41. If that vertex occurs,
-  at least 29 of the forty curves must have rank at least four.
+  by comparing four embeddings at 41. The [two descents at denominator
+  five](../vertex-five/) show that this triple cannot occur in a grid.
 * [An effective bound from one fixed vertex](effective.md)
   controls the center by the denominator of a phase product
   and the weight of disagreement of certain local signs.

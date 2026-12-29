@@ -61,8 +61,9 @@ A stronger count on a larger set of curves comes from
 Including the four signed curves at each vertex gives forty
 distinct $j$-invariants. At least 36 curves must have rational
 rank at least three, including at least 16 of rank at least four.
-See [an independent descent and an extra rank-four curve](../free-support/vertex-17.md)
-for the role of the denominator-five exception.
+The [only exceptional triple](../free-support/vertex-17.md) in the
+signed calculation has denominator five. It is
+[impossible in a grid](../vertex-five/).
 
 The [missing-direction argument](missing.md) gives an additional
 rank jump outside an effective finite range. In the case of three
