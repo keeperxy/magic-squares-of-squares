@@ -179,6 +179,13 @@ is a fourth power at the center prime. Both exclusions use the
 [prime-denominator descent](../prime-vertices/) and apply with
 arbitrary center support.
 
+**Prime denominator 89.** A [rational tangent calculation](eighty-nine-rational.md)
+recovers the doubling coset. The [pairing with a class from the base field](pure-isogeny.md)
+then needs only two conics over the cyclic quartic, even when the
+first class lies in a quadratic extension. This gives
+[rank at most one for both twists](eighty-nine.md) and excludes 89
+at every height.
+
 **Denominator 65.** The [two cyclic quartic tests](sixty-five.md)
 and an [additional test of a local half](sixty-five-halves.md)
 leave only $(-63\pm16\mathrm i)/65$ with both 5 and 13 dividing
