@@ -22,6 +22,10 @@ Here the field is $\mathbf Q(\sqrt{2405})$. The two twists each
 have one rational point of order two and a second independent
 class modulo doubling. We use both classes at the unique place over 2.
 
+A [second proof](mixed.md) pairs a corner with an edge. It uses
+a reciprocity equation to distinguish two sign choices in a
+second descent and has its own [PARI/GP certificate](mixed.gp).
+
 ## 1. The exceptional slot and the two axes
 
 Clear denominators and divide the integral roots by their joint gcd.
