@@ -33,8 +33,10 @@ gives an [effective search](moving-geometry-search.md) with
 $\exp(O((\log X)^{1-\epsilon}))$ candidates for $e\le X$
 for some effective $\epsilon>0$. At least three of the four outer progressions
 must have [nonsquare root gcds](progressions.md) above a computable
-bound. A common upper bound for $e$ across the two families
-remains open.
+bound. The [eight signed forms](moving-arithmetic-triples.md)
+together with these gcds require at least ten distinct primes
+outside $6e$. A common upper bound for $e$ across the two
+families remains open.
 
 **Without a prime count**, the [fixed-curve argument](fixed.md)
 shows that a given proper curve can carry rank-three grids of

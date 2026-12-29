@@ -147,6 +147,15 @@ a [quantitative version](moving-geometry-powers.md) forces
 each prime divisor of that gcd to be at least a positive
 power of $\log e$, up to constants.
 
+There is a [limit to further splitting](moving-arithmetic.md)
+by bounded-degree covers étale over the smooth affine surface.
+Allowing ramification gives [eight independent square classes](moving-arithmetic-triples.md)
+from the two three-term offset relations. Counting their
+numerators together with the four outer gcds requires at
+least ten distinct primes outside $6e$ with odd order in at
+least one of those integers. If any repeated prime is not
+$1\bmod24$, the minimum rises to eleven.
+
 ## 3. Away from the ends
 
 First keep $c$ a fixed positive distance from all permutations
