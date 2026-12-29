@@ -103,7 +103,10 @@ its gcd and call the largest absolute entry its width.
   order $e^2(1+ia+jb)$. For each of its four outer lines take the
   gcd of the three integer roots. The [integer obstruction](research/axial-integers/)
   shows that neither pair of opposite gcds can have square product.
-  The proof works for arbitrary exponents.
+  The [product of their squarefree parts](research/hadamard/axial-twist.md)
+  is at least 57,657,599. Combining the obstruction with
+  [the small-block exclusions](research/axial-integers/#corollary-for-four-prime-divisors)
+  puts each whole prime power $p^k\parallel e$ above 10,000.
 - **The case `e = p^2 q r` has a separate proof.** The original filter
   left 16 of 134 classes. The [Laurent certificates](research/laurent-certificates/)
   treat all 1,072 signed systems before size filters. This calculation
@@ -230,8 +233,8 @@ in Long's research notes.
   applies to intermediate rows.
 - [Four-prime endpoint results](research/four-prime-endpoints/)
   give elliptic constraints. With four full rows of the
-  [same parity](research/hadamard/) at most one of the four prime
-  powers can be below 10,000. The [three-to-one parity split](research/full-parity-split/)
+  [same parity](research/hadamard/) the new lower bound on each
+  prime power allows arbitrary exponents. The [three-to-one parity split](research/full-parity-split/)
   and [one balanced prime](research/one-balanced/) have separate
   restrictions on the sizes of the prime powers. In the squarefree
   four-prime case with three full primes, if the fourth divides both

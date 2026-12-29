@@ -49,6 +49,32 @@ two, one function is divisible by a specified power of two and strictly
 smaller in absolute value than that power. Its resulting zero is
 impossible at three.
 
+### Corollary for four prime divisors
+
+If $e$ has exactly four distinct prime divisors, all full with the
+same parity, then
+$$
+             p^k\parallel e\quad\Longrightarrow\quad p^k>10000 .
+$$
+Here and in the two consequences above, four occupied directions
+follow from the [rank restriction for full rows](../endpoints/).
+Each direction therefore contains a single prime power. The theorem
+forces both opposite products to be nonsquares. The
+[quartic and elliptic reduction](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions)
+leaves nineteen oriented block parameters below 10000, including
+five composite norms with more than one prime. Christian
+([keeperxy](https://github.com/keeperxy)) excludes all nineteen
+when both products are nonsquares by testing the
+[four individual gcd characters](https://github.com/keeperxy/magic-squares-of-squares/blob/fcc1044619acfe385726652f19bc1e0fdbbbef5d/research/hadamard/outer-classes.md).
+A separate calculation reproduced all four row counts, eliminating
+3,712,832 assignments in total. The [two squarefree parts](../hadamard/axial-twist.md#5-all-nineteen-small-blocks-with-two-nonsquare-axes)
+give another proof using the same initial reduction.
+Equality at 10000 is impossible since $e$ is odd.
+
+The base prime may be smaller if the exponent is large. With multiple
+primes per direction, a block below 10000 requires a square axial
+product and a split of the signs in one of its matching blocks.
+
 ## 2. Coordinates and certificate
 
 For $j=a,b,c,d$ write $Z_j^2=R_j+\mathrm i j$ with
