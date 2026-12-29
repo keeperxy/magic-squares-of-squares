@@ -127,8 +127,10 @@ excludes 42 specified vertex representations, beginning with
 $(77\pm36\mathrm i)/85$. It uses a single aligned quartic and
 allows all center primes and all intermediate indices. The
 [paired calculation](paired-composite.md) also excludes the other
-representations at **325 and 533**, ruling out both denominators
-entirely.
+representations at **325 and 533**. At **85**, two independent
+[tests of local halves](eighty-five.md) exclude the remaining
+representation $(13\pm84\mathrm i)/85$. This rules out all three
+denominators entirely.
 
 **Denominator 65.** The [two cyclic quartic tests](sixty-five.md)
 and an [additional test of a local half](sixty-five-halves.md)
