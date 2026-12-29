@@ -37,9 +37,11 @@ finish the composite list. Finally [four successive halvings](../hadamard/halvin
 and an [explicit upper bound](../hadamard/axial-bound.md)
 exclude 7529 when its aligned partner is a prime power. Thus in
 the four-prime Hadamard case **every whole prime power is at least
-10000**. With two nonsquare axis products
-[every block is at least 10000](../hadamard/outer-classes.md)
-even with multiple primes per direction.
+10000**. A [larger character sieve](../hadamard/million.md)
+puts **every block above one million** on two nonsquare axes,
+even with multiple primes per direction. The independent
+[axial integer obstruction](https://github.com/uwe-schwarz/magic-squares-of-squares/blob/248c6841c40b3d9beb5884a60bae8d9cbd101562/research/axial-integers/README.md#1-statement)
+gives the nonsquare hypotheses with four prime divisors.
 
 There are two elliptic calculations. The first, proved below,
 attaches one curve with two independent marked points to a full

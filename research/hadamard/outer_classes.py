@@ -132,9 +132,20 @@ def verify(block):
     for p in AUX[b]:
         allowed = signatures(p, block)
         symbol = {v: chi(v, p) for v in products}
+        if (b, p) == (7529, 53):
+            # A center prime supplies a pattern missed off the center.
+            pattern = characters((1, 19, 16, 8), (23, 13, 3, 28), 1, p)
+            require(pattern == (-1, 1, 1, 1))
+            require(pattern in at_center(p, 23)[ROWS[0], 16])
+            ordinary = off_center(p)[ROWS[0], 13, 37]
+            require(pattern not in ordinary and pattern in allowed[ROWS[0]])
+            require(sum(tuple(symbol[g] for g in v) in ordinary
+                        for v in left[ROWS[0]]) == 128)
         for row in ROWS:
             left[row] = [(a, b0, c, d) for a, b0, c, d in left[row]
                          if (symbol[a], symbol[b0], symbol[c], symbol[d]) in allowed[row]]
+        if (b, p) == (7529, 53):
+            require(len(left[ROWS[0]]) == 192)
         if b == 1217:
             print(p, [len(left[row]) for row in ROWS])
     require(not any(left.values()))

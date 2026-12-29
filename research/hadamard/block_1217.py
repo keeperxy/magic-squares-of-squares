@@ -122,7 +122,7 @@ def descent():
     print("Gaussian classes:", len(candidates), "with distinct norms, 16 square at 1217")
 
 
-def add(U, V):
+def add(U, V, p=P, h=H, m0=M):
     if U is None:
         return V
     if V is None:
@@ -130,21 +130,21 @@ def add(U, V):
     x, y = U
     u, v = V
     if x == u:
-        if (y+v) % P == 0:
+        if (y+v) % p == 0:
             return None
-        m = (3*x*x-4*H*x+M)*pow(2*y, -1, P)
+        m = (3*x*x-4*h*x+m0)*pow(2*y, -1, p)
     else:
-        m = (v-y)*pow(u-x, -1, P)
-    w = (m*m+2*H-x-u) % P
-    return w, (m*(x-w)-y) % P
+        m = (v-y)*pow(u-x, -1, p)
+    w = (m*m+2*h-x-u) % p
+    return w, (m*(x-w)-y) % p
 
 
-def times(t, U):
+def times(t, U, p=P, h=H, m0=M):
     V = None
     while t:
         if t % 2:
-            V = add(V, U)
-        U = add(U, U)
+            V = add(V, U, p, h, m0)
+        U = add(U, U, p, h, m0)
         t //= 2
     return V
 
