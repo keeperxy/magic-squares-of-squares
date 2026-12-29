@@ -94,6 +94,12 @@ in a common class force rank at least two by a
 [uniform argument over a quartic field](uniform-aligned.md).
 A [one-quartic variant](one-aligned.md) gives a related test
 over a real quadratic field.
+The [edge denominator](edge-denominator.md) obeys additional
+quadratic and fourth-power tests shared by all vertices. A
+[comparison of the two-isogeny Selmer spaces](aligned-selmer.md)
+bounds the number of twists for a given assignment of the outer
+primes. With one square axis it often suffices to test a single
+reference curve.
 
 **Denominator five at arbitrary support.** The
 [two simultaneous quartics](five-dyadic.md) have exactly four
