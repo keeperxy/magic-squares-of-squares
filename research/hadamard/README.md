@@ -24,6 +24,14 @@ axis is square and the two matching projected blocks have coherent
 signs, both other projected blocks must exceed $10^9$.
 The omitted slot can be nonfull or absent altogether.
 
+**One deficient midpoint.** If the slot $a$ instead has index
+zero at one prime and the endpoints are full throughout, a
+[square axis at this midpoint](midpoint-axis.md) still requires
+both nonmatching projected blocks of full primes, provided each
+matching block has at most one prime. Thus for three full primes
+and one balanced prime omitting $a$, a square axis there requires
+opposite edge signs in the missing full direction.
+
 **All heights.** Form one Gaussian integer $\alpha_i$ of norm $B_i$
 from each block, with the orientations specified below. Define
 $$
