@@ -11,6 +11,9 @@ $$
 $$
 for integers $r,s$, then $n=5$ and $\{|a|,|b|\}=\{3,4\}$.
 
+The [prime twist theorem](prime-twists.md) gives a separate
+proof by hand and applies to a family of square classes.
+
 **Grid consequence.** If the common denominator squarefree part
 in [the vertex rank theorem](vertex-ranks.md) is $d_0=5$ and
 the outer product has squarefree part 7, at most one vertex

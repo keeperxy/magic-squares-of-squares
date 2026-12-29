@@ -116,3 +116,19 @@ the vertices with $|K|/L$ square in the
 [rank argument](vertex-ranks.md). Their unordered absolute pairs
 are all distinct. More generally one may apply the test separately
 to every square class of $|K|$.
+
+## 3. Using both other residues
+
+The [formal logarithm argument](prime-twists.md#2-uniqueness-on-the-other-two-residue-disks)
+proves the same uniqueness result when $v\equiv\pm1\bmod3$,
+with the two residues taken together. The norm of $c$ modulo
+three distinguishes this case from §1. We can therefore always
+take $m$ to be the smaller leg in absolute value, so that
+$n^2-2m^2>0$. This gives the improved count
+$2^{\omega(D)-1}$ for every $D>1$ if all the corresponding
+positive-norm twists have rank at most one.
+
+For $D$ prime and $7\bmod8$, the
+[prime twist theorem](prime-twists.md) supplies the required rank
+bound under a matrix condition on $d$. In particular the condition
+is automatic if $d$ has no prime divisor that is $1\bmod8$.
