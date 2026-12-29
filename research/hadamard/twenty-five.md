@@ -201,9 +201,9 @@ $(x,y)\mapsto(x-2U+2U^2/x,y(1-2U^2/x^2))$.
 Run the [certificate](twenty_five.gp) with
 `gp -fq -s 64M research/hadamard/twenty_five.gp`
 in a fresh PARI/GP session. The calculation works with
-PARI/GP 2.17.3 and 2.19.1. The class group routines only supply
-candidate elements. We give an independent dimension bound and
-verify the candidates directly.
+PARI/GP 2.17.3 and 2.19.1. The script constructs candidates
+from seven supplied elements and their Galois conjugates.
+No class group calculation is required.
 
 Take $\mathcal S$ to consist of the 24 primes of $H$ above
 $2,5,17,31,41,109$ and its eight real places.
@@ -322,16 +322,23 @@ one edge to vanish modulo five. Put the deficient slot at $b$
 by exchanging the corner axes and reversing $d$ if needed.
 The absolute signed sum of the indices is two, so the deficient
 magnitude is $k-2$. The orders of $Z_c,Z_d$ at five have the
-same sign by the [three-slot identity](mixed-five.md#1-the-row-at-five),
-which uses only fullness of $a,c,d$.
+same sign. Indeed put $W_j=Z_j^2$ and use
+$$
+     2(W_a-W_a^{-1})=W_c-W_c^{-1}+W_d-W_d^{-1}.
+$$
+If the orders are opposite, take a pole of $Z_a$, with $Z_c$
+also having a pole and $Z_d$ a zero, interchanging $c,d$ in
+this identity if necessary. Divide by $W_a$. The surviving
+ratios $W_c/W_a$ and $1/(W_a W_d)$ are fourth powers of
+local units since the orders of the three phases have equal
+magnitudes at every center prime in the
+[phase factorization](common-parts.md#2-denominators-and-a-norm-identity).
+They both reduce to one, giving $2=1-1$ modulo five.
 
 Suppose $s_c=s_d$. The edge product $C+\mathrm iD=Z_c^{s_c}Z_d^{s_d}$
-is a rational circle square by halving its even Gaussian orders.
-In fact each $Z_j$ is a product of the Gaussian ratios
-$\rho_p$ with no extra unit, as in the
-[phase factorization](common-parts.md#2-denominators-and-a-norm-identity).
-Halving the orders gives a product of such ratios, hence a circle
-point congruent to one modulo four at two. Use its reduced
+has even Gaussian orders. Halving them gives a product of the
+same Gaussian ratios, hence a circle point congruent to one
+modulo four at two. Use its reduced
 parametrization $C+\mathrm iD=((m+\mathrm il)/N)^2$ with $m$ odd
 and $4\mid l$. At the Gaussian pole of $U_s$ this
 edge product has a pole of order $2k$, since the corner product

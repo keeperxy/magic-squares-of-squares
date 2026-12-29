@@ -1,6 +1,5 @@
 \\ The cyclic quartic cover at 25. Run in a fresh PARI/GP session.
-\\ The class-group algorithms supply candidate vectors only. All candidate
-\\ supports and the rank of their localizations are verified below.
+\\ All candidate supports and the rank of their localizations are verified below.
 default(nbthreads,1);
 ensure(test) = if(!test,error("certificate failed"));
 autF(z) = subst(lift(z),x,-rt2+cp[4]*rr);
@@ -17,7 +16,6 @@ checksupport(z,parity) = {
     ensure(isprime(fac[k,1].p));
     if(!setsearch(support,fac[k,1].p),ensure(parity && fac[k,2]%2==0)))
 };
-unitrep(z) = nfbasistoalg(H,nffactorback(H,matconcat([z[,1],lift(Mod(z[,2],2))])));
 localbits(j,z) = {
   my(P=places[j],u,v=nfeltval(H,z,P,&u));
   if(P.p==2,
@@ -70,6 +68,26 @@ samples(j,R,R2) = {
   error("insufficient local samples")
 };
 
+\\ Seven orbit representatives. The eight coordinates in each elem() call
+\\ are relative to 1,a,a^2,a^3 followed by their multiples by sqrt(2).
+elem(V)=sum(j=1,8,V[j]*aa^((j-1)%4)*rt2^((j-1)\4));
+classbasis()={
+  my(seeds=[rt2,aa^2+1,3+5*rt2,
+    elem([-5603/50, -284/25, -527/50, 0, 527/50, -4702/25, -3364/25, 1581/50]),
+    elem([5526/25, -9404/25, 1054/25, 0, 36086/125, 72883/250, -290821/250, 24242/125]),
+    elem([-723/2, 2966/25, 134607/50, -12121/25, 23806/125, -43407/250, -71941/250, 8432/125]),
+    elem([-296033/125, 175913/125, 247244/125, -46376/125, 76031/50, -46578/25, -65863/50, 6851/25])]);
+  my(aut=nfgaloisconj(H),G=List(),L=matrix(64,0));
+  for(i=1,#seeds,for(j=1,#aut,
+    my(q=subst(lift(seeds[i]),x,Mod(aut[j],H.pol)));
+    my(c=Mod(concat(apply(z -> z<0,nfeltsign(H,q)),
+                    concat(vector(#places,b,localbits(b,q))))~,2));
+    if(matrank(concat(L,c))>#L,
+      checksupport(q,1);L=concat(L,c);listput(G,q))));
+  ensure(#G==32 && matrank(L)==32);
+  Vec(G)
+};
+
 rankbound() = {
   my(j0=(-24-7*aa)*(-24-7*bb),U=j0*(bb-aa)/pif^2);
   my(R=2*U*(-1+rt2),R2=2*U*(-1-rt2));
@@ -90,7 +108,7 @@ rankbound() = {
 verify() = {
   my(J=527,h=1297,P=x^4-2*h*x^3-6*J^2*x^2+2*h*J^2*x+J^4,Q=polredbest(P,1));
   cp=polcompositum(Q[1],x^2-2,1)[1];
-  H=bnfinit(cp[1],1);
+  H=nfinit(cp[1]);
   rr=cp[2]; rt2=cp[3]; aa=subst(lift(Q[2]),x,rr)/J; bb=(aa+1)/(1-aa);
   ensure(polisirreducible(P) && poldegree(cp[1])==8 && Mod(x,cp[1])==rt2+cp[4]*rr);
   ensure(subst(P,x,J*aa)==0 && subst(P,x,J*bb)==0 && rt2^2==2);
@@ -117,12 +135,7 @@ verify() = {
   ensure(dyadic.cyc==[48,8,4,4,2,2,2,2,2]);
   sq4=vector(256,n,sum(b=0,3, (((n-1)>>(2*b))%4)*[1,pif,omg,omg*pif][b+1])^2);
 
-  units=apply(unitrep,bnfunits(H,places)[1]);
-  ensure(#units==32);
-  for(j=1,#units,checksupport(units[j],1));
-  my(A=matrix(8,#units,i,j,nfeltsign(H,units[j])[i]<0));
-  for(j=1,#places,A=matconcat([A;Mat(apply(z -> localbits(j,z)~,units))]));
-  ensure(matsize(A)==[64,32] && matrank(Mod(A,2))==32);
+  units=classbasis();
   print("Independent global classes ",#units);
   rankbound()
 };
