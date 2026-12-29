@@ -178,7 +178,9 @@ in Long's research notes.
   [common ordering argument](research/paired-wide/) rules out a
   relation with absolute weights `M,M,N,N` for exactly three
   distinct center primes whenever `0 < M < N`, without bounding
-  either weight. The [weights `1,1,2,4`](research/doubled-character/)
+  either weight. With [at most seven center primes](research/paired-wide/README.md#effective-finiteness-with-both-full-directions)
+  the argument gives an effective finite search for all such paired
+  weights together. The [weights `1,1,2,4`](research/doubled-character/)
   require at least thirteen distinct center primes.
 - The [three-offset results](research/three-offsets/) concern seven
   squares around a common center and their elliptic points.

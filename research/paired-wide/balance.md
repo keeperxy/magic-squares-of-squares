@@ -2,6 +2,11 @@
 
 **Proposed proof, 2026-12-27. AI-generated and unrefereed.**
 
+**Update, 2026-12-29.** This estimate is the bounded-ratio input
+to the [uniform finiteness argument](README.md#effective-finiteness-with-both-full-directions)
+for a fixed discrepancy. That argument covers approach to either
+endpoint as well.
+
 Use coprime paired weights $0<M<N$ with $N>2$ and both nonfull
 directions present. There is **no restriction on the number of primes**
 in either of them, or on the full directions. Put

@@ -19,41 +19,56 @@ short independent proof in §§1–2. The reduction of the other cases
 in §3 uses the [one-wide-row result][wide] and its cited inputs.
 These are also proposed proofs. The general existence question remains open.
 
-### What is known here with both full directions
+### Effective finiteness with both full directions
 
-The other notes in this directory study the remaining list
-$(k,k,1,1)$. Full primes are unrestricted throughout. Put
-$D=\min(M,N-M)$, $K=\max(M,N-M)$, and let $L$ be the
-[norm of the nonfull part](factors.md). The following additional
-results are proposed, AI-generated and unrefereed.
+**Update, 2026-12-29.** For the remaining list $(k,k,1,1)$ the
+proposed proofs give an **effective finite search if there are
+at most seven distinct primes in the center root**, uniformly
+over $0<M<N$. No search up to the resulting bound is claimed.
+In fact it suffices that at most five primes be nonfull. The two
+full directions may contain arbitrarily many primes.
 
-* **All placements and signs.** The [balance theorem](balance.md)
-  bounds the difference between the logarithmic shares of the
-  two nonfull prime products. In particular their logarithms must
-  be asymptotic along any sequence with $D^2\log L/K$ tending to
-  infinity. This includes any closed interval of ratios inside
-  $(0,1)$ as $N$ tends to infinity.
-* **Up to seven distinct primes in the center root.** On each
-  such closed interval there are only finitely many primitive
-  squares, effectively determinable. The bound is
-  $D^2\log_2 L\le 2^{106}K$. The [table of placements](balance.md)
-  gives higher prime counts in three of the four cases. For
-  exactly two nonfull primes the [eight-branch proof](interior.md)
-  gives $2^{76}$ in place of $2^{106}$, even with arbitrarily
-  many full primes.
-* **Excluded ranges with exactly two nonfull primes.** With
-  even corner weight $m$ and odd edge weight $n$, the
-  [aligned proof](aligned.md) gives $4n/9<m<6n$. In the
-  [mixed placement](mixed.md) with the common factor at $z=0$,
-  $N\ge1000M$ forces $L<365^2$ and is impossible for odd $N$.
-  The [separate square argument](factors.md) gives additional
-  restrictions at individual primes in both placements.
+More generally, put $L$ equal to the [norm of the nonfull part](factors.md).
+Each of its primes, counted with its multiplicity in $L$, selects
+one of the [conjugacy classes of sixteen leading roots](heavy.md#3-leading-roots-and-their-conjugacy-classes).
+For a union of classes write $\rho$ for its fraction of the
+sixteen roots and $\omega$ for its fraction of $\log L$. For
+any fixed rational $\epsilon>0$, there are effectively only
+finitely many primitive solutions with $|\omega-\rho|\ge\epsilon$.
 
-The finite bounds use the [quartic in the first light phase](quartic.md),
-then the [light square root](interior.md) and a
-[second root from the heavy pair](heavy.md). With both full
-directions the unrestricted exclusion remains open. In particular
-the estimates allow sequences of ratios tending to zero or one.
+* On the [upper half of the interval](near-equal.md) the sixteen
+  marked branches vary on one connected cover. Averaging over it
+  and projecting away initial Taylor coefficients gives the bound.
+* On the [lower half](near-zero.md) the two heavy exceptions give
+  separate lists. Riemann–Roch on a degree-sixteen curve controls
+  them together. Take the complement of the union if necessary.
+  A total deficit of at least $\epsilon$ implies a deficit of at
+  least $\epsilon/16$ in some individual class.
+
+One missing class gives a deficit of at least $1/16$. The
+[placement table](balance.md) gives at least six classes in all
+cases and eight, ten or twelve in three placements. This proves
+the prime-count assertion, using the two mandatory full directions.
+The argument leaves open both the emptiness of the finite sets
+and the case where every class is used in nearly its prescribed
+proportion.
+
+### Earlier bounds and exclusions
+
+The [balance theorem](balance.md) gives the quantitative input
+away from the two ends of the interval. With $D=\min(M,N-M)$
+and $K=\max(M,N-M)$, an unused class gives
+$D^2\log_2 L\le 2^{106}K$. The [eight-branch proof](interior.md)
+gives $2^{76}$ in place of $2^{106}$ for exactly two nonfull
+primes, even with arbitrarily many full primes.
+
+For exactly two nonfull primes there are also excluded ranges.
+With even corner weight $m$ and odd edge weight $n$, the
+[aligned proof](aligned.md) gives $4n/9<m<6n$. In the
+[mixed placement](mixed.md) with the common factor at $z=0$,
+$N\ge1000M$ forces $L<365^2$ and is impossible for odd $N$.
+The [separate square argument](factors.md) gives additional
+restrictions at individual primes in both placements.
 
 ## 1. An integer from an ordering
 
