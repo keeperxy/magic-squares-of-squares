@@ -6,7 +6,8 @@ The [two cyclic exclusions](sixty-five.md) and
 [the mixed exclusion](sixty-five-halves.md) leave a possible
 vertex $(-63+16\mathrm i)/65$ with both 5 and 13 dividing the
 edge denominator. We sharpen the necessary condition on this
-remaining case. This note alone does not exclude it.
+remaining case. The [dual calculation](sixty-five-dual.md)
+uses this condition to finish the exclusion.
 
 **Theorem.** In the remaining case a proper grid would produce
 a point $P\in E(F)$ with both
@@ -217,8 +218,8 @@ gives $[x']=[221]$ in $H$, leaving $[221]$ or $[-221]$ in $F$.
 The local doubling ensures $x'$ is locally square at $v$,
 and 221 is square there since $221/101\equiv1\bmod8$.
 The class of $-1$ is nontrivial at $v$ as $H/F$ is nonsplit.
-This proves the assertion. Whether a lift meeting these further
-conditions exists remains open here.
+This proves the assertion. The [last step](sixty-five-dual.md)
+will also use the formal depth of the second half.
 
 ## 4. A uniqueness test on the dual curve
 

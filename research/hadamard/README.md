@@ -156,11 +156,11 @@ denominators entirely.
 and an [additional test of a local half](sixty-five-halves.md)
 leave only $(-63\pm16\mathrm i)/65$ with both 5 and 13 dividing
 the edge denominator. The [omitted place lemma](relaxed-halves.md)
-used in the last test permits a comparison class which fails the
-local condition at the dyadic place. A [further descent](sixty-five-residual.md)
-shows that a grid in the remaining case would force a point of
-class 221 locally divisible by four. On the dual curve at most
-two classes remain possible.
+permits a comparison class which fails the local condition at
+the dyadic place. A [further descent](sixty-five-residual.md)
+forces a global point of class 221 locally divisible by four.
+A [single pairing on the dual curve](sixty-five-dual.md) excludes
+both of its possible lifts, ruling out denominator **65** entirely.
 
 **Denominator five at arbitrary support.** The
 [two simultaneous quartics](five-dyadic.md) have exactly four
