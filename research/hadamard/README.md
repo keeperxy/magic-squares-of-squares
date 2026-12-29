@@ -122,6 +122,15 @@ both square and nonsquare axes. A denominator in this range requires
 two individually square outer gcds on one axis, a nonsquare product
 on the other, and square central gcds at both edges.
 
+**Cube relations.** If [one vertex is the cube of another](cube-relations.md),
+exactly three signs must change and the center root must be the
+square of the smaller denominator. At least five different primitive
+rows must occur, all of width two. The smaller denominator exceeds
+$10^8$, and exceeds $10^{16}$ if it is square. The exclusion of
+one sign change uses two independent descents with the doubled
+coefficient on [an edge](edge-1112.md) or [a corner](corner-1112.md).
+Both exclude the corresponding relation at every height.
+
 **Square denominators.** When one vertex denominator is square,
 all eight are squares. In that case at least seven are
 [greater than $10^{16}$](square-denominators.md). If both axial
