@@ -114,6 +114,12 @@ bounds the number of twists for a given assignment of the outer
 primes. With one square axis it often suffices to test a single
 reference curve.
 
+**Composite denominators.** The [one-sign calculation](composite-cm.md)
+excludes 42 specified vertex representations, beginning with
+$(77\pm36\mathrm i)/85$. It uses a single aligned quartic and
+allows all center primes and all intermediate indices. Other
+representations of the same denominators may remain.
+
 **Denominator five at arbitrary support.** The
 [two simultaneous quartics](five-dyadic.md) have exactly four
 rational parameters. This [real quadratic descent](five-classes.md)
