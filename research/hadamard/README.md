@@ -46,11 +46,6 @@ the only possible prime powers $p^k\parallel e$ below 10000 are
 All six are primes. These lists are necessary conditions. No block
 on either list is known here to have a completion.
 
-For a squarefree center root with exactly four prime divisors,
-[testing the four outer gcds separately](outer-characters.md)
-excludes 1217 when both axes have nonsquare product. The proof
-uses only six test primes and works without the small-block lists.
-
 This improves the [previous nineteen blocks](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions)
 by comparing their individual divisors with the same four gcds.
 The local calculation in §3 forces nineteen distinct values of $L$.
@@ -58,6 +53,14 @@ A separate character argument excludes 1249. For the other nine
 exclusions we use two additional elliptic curves, each with a
 rank-two subgroup when the signed value of $L$ agrees with $K_i$
 modulo squares.
+
+**Two nonsquare axis products.** In this case
+[the four individual gcd characters](outer-classes.md) exclude
+all nineteen parameters in the earlier list, including composite
+blocks. Combining this computation with that list, every block
+must be at least 10000. For a squarefree center root with exactly
+four prime divisors, a [short proof for 1217](outer-characters.md)
+uses only six test primes and works without the small-block lists.
 
 ## 1. Orientation
 
