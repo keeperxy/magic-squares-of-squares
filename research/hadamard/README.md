@@ -64,6 +64,13 @@ $\delta(R+P_B)=K/L$ modulo Gaussian squares at every height.
 In particular $|K|=L$ gives a rational half without computing a
 rank bound or a list of descent classes.
 
+The [simultaneous rank argument](vertex-ranks.md) extends the
+class calculation to all eight projective vertices of a primitive
+proper grid, including intermediate indices. The eight two-mark
+and 32 signed curves have distinct $j$-invariants. At least 32
+must have rank at least three, and at least 12 must have rank at
+least four.
+
 For the last step, [four halving tests](halving-7529.md)
 put the 7529 block in row $+-+-$ with outer gcds 1 at the
 midpoints $1\pm a$. The block in row $++++$ exceeds $10^{880}$.
