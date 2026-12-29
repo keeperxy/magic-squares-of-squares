@@ -79,7 +79,10 @@ least four. This uses a [separate classification](vertex-17.md)
 of the only exceptional circle parameter and a
 [rank-one argument](vertex-five.md) at denominator five. The
 [twist test](vertex-twists.md) extends the local argument to
-other square classes.
+other square classes. At denominator five the
+[mixed sign obstruction](mixed-five.md) also forces at least
+five distinct center primes if $s_c=-s_d$ after making $b$
+the deficient slot at five.
 
 For the last step, [four halving tests](halving-7529.md)
 put the 7529 block in row $+-+-$ with outer gcds 1 at the
