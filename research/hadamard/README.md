@@ -62,7 +62,10 @@ for 7529.
 The [mixed-point square class](mixed-class.md) gives
 $\delta(R+P_B)=K/L$ modulo Gaussian squares at every height.
 In particular $|K|=L$ gives a rational half without computing a
-rank bound or a list of descent classes.
+rank bound or a list of descent classes. The
+[valuation formula for the half](half-support.md) determines the
+parities of its Gaussian orders at all primes over $K$, also
+when the half is defined over a real quadratic field.
 
 At each of the four blocks [neither factor is square](fourth-vertex.md)
 in $K=(A+B)(A-B)$, where $A+\mathrm i B=\alpha^8$.
