@@ -83,25 +83,27 @@ def candidates(n, a, b):
     return {z for z in values if norm(z) % 2}
 
 
-def exclude(block, cases):
+def exclude(block, cases, witnesses, direct=0):
     size, x, y = block
     n = size**4
     a, b = power((x, y), 8)
     k = a*a-b*b
     values = candidates(n, a, b)
     require(values)
+    removed = 0
     for row, gcds in cases:
         # The mixed class is trivial, so the sum with the mark is a double.
         quotient, rem = divmod(abs(k), abs(prod(gcds)))
         require(rem == 0 and isqrt(quotient)**2 == quotient)
-        if size == 4884673:
-            # At 617 the vertex and the line characters already disagree.
-            q, = WITNESSES[size]
-            require(k % q and size % q)
-            require(tuple(chi(z, q) for z in gcds) not in signatures(q, (*block, ()))[row])
-            continue
+        if direct:
+            # Some assignments already fail the outer characters.
+            require(k % direct and size % direct)
+            target = tuple(chi(z, direct) for z in gcds)
+            if target not in signatures(direct, (*block, ()))[row]:
+                removed += 1
+                continue
         left = values.copy()
-        for q in WITNESSES[size]:
+        for q in witnesses:
             data = half_images(q, row, (n, a, b), gcds, 1)
             if data is None:  # The auxiliary prime might divide the center.
                 continue
@@ -110,14 +112,18 @@ def exclude(block, cases):
             if not left:
                 break
         require(not left)
-    print(size, len(cases), "assignments excluded,", len(values), "initial classes")
+    return len(values), removed
 
 
 def verify(jobs):
     remaining = scan(jobs, 10**7, (179286, (979, 3888), (36, 132)))
     require(tuple(b for b, _, _ in remaining) == tuple(WITNESSES))
     for block, cases in remaining.items():
-        exclude(block, cases)
+        size = block[0]
+        direct = 617 if size == 4884673 else 0
+        count, removed = exclude(block, cases, WITNESSES[size], direct)
+        require(removed == (len(cases) if direct else 0))
+        print(size, len(cases), "assignments excluded,", count, "initial classes")
     print("All blocks below ten million excluded on two nonsquare axes.")
 
 
