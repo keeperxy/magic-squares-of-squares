@@ -31,6 +31,14 @@ the prime factors of the center root `e` after dividing the nine roots by
 their common gcd. The latest results are proposed computer-assisted proofs
 at every height.
 
+A restriction independent of the center primes concerns **the four
+entries halfway along the sides** of the magic square. In a primitive
+solution their positive square roots must all be composite. At least
+[three of those four roots](research/progression-descent/adjacent.md)
+must each have two or more distinct prime factors. If the least
+entry is $M$, the [greatest entry](research/progression-descent/least-entry.md)
+is less than $M^{7/2}$.
+
 The four offsets about the center have Gaussian indices, one row of
 four integers for each prime dividing `e`. Their **rank** is the number
 of linearly independent columns over the rationals. Divide each row by
@@ -128,6 +136,10 @@ in Long's research notes.
 
 ## Start here
 
+- [Pell equations at the four side midpoints](research/progression-descent/)
+  give the composite-root restrictions and a way to search by the
+  least entry. Rearranging the entries as $E+iA+jB$ makes the four
+  side midpoints the corners of the coefficient array.
 - [Three center primes](research/three-prime-bound/) traces the case
   split and the upper bound. A [balanced prime](research/two-intermediate-balanced/)
   would give a zero index and is excluded. In both remaining cases
