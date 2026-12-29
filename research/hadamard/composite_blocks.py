@@ -141,6 +141,8 @@ def check_5809():
             if not images.isdisjoint(product(a, b)):
                 keep.add((row, u, t))
         print("5809: sign", sign, "slopes at 157", sorted(t for _, _, t in keep))
+        # A grid gives both (u,v) and (-u,-v) with the same slope pair.
+        # The alternative local square roots are already united in targets().
         left &= keep
     require(not left)
 

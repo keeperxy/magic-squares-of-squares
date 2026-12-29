@@ -103,8 +103,21 @@ $X(R)\in\{9,33\}$, which excludes this block.
 
 ### 5809
 
-Use both signs. The point $Q$ can differ between curves. On each
-curve **one global class must work at both primes**. With $i=31$
+**Both signed curves are necessary for the same grid.** To see
+the quantifiers, let $u_0=\Im(\alpha^8)/n$ and
+$v_0=s_c\Im V$ for its first mixed vertex $V$. Both
+$1-v_0$ and $1+v_0$ are rational squares, since $V$ is a circle
+square. The grid gives $F(u_0,v_0)=w^2$ and the identity
+$F(-u_0,-v_0)=F(u_0,v_0)$ gives the same square for the other
+sign. Taking $z_\sigma^2=1-\sigma v_0$ thus constructs a point
+on **each** curve, with the original slope $t=b/a$ unchanged.
+See [the signed-coordinate construction](../four-prime-endpoints/signed.md#2-why-all-four-curves-are-required).
+At a fixed prime the two possible residues of the square root
+in §3 are alternatives, so the calculation takes their union
+on each curve. It then intersects the two necessary slope sets.
+
+The point $Q$ can differ between curves. On each curve
+**one global class must work at both primes**. With $i=31$
 at 37 and $i=28$ at 157, the root $r$ is 25 and 120 respectively
 for both signs. Reading just the first character at each prime,
 the 32 candidates give these pairs in order of the primes.
