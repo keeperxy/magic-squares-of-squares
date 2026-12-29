@@ -46,6 +46,11 @@ the only possible prime powers $p^k\parallel e$ below 10000 are
 All six are primes. These lists are necessary conditions. No block
 on either list is known here to have a completion.
 
+For a squarefree center root with exactly four prime divisors,
+[testing the four outer gcds separately](outer-characters.md)
+excludes 1217 when both axes have nonsquare product. The proof
+uses only six test primes and works without the small-block lists.
+
 This improves the [previous nineteen blocks](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions)
 by comparing their individual divisors with the same four gcds.
 The local calculation in §3 forces nineteen distinct values of $L$.
