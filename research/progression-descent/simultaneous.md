@@ -1,4 +1,4 @@
-# The two remaining patterns of simultaneous matches
+# Reduction of simultaneous matches to two patterns
 
 **2026-12-29. Proposed AI-generated proof, unrefereed.**
 Use the [edge terminology](common-edge.md) in a primitive proper
@@ -45,7 +45,8 @@ At $x$ exactly one of the following must hold with $m\ge2$.
    $g=\gcd(m,4n^2-1)$.
 
 These are necessary conditions only. In either pattern $g=1$
-forces $L=1$.
+forces $L=1$. The [line lifting argument](match-lifting.md)
+uses the two patterns as input and excludes both.
 
 ## Proof
 

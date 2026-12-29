@@ -151,6 +151,10 @@ in Long's research notes.
   give the composite-root restrictions and a way to search by the
   least entry. Rearranging the entries as $E+iA+jB$ makes the four
   side midpoints the corners of the coefficient array.
+  [At most one corner](research/progression-descent/match-lifting.md)
+  can have two incident progressions in the same Pell orbit.
+  The [finite check](research/progression-descent/match-certificate.md)
+  uses primes through 521.
 - [Three center primes](research/three-prime-bound/) traces the case
   split and the upper bound. A [balanced prime](research/two-intermediate-balanced/)
   would give a zero index and is excluded. In both remaining cases

@@ -10,26 +10,23 @@ The remaining root is composite as well. This combines the
 individual exclusions below with a comparison across the common
 edge and the first two of [three Pell square tests](two-indices.md).
 
-The [common-edge theorem](common-edge.md) gives a separate
-restriction at arbitrary prime support. In any triangle of three
-corners, at most one vertex can have its two triangle edges in
-one Pell orbit. Nor can both endpoints of a side match the
-common side to their respective diagonals. The
-[diagonal-match theorem](diagonal-match.md) goes further for the
-side between the two smaller corners. If one endpoint matches
-that side to its diagonal, the three incident edges at the other
-endpoint occupy three different orbits.
+The [simultaneous match theorem](match-lifting.md) shows that
+**at most one corner** can have two incident progressions in
+the same Pell orbit, allowing conjugation. At each of the
+other three, the three progressions give three distinct orbits.
+If all three progressions there are primitive, that corner root
+must have at least **three** distinct prime divisors. Indeed
+two prime divisors would give at most two strings of local
+signs up to reversal by the [orbit criterion](#1-interpretation-at-primes-away-from-the-center).
 
-The [large-pair exclusion](large-pair.md) proves by elementary
-reciprocity and valuations that the two smaller corners cannot
-both match their edges to the two larger corners. Thus if both
-smaller corners have a match, at least one must match its two
-sides, and the other either matches its two sides or matches
-its two edges to the larger corners. In [both remaining cases](simultaneous.md),
-the three sides incident to the two smaller corners and at least
-one diagonal are primitive progressions. The possible gcds on
-the other edges satisfy explicit Pell divisibility conditions.
-Existence in those two patterns remains unresolved here.
+The [common-edge](common-edge.md), [diagonal-match](diagonal-match.md)
+and [large-pair](large-pair.md) arguments reduce simultaneous
+matches to [two cases](simultaneous.md). The
+[side](separated.md) and [mixed](mixed-match.md) estimates
+bound the ratio of the two indices. A [Laurent approximation](match-expansions.md)
+then forces an entire line of indices if the smaller index
+is large. A [finite certificate](match-certificate.md)
+excludes all such lines and all remaining individual pairs.
 
 The [elementary least-entry theorem](least-entry.md) gives a
 polynomial bound at arbitrary prime support. If the least entry
@@ -81,11 +78,9 @@ at a corner, using the computer-assisted Pell calculation.
 
 ## What remains open
 
-The matches used here need not occur at either smaller corner.
-Distinct local sign patterns or different progression gcds
-can prevent them. Even when both smaller corners have matches,
-the two cases in the [simultaneous analysis](simultaneous.md)
-remain. The least-entry bound controls the other entries once
+The proof still allows one match at a smaller corner. Different
+progression gcds or distinct local sign patterns can also prevent
+any matches. The least-entry bound controls the other entries once
 the least root is fixed. It supplies no absolute bound on that
 root and no descent producing a smaller proper grid.
 
