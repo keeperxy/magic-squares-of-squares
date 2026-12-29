@@ -59,18 +59,41 @@ two roots and the common parity assumption.
 If $e$ has exactly four distinct prime divisors, all full with the
 same parity, then
 $$
-             p^k\parallel e\quad\Longrightarrow\quad p^k>10^7,\qquad e>10^{28}.
+             p^k\parallel e\quad\Longrightarrow\quad p^k>10^8,\qquad e>10^{32}.
 $$
 Here and in the two consequences above, four occupied directions
 follow from the [rank restriction for full rows](../endpoints/).
 Each direction therefore contains a single prime power. The theorem
 forces both opposite products to be nonsquares.
 [Christian (keeperxy)](https://github.com/keeperxy) then excludes
-all blocks up to ten million in the proposed
-[character and halving proof](https://github.com/keeperxy/magic-squares-of-squares/blob/7adf46a4edfd54beecdfc3c418983cd9344e09ce/research/hadamard/ten-million.md).
+all blocks up to one hundred million in the proposed
+[character and halving proof](https://github.com/keeperxy/magic-squares-of-squares/blob/a324eaea16a47392d902bcd3cfdec1a1cfc167ee/research/hadamard/hundred-million.md).
 The exponent can be larger than one, so this gives no such lower
 bound on the base prime.
 
+Our [independent reconstruction](https://github.com/uwe-schwarz/magic-squares-of-squares/issues/2#issuecomment-8200186542)
+used proven factorization, Gaussian gcds, binary elimination and direct
+finite-field point enumeration to compute the possible images of a
+rational half. It reproduced every stage.
+
+| Filter applied | Block parameters | Assignments |
+|---|---:|---:|
+| Elementary conditions | 1,793,702 | |
+| Auxiliary primes through 601 | 10,119 | 40,374 |
+| Primes assigned to the line classes | 323 | 1,214 |
+| Extra tests at 613, 617, 641, 661, 673 | 315 | 1,186 |
+| Common Gaussian class of a half | 0 | 0 |
+
+For 1,170 of the 1,214 assignments the absolute numerator divided
+by the product of the absolute squarefree line representatives is
+one. The other quotients are $31^2,191^2,257^2,383^2$ with counts
+32, 4, 4 and 4. At the final step all 30,640 assignment–class
+pairs fail, even after omitting 226 tests in which the prime may
+divide the center. The largest witness prime, 1381, removes the
+last two assignments for norm 63,030,857.
+
+For comparison, the [earlier calculation through ten million](https://github.com/keeperxy/magic-squares-of-squares/blob/7adf46a4edfd54beecdfc3c418983cd9344e09ce/research/hadamard/ten-million.md)
+uses the same mathematical tests on a shorter list.
 The [independent calculation](https://github.com/uwe-schwarz/magic-squares-of-squares/issues/2#issuecomment-8197912379)
 recovered 179,286 parameters. Testing the auxiliary primes
 through 601 leaves 3,888 assignments on 979 parameters. The primes
@@ -97,7 +120,7 @@ below 10000 remains a separate check.
 
 With multiple primes per direction the character proof applies to
 **whole blocks** if both products are nonsquares. Thus a block of
-size at most $10^7$ requires a square axial product and a split of
+size at most $10^8$ requires a square axial product and a split of
 the signs in one of its matching blocks.
 
 ## 2. Coordinates and certificate
