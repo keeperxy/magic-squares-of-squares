@@ -23,8 +23,10 @@ the locus of any prescribed normal. For varying normals it leaves
 just two families up to any fixed tolerance above a computable
 height. The six primes must split into groups of sizes $2,2,1,1$
 by normalized row. Each pair has an edge omission with opposite
-signs of an ordinary root ratio. A common bound for these moving
-families remains open.
+signs of an ordinary root ratio. Exact [paired weights](../paired-wide/)
+and [three weights with one the sum of the others](equality-uniform.md)
+are effectively bounded even as the ratios vary. A common bound
+for grids approaching these two families remains open.
 
 **Without a prime count**, the [fixed-curve argument](fixed.md)
 shows that a given proper curve can carry rank-three grids of

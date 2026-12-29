@@ -113,8 +113,10 @@ In particular at large enough height every prime power
 $p^{v_p(e)}$ is between $e^{1/12-\epsilon}$ and
 $e^{1/3+\epsilon}$. The neighborhoods in (1) and (2) include
 their two limiting ends through the variable $t$. The
-[paired-weight result](../paired-wide/) already allows removal
-of exact paired weights by increasing the bound.
+[paired-weight result](../paired-wide/) and the
+[uniform equality result](equality-uniform.md) remove the
+exact model normals in (1) and (2) by increasing the bound.
+The issue is approach to these models without equality.
 
 ## 3. Away from the ends
 
