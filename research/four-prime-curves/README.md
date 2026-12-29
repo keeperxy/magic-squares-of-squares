@@ -17,6 +17,13 @@ relation.
 rank three one can compute a finite list of proper curves and
 points containing the normalized solutions.
 
+**Without a prime count**, the [fixed-curve argument](fixed.md)
+shows that a given proper curve can carry rank-three grids of
+unbounded height only if it fixes their normal. This replaces
+the exceptional curves in the boundary estimates by a finite
+list of computable integer relations and an effective bound.
+It leaves the grids on those specific relations to be treated.
+
 The rank is essential. For example, the
 [endpoint result](../endpoints/) forces rank four for squarefree
 centers in the sense of squarefree $e$. It puts them outside the

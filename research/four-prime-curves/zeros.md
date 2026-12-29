@@ -62,14 +62,16 @@ with a nonzero finite order. Thus the quartic has four simple
 roots. Its displayed equation holds even without dividing by
 $U^2-a_*$.
 
-In the second case the [pair determinant](../paired-wide/near-zero.md#5-bounded-height-of-the-heavy-product)
+In the second case the [pair determinant](../hadamard-intermediate/README.md#5-the-pair-determinant)
 gives the square of a Gaussian rational number as one of
 $$
         4x^2+y^2-1,\qquad 4y^2+x^2-1,\qquad
         (1+x-y)^2+4(1+x)(1-y),
 $$
 with $x=\pm(U^2+U^{-2})/2$, $y=\pm(Y^2+Y^{-2})/2$, the signs
-chosen according to the offsets. Each quadratic in $x$ has
+chosen according to the offsets. In the mixed case the formula is
+invariant under $(x,y)\mapsto(-y,-x)$, so it covers the reversed
+pairs as well. Each quadratic in $x$ has
 two simple roots away from $\pm1$ since $y$ avoids $0,\pm1/2,\pm1$.
 Consequently multiplication by $U^4$ gives a degree-eight
 polynomial with simple roots and nonzero constant coefficient.
