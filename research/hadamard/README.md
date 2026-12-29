@@ -109,10 +109,11 @@ factor over $\mathbf Q(\mathrm i,\sqrt{53})$ and the obstruction
 occurs at a single dyadic place. The finite arithmetic can be
 checked with [Python](thirteen-injection.md) or PARI/GP.
 
-**Denominator twenty-five with equal edge signs.** A
-[cyclic quartic cover](twenty-five.md) excludes this case after
-putting the deficient corner at $b$. The two opposite edge signs
-remain to be treated.
+**Denominator twenty-five at arbitrary support.** Put the
+deficient corner at $b$. A [cyclic quartic cover](twenty-five.md)
+excludes equal edge signs. For [opposite signs](mixed-twenty-five.md),
+a local test detects successive global halves. A product of Hilbert
+symbols on two tangent lines then contradicts reciprocity.
 
 **Denominator twenty-nine at arbitrary support.** In this case
 [a single quartic](twenty-nine.md) suffices. A two-isogeny over

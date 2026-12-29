@@ -13,7 +13,8 @@ $l/m=-24/7$.
 
 **Grid consequence.** At a [vertex](common-parts.md#1-statement) of
 least denominator twenty-five the two edge signs must be opposite
-after putting the deficient slot at $b$. The mixed case is left open.
+after putting the deficient slot at $b$. The [mixed case](mixed-twenty-five.md)
+is excluded by a separate argument.
 
 The proof first determines a square class over a real quadratic
 field. A rational isogeny descent then determines the square class
@@ -326,8 +327,13 @@ which uses only fullness of $a,c,d$.
 
 Suppose $s_c=s_d$. The edge product $C+\mathrm iD=Z_c^{s_c}Z_d^{s_d}$
 is a rational circle square by halving its even Gaussian orders.
-Use the parametrization $C+\mathrm iD=((m+\mathrm il)/N)^2$
-with $m$ odd and $4\mid l$. At the Gaussian pole of $U_s$ this
+In fact each $Z_j$ is a product of the Gaussian ratios
+$\rho_p$ with no extra unit, as in the
+[phase factorization](common-parts.md#2-denominators-and-a-norm-identity).
+Halving the orders gives a product of such ratios, hence a circle
+point congruent to one modulo four at two. Use its reduced
+parametrization $C+\mathrm iD=((m+\mathrm il)/N)^2$ with $m$ odd
+and $4\mid l$. At the Gaussian pole of $U_s$ this
 edge product has a pole of order $2k$, since the corner product
 has absolute order at most $2k-2$. Consequently $m-\mathrm il$
 vanishes there to order $2k$. The choice of pole of $U_s$ gives
