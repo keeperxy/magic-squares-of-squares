@@ -82,6 +82,19 @@ by expansion, this contradicts the
 [Vieta bound](../three-near-full/README.md#3-keeping-the-gap-contribution-throughout-vieta-iteration).
 Thus $G<7H/25$.
 
+## Repeated signs at more primes
+
+Two separate notes allow arbitrarily many prime divisors without
+requiring identical rows inside three groups. They assume a
+nonconstant positive relation among the four index columns after
+switches, with largest weight at most 1.01 times the smallest.
+As the weights approach equality in relative terms and the
+primitive center root grows, the [gap contributions](split-mass.md)
+in each direction must split evenly between its two exceptional
+slots up to a vanishing fraction of the total. The
+[signs of the original square roots](root-signs.md) subdivide
+this mass further. The estimates alone allow balanced distributions.
+
 ## 1. Keeping the signed phases
 
 Take the rational circle squares $W_j$ with imaginary parts $a,b,a+b,a-b$,
