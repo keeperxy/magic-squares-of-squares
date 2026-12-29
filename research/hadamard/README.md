@@ -99,6 +99,11 @@ factor over $\mathbf Q(\mathrm i,\sqrt{53})$ and the obstruction
 occurs at a single dyadic place. The finite arithmetic can be
 checked with [Python](thirteen-injection.md) or PARI/GP.
 
+**Denominator twenty-nine at arbitrary support.** In this case
+[a single quartic](twenty-nine.md) suffices. A two-isogeny over
+$\mathbf Q(\sqrt5)$ and a comparison at two give a proof by
+hand, including the local character matrices.
+
 For the last step, [four halving tests](halving-7529.md)
 put the 7529 block in row $+-+-$ with outer gcds 1 at the
 midpoints $1\pm a$. The block in row $++++$ exceeds $10^{880}$.
