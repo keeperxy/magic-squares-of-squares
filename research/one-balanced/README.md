@@ -27,11 +27,14 @@ is separate.
   two specified full block products to be $1\bmod8$. The remaining
   two, including a possible empty block, are congruent modulo 8.
   They are $5\bmod8$ precisely when $e/P\equiv9\bmod16$.
-* **Sizes at all heights.** [The product bounds](bounds.md) give
-  $e>P^5/2$ for a corner and $e>P^{13/4}/4$ for an edge. Combining
-  with [the fixed-midpoint count](../four-prime-endpoints/count.md)
-  gives at most $H^{1/5+o(1)}$ and $H^{4/13+o(1)}$ grids respectively
-  for $e\le H$.
+* **Sizes at all heights.** The [three-slot argument](advance.md)
+  strengthens the [product bounds](bounds.md). At a corner
+  $e>2^{-116}P^{10}$, and at an edge $e>2^{-27}P^5$. Conversely
+  [each full block](advance-individual.md) must satisfy $e<(8Q_i)^{35/3}$.
+  The number of grids with $e\le H$ is at most $H^{1/10+o(1)}$ for
+  [corners](advance-corner.md) and $H^{2/11+o(1)}$ for
+  [edges](advance-count.md). Both exponents improve if the balanced
+  row has dot product of absolute value 1 with the missing direction.
 
 ## Finite calculation
 
@@ -40,8 +43,8 @@ using just $P$ and its Gaussian factor. In the edge case the
 [certificate](sieve.py) combines this with character conditions
 at the full primes and at auxiliary primes away from the center.
 For **odd** $k$ and an omitted edge, it gives **$P>10^9$** with
-no height bound on the full blocks. By the product bound this also
-forces $e>4\cdot10^{28}$. See [reproduction and output](sieve.md#5-completed-calculation).
+no height bound on the full blocks. The [edge bound](advance-edge.md)
+then forces $e>10^{45}/2^{27}>7\cdot10^{36}$. See [reproduction and output](sieve.md#5-completed-calculation).
 
 The edge case above the computed range, the edge case with even
 $k$, and the corner case remain open. The all-height restrictions

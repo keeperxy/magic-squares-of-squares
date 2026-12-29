@@ -186,6 +186,8 @@ in Long's research notes.
   restrictions on the sizes of the prime powers. In the squarefree
   four-prime case with three full primes, if the fourth divides both
   roots of an opposite edge pair then it [exceeds a billion](research/one-balanced/sieve.md#5-completed-calculation).
+  The [three remaining offsets](research/one-balanced/advance.md)
+  force `e > 7 × 10^36` in this case.
 - [No proportional pair in ratio two](research/phase-square/) proves that
   one offset phase cannot be the square or inverse square of another.
   The proof includes a quartic-field descent for two edges.
