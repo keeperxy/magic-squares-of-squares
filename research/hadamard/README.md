@@ -85,6 +85,16 @@ of the only exceptional circle parameter and a
 [twist test](vertex-twists.md) extends the local argument to
 other square classes.
 
+**The two aligned quartics.** A [binary matrix](aligned-matrix.md)
+restricts the two square classes simultaneously for every primitive
+Pythagorean triple, including composite denominators. A proper
+grid with $|K|/L$ square imposes [additional restrictions](aligned-support.md)
+from its axis gcds and its center primes. Two distinct parameters
+in a common class force rank at least two by a
+[uniform argument over a quartic field](uniform-aligned.md).
+A [one-quartic variant](one-aligned.md) gives a related test
+over a real quadratic field.
+
 **Denominator five at arbitrary support.** The
 [two simultaneous quartics](five-dyadic.md) have exactly four
 rational parameters. This [real quadratic descent](five-classes.md)
