@@ -196,6 +196,13 @@ in Long's research notes.
   [eight sign directions](research/direction-index/) and
   [two elliptic quotients of the slope curve](research/slope-obstruction/).
   These tests apply independently of the number of center primes.
+- [Boundary heights with arbitrary prime support](research/free-support/)
+  restrict the distribution of Gaussian indices when the gcds of
+  the roots on two opposite outer lines of the coefficient array
+  are squares. With exactly four center primes, all full, this gives
+  a computable bound without the general finiteness theorem. The
+  [weighted inequality](research/free-support/weighted.md) also
+  applies to intermediate rows.
 - [Four-prime endpoint results](research/four-prime-endpoints/)
   give elliptic constraints. With four full rows of the
   [same parity](research/hadamard/) at most one of the four prime
