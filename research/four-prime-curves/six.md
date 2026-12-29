@@ -131,11 +131,21 @@ the other singleton if it is full.
 
 The [width argument](arithmetic-widths.md) forces every
 nonfull width to grow, including those of **both** pairs.
-It gives a search up to $X$ with $O_\epsilon(X^\epsilon)$
-candidates for every $\epsilon>0$. The
-[common-power argument](arithmetic-powers.md) excludes each
+The [quantitative boundary estimate](moving-geometry.md)
+bounds the relative singleton gaps by $O((\log e)^{-\eta})$
+for an effective $\eta>0$. It also bounds the logarithm of
+the product of all four outer gcds by $O((\log e)^{1-\eta/2})$.
+A [search eliminating two groups](moving-geometry-search.md)
+now takes at most $\exp(O((\log X)^{1-\eta/2}))$ candidates
+for $e\le X$. Each [repeated width](moving-geometry-widths.md)
+is at least a positive power of $\log\log e$, up to constants.
+
+The [common-power argument](arithmetic-powers.md) excludes each
 fixed prime divisor from the gcd of the oriented differences
-of the two corner columns.
+of the two corner columns. On closed subintervals of $0<t<1$
+a [quantitative version](moving-geometry-powers.md) forces
+each prime divisor of that gcd to be at least a positive
+power of $\log e$, up to constants.
 
 ## 3. Away from the ends
 

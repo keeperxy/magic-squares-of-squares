@@ -66,9 +66,11 @@ its gcd and call the largest absolute entry its width.
   allows arbitrary prime powers. Its constants have not been evaluated.
   With [six primes in rank three](research/four-prime-curves/six.md)
   the bound still applies on any fixed curve. For varying relations
-  two families remain. A [search up to center root X](research/four-prime-curves/arithmetic-widths.md)
-  in these families needs at most `O(X^ε)` candidates for each
-  fixed `ε > 0`. Rank four lies outside these results.
+  two families remain. A [search up to center root X](research/four-prime-curves/moving-geometry-search.md)
+  in these families needs at most $\exp(O((\log X)^{1-\epsilon}))$
+  candidates for some effective $\epsilon>0$. This grows more
+  slowly than any fixed positive power of $X$. Rank four lies
+  outside these results.
 - **A squarefree center root with exactly four prime divisors needs
   at least three full primes.** If exactly three are full, their
   four signs have the same product in each row. The

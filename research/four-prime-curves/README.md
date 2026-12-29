@@ -28,9 +28,10 @@ and [three weights with one the sum of the others](equality-uniform.md)
 are effectively bounded even as the ratios vary.
 
 In both remaining families [at least five exponents grow](arithmetic-widths.md)
-as $e$ increases. This gives an effective search with
-$O_\epsilon(X^\epsilon)$ candidates for $e\le X$ for every
-$\epsilon>0$. At least three of the four outer progressions
+as $e$ increases. The [boundary estimate](moving-geometry.md)
+gives an [effective search](moving-geometry-search.md) with
+$\exp(O((\log X)^{1-\epsilon}))$ candidates for $e\le X$
+for some effective $\epsilon>0$. At least three of the four outer progressions
 must have [nonsquare root gcds](progressions.md) above a computable
 bound. A common upper bound for $e$ across the two families
 remains open.
