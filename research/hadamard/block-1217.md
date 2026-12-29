@@ -4,8 +4,8 @@
 
 **Claim.** In a primitive proper grid with all center primes full and
 exactly four occupied directions, all of the same parity, no block
-has norm 1217. This
-allows arbitrary sizes and multiplicities in the other three blocks.
+has norm 1217. The other three blocks may have arbitrary sizes
+and multiplicities.
 There is no assumption on the outer gcds. In particular this covers
 the 1217 case of [issue 2](https://github.com/uwe-schwarz/magic-squares-of-squares/issues/2),
 where the two nonsquare products alone force four occupied

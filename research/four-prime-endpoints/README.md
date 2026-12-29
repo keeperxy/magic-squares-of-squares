@@ -28,9 +28,10 @@ be $1\bmod8$. With arbitrarily many primes per direction,
 [five composite products](quartic.md#6-several-primes-per-direction)
 join the displayed list. In particular every Hadamard block is at
 least 1217 by these calculations. The
-[common divisor argument](../hadamard/) and the
-[Gaussian descent at 1217](../hadamard/block-1217.md) further
-reduce the list of prime powers from fourteen to five. At most
+[common divisor argument](../hadamard/), the
+[Gaussian descent at 1217](../hadamard/block-1217.md) and
+[seven more signed curves](../hadamard/signed-blocks.md)
+leave only 7529 from the fourteen prime powers. At most
 one block is below 10000. With two nonsquare axis products
 [every block is at least 10000](../hadamard/outer-classes.md).
 

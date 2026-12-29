@@ -34,27 +34,24 @@ $e\le M$ is at most $M^{3/13+o(1)}$. See
 hypotheses, the stronger count and extensions to composite blocks.
 
 **Small individual blocks.** At most **one** block can be below
-10000. It must be one of
+10000. It forces $L=|K_i|$ and must be one of
 ~~~
-2113   2593   3089   4993   5809   6649   7529   8473
+5809   6649   7529   8473
 ~~~
-and it forces $L=|K_i|$. If $e$ has exactly four prime divisors,
-the only possible prime powers $p^k\parallel e$ below 10000 are
-~~~
-2113   2593   3089   4993   7529
-~~~
-All five are primes. These lists are necessary conditions. No block
-on either list is known here to have a completion.
+If $e$ has exactly four prime divisors, the only possible prime
+power $p^k\parallel e$ below 10000 is **7529**. It is prime.
+No completion is known for any of the four blocks.
 
-This improves the [previous nineteen blocks](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions)
-by comparing their individual divisors with the same four gcds.
+These restrictions build on the [previous nineteen blocks](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions).
 The local calculation in §3 forces nineteen distinct values of $L$.
-A separate character argument excludes 1249. A
-[Gaussian descent for 1217](block-1217.md) excludes that block
-regardless of the outer gcds. For nine more exclusions we use
-two additional elliptic curves, each with a
-rank-two subgroup when the signed value of $L$ agrees with $K_i$
-modulo squares.
+A separate character argument excludes 1249. Sections 4 and 5
+exclude nine blocks using elliptic curves with a rank-two subgroup.
+The [Gaussian descent for 1217](block-1217.md) and
+[seven signed curves for four more primes](signed-blocks.md)
+exclude 1217, 2113, 2593, 3089 and 4993 without an axis assumption.
+The [outer gcd and slope calculation](residual-slopes.md)
+gives the intermediate finite sets, including the remaining slopes
+for 7529.
 
 **Two nonsquare axis products.** In this case
 [the four individual gcd characters](outer-classes.md) exclude
