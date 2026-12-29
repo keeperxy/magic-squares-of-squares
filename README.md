@@ -98,13 +98,14 @@ its gcd and call the largest absolute entry its width.
   [half-angle calculation](research/split-edge/) give these
   restrictions even for arbitrary prime powers if all rows have
   width one. The four-prime case is still open.
-- **With four full primes of the same parity, both axes need
+- **With exactly four prime divisors, all full, both axes need
   nonsquare products.** Rearrange the entries in coefficient
   order $e^2(1+ia+jb)$. For each of its four outer lines take the
-  gcd of the three integer roots. The [integer obstruction](research/axial-integers/)
-  shows that neither pair of opposite gcds can have square product.
-  The [product of their squarefree parts](research/hadamard/twist-pairs.md)
-  is at least 59,335,489. Combining the obstruction with
+  gcd of the three integer roots. Opposite gcds have nonsquare
+  product by the [one-parity proof](research/axial-integers/) and
+  [three-to-one proof](research/axial-mixed/remaining/).
+  If all four sign products agree, the [two squarefree parts](research/hadamard/twist-pairs.md)
+  have product at least 59,335,489. Combining the one-parity proof with
   [Christian's character sieve](research/axial-integers/#corollary-for-four-prime-divisors)
   gives $p^k>10^7$ for each whole prime power $p^k\parallel e$,
   hence $e>10^{28}$ in this case.
@@ -228,8 +229,7 @@ in Long's research notes.
 - [Boundary heights with arbitrary prime support](research/free-support/)
   restrict the distribution of Gaussian indices when the gcds of
   the roots on two opposite outer lines of the coefficient array
-  are squares. With exactly four center primes, all full, this gives
-  a computable bound without the general finiteness theorem. The
+  are squares. The
   [weighted inequality](research/free-support/weighted.md) also
   applies to intermediate rows.
 - [Four-prime endpoint results](research/four-prime-endpoints/)

@@ -23,7 +23,15 @@ Assume the following.
 
 **Proposed theorem.** No such grid exists.
 
-This excludes cases **b and c** in the [three-to-one table](../free-support/three-to-one.md#4-a-finite-calculation-on-the-special-fiber).
+The [second certificate](remaining/) permits any three majority
+directions with at least one coherent matching block, covering
+the other five cases. Together they imply that **neither axis**
+has square product for a three-to-one split with exactly four
+prime divisors. Indeed at least one of the three majority
+directions is matching on a given axis, and its sole prime gives
+coherence.
+
+This first certificate excludes cases **b and c** in the [three-to-one table](../free-support/three-to-one.md#4-a-finite-calculation-on-the-special-fiber).
 The minority block can have any mixture of signs. There are no limits
 on the number of primes in any block or on their exponents. The only
 coherence condition is automatic if that matching majority direction

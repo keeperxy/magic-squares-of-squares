@@ -29,17 +29,22 @@ by completing the exceptional slot with either sign.
 ## Effective results
 
 **Four full center primes.** If the center root has at most
-four distinct prime divisors, all full, and at least one axis
-has square product, there is an algorithm to determine all
-such primitive grids. This follows from the
-[endpoint rank theorem](../endpoints/README.md),
-[Long's parity obstruction][Long] and the two cases below.
-The rank theorem forces four independent directions, and the
-parity obstruction leaves the four-to-zero and three-to-one
-splits. Each direction then has just one prime. In the first split
-the [integer obstruction](../axial-integers/) actually excludes every
-such grid. For the other split the algorithm has no demonstrated
-practical running time.
+four distinct prime divisors, all full, **neither axis has a
+square product**. Indeed the [rank restriction](../endpoints/)
+forces four independent directions, and [Long's parity obstruction][Long]
+leaves two possibilities for the four sign products. Each direction
+has just one prime, so each local sign is constant within that block.
+
+* In the four-to-zero split, apply the [integer obstruction](../axial-integers/)
+  at both matching directions.
+* In the three-to-one split, at least one of the three majority
+  directions is matching. The [first mixed certificate](../axial-mixed/)
+  and [the other five cases](../axial-mixed/remaining/) together give
+  the contradiction using just one matching majority sign.
+
+The same arguments apply with any number of primes per block when
+the indicated signs agree within their blocks. The arguments below
+for effective finiteness also control departures from those directions.
 
 **Arbitrary support.** The [weighted theorem](weighted.md)
 gives an effective lower bound $(\log e)/30000-C$ on weight

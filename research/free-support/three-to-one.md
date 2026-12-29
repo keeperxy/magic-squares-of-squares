@@ -198,9 +198,11 @@ leading sign of $w/R$ after the possible simultaneous negation.
 | e | $Y_-$ | $Y_+$ |
 | f | $Y_-$ | $Y_-$ |
 
-The [mixed axial obstruction](../axial-mixed/) excludes cases b
-and c at all heights by a different certificate. For the effective
-finiteness argument we keep all seven cases here.
+The [first mixed certificate](../axial-mixed/) excludes cases b
+and c at all heights. The [second certificate](../axial-mixed/remaining/)
+does the same for the other five cases. Together they show the
+finite set in §1 is empty. We retain all seven cases here for the
+[weighted extension](weighted.md).
 
 For each case two polynomial functions $f_1,f_2$ in
 $x,y,W,z,w,B$ have the following certified properties.
