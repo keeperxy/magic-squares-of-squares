@@ -26,10 +26,13 @@ searches can live here without changing the project identity.
 
 ## Current results
 
-**The general existence problem remains open.** Our arguments restrict
-the prime factors of the center root `e` after dividing the nine roots by
-their common gcd. The latest results are proposed computer-assisted proofs
-at every height.
+**The general existence problem remains open.** A
+[search by the least root](research/progression-descent/least-scan.md)
+gives the proposed lower bound **$10^{20}$ for every entry**, with
+strict inequality. It excludes even a seven-entry configuration for
+all least roots through $10^{10}$. A polynomial bound on the other
+entries makes this finite without imposing a separate cutoff on the
+center. The computation builds on [Morgenstern's Pell search](http://multimagie.com/MorgensternMssSmallestEntry.pdf).
 
 The [general height bound](research/global-height/) uses Lavault's
 geometry and a dimension argument from the same arithmetic library.
@@ -47,7 +50,8 @@ must each have two or more distinct prime factors. If the least
 entry is $M$, the [greatest entry](research/progression-descent/least-entry.md)
 is less than $M^{7/2}$.
 
-The four offsets about the center have Gaussian indices, one row of
+After dividing all nine roots by their common gcd, write the center as
+$e^2$. The four offsets about the center have Gaussian indices, one row of
 four integers for each prime dividing `e`. Their **rank** is the number
 of linearly independent columns over the rationals. Divide each row by
 its gcd and call the largest absolute entry its width.

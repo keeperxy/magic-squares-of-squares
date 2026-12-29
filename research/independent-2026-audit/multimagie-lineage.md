@@ -41,8 +41,10 @@ example mod 2^52.
 ## Morgenstern (2006–2014), per Boyer's chronology
 
 - 2006: if a 3×3 magic square of distinct squares exists, every entry
-  exceeds 10^14. This remains the strongest published entry-size bound and
-  is consistent with (but far beyond) our scans.
+  exceeds 10^14. The [2007 account](http://multimagie.com/MorgensternMssSmallestEntry.pdf)
+  uses a search by the smallest entry. Our later
+  [seven-entry scan](../progression-descent/least-scan.md) uses the same
+  configuration with a polynomial stopping bound and reaches 10^20.
 - 2011–2012: constructed a full 3×3 magic square of squares modulo 2^90 —
   strictly stronger 2-adically than any hourglass example.
 - 2014: enumerated all primitive arithmetic progressions of squares

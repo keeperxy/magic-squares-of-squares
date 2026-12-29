@@ -3,6 +3,12 @@
 **2026-12-29. Proposed AI-generated proofs.**
 Unrefereed. The unrestricted existence problem remains open.
 
+The [least-root search](least-scan.md) excludes every grid with an
+entry at most $10^{20}$. It uses the seven-root height theorem below
+and a Pell recurrence. The [scanner](least_scan.cpp) and a separate
+[counting program](least_counts.py) agree on 596,402,905 possible
+least roots above one, with 7,396,610,923 starting points in total.
+
 The [adjacent-corner theorem](adjacent.md) proves that in a
 primitive proper grid at least three of the four coefficient
 corner roots each have at least two distinct prime factors.

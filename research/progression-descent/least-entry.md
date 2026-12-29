@@ -28,6 +28,8 @@ $$
 $$
 In particular for a proper magic square with least entry $M$
 and greatest entry $N$ we have $N<M^{7/2}$.
+The [least-root scan](least-scan.md) uses (2) to stop each Pell
+sequence and gives $M>10^{20}$.
 
 There is a stronger version with certain primes removed completely
 from the right sides. Divide the seven roots by their common gcd
