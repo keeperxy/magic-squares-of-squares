@@ -165,6 +165,12 @@ in Long's research notes.
   `e = p^k q^l r` at all exponents if each of the three primes
   divides both roots of some opposite corner pair. The positions
   of those pairs may differ.
+- [The projective surface of the nine roots](research/surface-approach/)
+  has covering gonality and degree of irrationality 16 in our proposed
+  proof. We also obtain dense families over fields of degree eight.
+  The [constraints on transformations](research/surface-approach/four.md)
+  concern ways of generating new squares from one. Isolated rational
+  squares remain possible.
 - [The slope Jacobian](research/global-descent/) gives a restriction
   independent of prime count. A proper square would force rational
   rank [at least 384](research/global-descent/all-heights.md) on a
