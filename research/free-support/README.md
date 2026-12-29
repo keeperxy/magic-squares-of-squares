@@ -135,18 +135,22 @@ repository arguments linked in the individual notes.
 * [Four norms at every vertex](vertex-norms.md) give necessary
   conditions from quadratic characters for all supports.
 * [The exceptional triple at 17](vertex-17.md) recovers the single
-  exception in [Christian's rank argument](https://github.com/keeperxy/magic-squares-of-squares/blob/e5ca1527492add8939a21201a38fa5c7c235f98f/research/hadamard/vertex-ranks.md)
+  exception in [Christian's rank argument](../hadamard/vertex-ranks.md)
   by comparing four embeddings at 41. The [two descents at denominator
   five](../vertex-five/) show that this triple cannot occur in a grid.
 * [Denominator 17](../vertex-seventeen/) is excluded by a separate
   argument over $\mathbf Q(\sqrt{2405})$. The two primes 7 and 23
   in its common divisor must occur on the same axis. This leaves
   just two twists in a single quartic test.
-* [Sixteen more prime denominators](../prime-vertices/) are excluded
-  by matching the two quartics at their common primes. For each of
-  the sixteen denominators, the simultaneous norm equations admit
-  only two projective pairs of Pythagorean legs with the even leg
-  second. Both pairs are incompatible with a grid.
+* [Matching the two quartics](../prime-vertices/) excludes another
+  19 prime denominators. In 16 cases a dyadic class over a real
+  quadratic field suffices. At [13, 61 and 1409](../prime-vertices/adjacent.md)
+  we use two isogenies over a cyclic quartic. In all 19 cases only
+  two projective pairs of Pythagorean legs survive the simultaneous
+  norm equations with the even leg second. Neither comes from a grid.
+* The composite denominator 25 is also excluded by Christian's
+  [aligned](../hadamard/twenty-five.md) and
+  [mixed](../hadamard/mixed-twenty-five.md) arguments.
 * [An effective bound from one fixed vertex](effective.md)
   controls the center by the denominator of a phase product
   and the weight of disagreement of certain local signs.

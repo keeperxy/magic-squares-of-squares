@@ -2,6 +2,7 @@
 \\ From the repository root run gp -fq -s 512M research/prime-vertices/verify.gp
 default(recover,0);
 read("research/prime-vertices/descent.gp");
+read("research/prime-vertices/adjacent.gp");
 
 star(n)=if(n%4==1,n,-n);
 primefactors(n)=Set(factor(abs(n))[,1]);
@@ -52,7 +53,7 @@ oddorders(n)=select(q->valuation(n,q)%2,primefactors(n));
     if(kronecker(if(k%q,k*l,(k/q)*(l/q)*h*g),q)!=1,return(0)));
   1
 }
-{check(p,h)=
+{check(p,h,useAdjacent=0)=
   my(x,y,A,B,J,g,T,R,ks,k,X,rho);
   require(isprime(p) && p%4==1 && Mod(2,p)^((p-1)/4)!=1,"prime and fourth power");
   forstep(j=1,sqrtint(p),2,if(issquare(p-j^2,&y),x=j; break));
@@ -66,13 +67,18 @@ oddorders(n)=select(q->valuation(n,q)%2,primefactors(n));
   k=ks[2];
   print("p=",p,", h=",h,", d=",T[1],", f=",T[2],", individual counts ",[#T[3],#R[3]],", paired ",ks);
   initfield(J,h,T[1],T[2]);
-  descent(1,0);
-  descent(k,-B/A);
+  if(useAdjacent,
+    adjacent(J,h,T[1],T[2],k,-B/A),
+    descent(1,0);
+    descent(k,-B/A));
   X=J/p^2;
   rho=(1-2*X^2)/(2*X^3);
   require(valuation(rho,p)==2 && !issquare((1-X^2)/(1+2*X*rho+rho^2)),"reference exclusions")
 }
 
+check(13,-409,1);
+check(61,-1081,1);
+check(1409,-1094881,1);
 check(29,-2521);
 check(37,3049);
 check(101,18121);

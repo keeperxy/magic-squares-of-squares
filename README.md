@@ -228,7 +228,7 @@ in Long's research notes.
   raises the required ranks of both Jacobians. Other tests use
   [eight sign directions](research/direction-index/) and
   [two elliptic quotients of the slope curve](research/slope-obstruction/).
-  [Christian's vertex theorem](https://github.com/keeperxy/magic-squares-of-squares/blob/e5ca1527492add8939a21201a38fa5c7c235f98f/research/hadamard/vertex-ranks.md)
+  [Christian's vertex theorem](research/hadamard/vertex-ranks.md)
   requires 36 of forty distinct elliptic curves to have rational
   rank at least three, including 16 of rank at least four. A
   [classification over the eighth cyclotomic field](research/free-support/vertex-17.md)
@@ -237,10 +237,14 @@ in Long's research notes.
   five for every signed product of the four Gaussian phases, so the
   exception cannot occur. A [real quadratic descent](research/vertex-seventeen/)
   excludes denominator 17. [Matching two quartics](research/prime-vertices/)
-  excludes **16 more prime denominators**, including 29, 37 and 241.
-  This builds on Christian's arguments for
-  [13](https://github.com/keeperxy/magic-squares-of-squares/blob/6f63c1277e3b3cdf9917f9c01e614dafd30f2851/research/hadamard/thirteen-dyadic.md)
-  and [29](https://github.com/keeperxy/magic-squares-of-squares/blob/ad71f71909f6268cb274cec9b45c3787aefcbe88/research/hadamard/twenty-nine.md).
+  excludes **19 more prime denominators**, including 13, 29, 37,
+  61, 241 and 1409. This builds on Christian's arguments for
+  [13](research/hadamard/thirteen-dyadic.md) and
+  [29](research/hadamard/twenty-nine.md). His two cases for 25,
+  [aligned](research/hadamard/twenty-five.md) and
+  [mixed](research/hadamard/mixed-twenty-five.md), exclude that
+  composite denominator as well. The aligned case also supplies
+  the [adjacent factors used at 13, 61 and 1409](research/prime-vertices/adjacent.md).
   The exclusions concern the reduced denominator of the entire
   product. They allow any number of center primes.
 - [Boundary heights with arbitrary prime support](research/free-support/)

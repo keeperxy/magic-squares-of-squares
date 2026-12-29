@@ -11,9 +11,11 @@ $x_j^2=1+j,\ y_j^2=1-j$ and signs $s_j=\pm1$ set
 $$
  Z_j=(x_j+y_j+\mathrm i(x_j-y_j))/2,\qquad U=\prod_j Z_j^{s_j}.
 $$
-The least positive denominator of $U$ cannot be any of the primes
-in the first column below. This concerns the denominator of the
-**whole product**. A prime in the table can still divide the center.
+The least positive denominator of $U$ cannot be any of **19 primes**.
+The table below gives 16. The [adjacent-factor calculation](adjacent.md)
+adds **13, 61 and 1409** with the same reduction and a different
+rank bound. This concerns the denominator of the **whole product**.
+Any of these primes can still occur in the support allowed for the center.
 
 The method extends the [real quadratic descent at 17](../vertex-seventeen/).
 It builds on Christian's [single-quartic argument at 29][twentynine]
@@ -33,7 +35,8 @@ PARI/GP 2.17.3 or later.
 gp -fq -s 512M research/prime-vertices/verify.gp
 ~~~
 
-Only $p$ and the selected sign (specified by $h$) are inputs.
+The command checks all 19 primes. In the following 16 cases
+only $p$ and the selected sign (specified by $h$) are inputs.
 The counts give the sizes of the individual lists for $h$ and the
 other sign $g$ before matching. In every row the projection of the
 matched pairs to the first list is $\{1,k_0\}$. For **each** of
@@ -311,6 +314,6 @@ prime multiplicities, see [Christian's binary matrix][matrix].
 His convention uses $-J$ in the position of $J$ here and
 correspondingly negates $l$.
 
-[thirteen]: https://github.com/keeperxy/magic-squares-of-squares/blob/6f63c1277e3b3cdf9917f9c01e614dafd30f2851/research/hadamard/thirteen-dyadic.md
-[twentynine]: https://github.com/keeperxy/magic-squares-of-squares/blob/ad71f71909f6268cb274cec9b45c3787aefcbe88/research/hadamard/twenty-nine.md
-[matrix]: https://github.com/keeperxy/magic-squares-of-squares/blob/2bf1fd86f6361a2f2193e234cabdf6b5618a3754/research/hadamard/aligned-matrix.md
+[thirteen]: ../hadamard/thirteen-dyadic.md
+[twentynine]: ../hadamard/twenty-nine.md
+[matrix]: ../hadamard/aligned-matrix.md
