@@ -125,8 +125,17 @@ on the other, and square central gcds at both edges.
 **Composite denominators.** The [one-sign calculation](composite-cm.md)
 excludes 42 specified vertex representations, beginning with
 $(77\pm36\mathrm i)/85$. It uses a single aligned quartic and
-allows all center primes and all intermediate indices. Other
-representations of the same denominators may remain.
+allows all center primes and all intermediate indices. The
+[paired calculation](paired-composite.md) also excludes the other
+representations at **325 and 533**, ruling out both denominators
+entirely.
+
+**Denominator 65.** The [two cyclic quartic tests](sixty-five.md)
+and an [additional test of a local half](sixty-five-halves.md)
+leave only $(-63\pm16\mathrm i)/65$ with both 5 and 13 dividing
+the edge denominator. The [omitted place lemma](relaxed-halves.md)
+used in the last test permits a comparison class which fails the
+local condition at the dyadic place.
 
 **Denominator five at arbitrary support.** The
 [two simultaneous quartics](five-dyadic.md) have exactly four
