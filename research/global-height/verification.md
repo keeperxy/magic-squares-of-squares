@@ -22,7 +22,7 @@ bash reproduce.sh --verify-hashes-only
 cd paper/finiteness_unconditional/stage2_pkg
 lake exe cache get
 export LEAN_NUM_THREADS=1
-lake build MSS.Spec MSS.Tracks.Finiteness.Jalon4 \
+lake build MSS.Spec MSS.Tracks.Finiteness.Jalon4 Lib.Pluricanonical.Curve \
   MSS.Tracks.Finiteness.CarlsonChart MSS.Tracks.Finiteness.Regularity9Proj \
   New.GeneralType.BigPairs.Main UnconditionalFiniteness.BridgeMordell
 ```
