@@ -30,11 +30,13 @@ row has a zero. The conclusions in the table are necessary conditions.
 Thus the two smaller exponents sum to at least 12 and the three
 sum to at least 23. We do not assert that equality can occur.
 
-Two restrictions of a different kind follow at every height.
+Three restrictions of a different kind follow at every height.
 [Both aligned Jacobians](../aligned-curve/blocks.md) must have
 rational rank at least eight, and at least six distinct
 [$j$-invariants](../direction-index/) occur among direction curves
-of rank at least three. Neither restriction is needed for (1).
+of rank at least three. [Both T quotients](../slope-obstruction/three-groups.md)
+need rank at least four, raising the necessary rank of the slope
+Jacobian to at least 374. None of these restrictions is needed for (1).
 
 [The finiteness preprint](../independent-2026-audit/lavault-and-prime-support.md)
 reports a result for **all** primitive squares, without an explicit

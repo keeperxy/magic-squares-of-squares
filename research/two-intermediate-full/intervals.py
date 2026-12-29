@@ -102,8 +102,8 @@ def root_modulus(c, x, y):
     return unit, inverse**2 % modulus
 
 
-def small_gaps(cases):
-    """Exclude P^n Q^r <= FLOOR, 4 < k/n <= SLOPE and ell/r > 4."""
+def small_gaps(cases, *, slope=SLOPE, limit=FLOOR//5):
+    """Exclude 4 < k/n <= slope, ell/r > 4 with both gaps <= limit and product <= FLOOR."""
     forms = [defaultdict(set), defaultdict(set)]
     for p, q in cases:
         i, j = SHIFTS[p]
@@ -113,7 +113,6 @@ def small_gaps(cases):
             forms[i][a, b].add((c, d))
 
     # Conjugate the entire equation if necessary to fix the sign at P.
-    limit = FLOOR//5
     bases = [(a*a+b*b, a, b)
              for a in range(1, isqrt(limit)+1, 2)
              for b in range(2, isqrt(limit-a*a)+1, 2) if gcd(a, b) == 1]
@@ -135,7 +134,7 @@ def small_gaps(cases):
                     eligible.append((c, square))
             for i in (0, 1):
                 # m = 2k - in. The numerator of U is gamma^(2m).
-                low, high = (8-i)*n+2, (2*SLOPE-i)*n
+                low, high = (8-i)*n+2, (2*slope-i)*n
                 numerator = power((a, b), 2*low)
                 step = power((a, b), 4)
                 for m in range(low, high+1, 2):
@@ -357,6 +356,9 @@ def main():
     print(f"Checked {count} expressions for {len(cases)} projections in {len(BANDS)} bands.")
     passes = small_gaps(cases)
     print(f"Excluded gap products up to {FLOOR} using {passes} final face checks.")
+    # The T quotient rank argument uses a smaller box and a larger slope.
+    passes = small_gaps(cases, slope=25, limit=700)
+    print(f"Excluded both gap powers at most 700 up to slope 25 using {passes} final face checks.")
 
 
 if __name__ == "__main__":

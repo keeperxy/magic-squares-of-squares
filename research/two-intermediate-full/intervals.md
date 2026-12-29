@@ -117,6 +117,10 @@ and use every four-tuple of coefficients for that shift.
 No tuple passes (1). In particular there is no enumeration
 bound to assume for $\ell$ or the full group.
 
+The [T quotient application](../slope-obstruction/three-groups.md#5-one-axis-group)
+uses the same check for $P^n,Q^r\le700$ and $4n<k\le25n$.
+The modulus and the four filters above are unchanged.
+
 ## 3. Vanishing and nonvanishing
 
 For each representative use the following bands. The first

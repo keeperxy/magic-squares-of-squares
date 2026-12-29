@@ -96,6 +96,10 @@ For **each** order the following are necessary.
   the slope alone for the possible part $D$ of the center when
   $D\ge E^{7/10}$. A vanishing form in this list requires a small
   Pythagorean slope, as specified there.
+* [Three distinct primes in the center root](three-groups.md)
+  force rank at least four on both T quotients. The proof bounds
+  the index from adjoining an infinity and uses a small congruence
+  calculation for the last case.
 
 The first assertion removes the fully shared case left by the earlier
 T argument. The height estimates improve on the [general bounds for
