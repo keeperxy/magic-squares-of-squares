@@ -421,3 +421,67 @@ independent of the primes and allowed finitely many sign
 orders and labels. Thus every large label must use both signs
 off computable proper equations and a finite set. This proves
 the theorem.
+
+## 6. The individual shares with arbitrary support
+
+The argument gives a stronger statement. At $d_s\ne0$, partition
+the heavy primes of label $s$ by **all** the Gaussian signs of
+their ordinary ratios. There are $b_s=4$ classes for a corner
+exception and $b_s=2$ for an edge exception. At a corner
+exception the other heavy slot is a corner or an edge, and
+both light slots match its absolute multiplier. Take both
+$V_2,V_3$ of §3 relative to the ordinary heavy slot. Their
+initial squares are signs, with the two choices of each root
+independent. At an edge exception use just the ratio of §3.
+Each class specifies $m=4/b_s$ points out of the four at
+each $x$, compatibly with the opposite end.
+
+For a class $C$ let $G_C=\sum_{p\in C} n_p\log p$. Then
+$$
+          \frac{G_C}{G}=\frac{1}{b_s l_s S}+o(1) .            \tag{10}
+$$
+For each positive rational tolerance this holds for effectively
+small $\xi$ and large $e$ off computable proper equations, with
+no bound on the number of primes. Here and below a formula
+with $o(1)$ permits replacing its error by the prescribed
+tolerance, with those cutoffs. To allow six center primes in
+rank three the [fixed-curve theorem](six.md#1-on-a-fixed-curve)
+removes the exceptional equations.
+
+Indeed it suffices to prove a lower bound to arbitrary tolerance,
+as both sides sum to one over the at most sixteen classes.
+Fix $0<\epsilon<1/10$ and suppose
+$$
+         G_C/G<\rho-\epsilon,\qquad
+                  \rho=\frac{m}{4l_s S}\le 1/2 .
+$$
+Use (7) with this $\rho$ and $\eta=\epsilon/100$, discounting
+the $m$ points of the chosen class at each branch. We have
+$\rho>\epsilon$, so no largeness assumption on the label is
+needed. In the disjointness count in §4 the saving is now
+$2mD/l_s$ in place of $4D/l_s$, still at least $4e_0 S$.
+All other counts and projections are unchanged.
+
+At a discounted prime lose $Dn_p$ at each of its two places.
+Thus the left side in (9) is reduced by $2D G_C$. Since
+$BH/G\le q+\eta D$ and $C_1j\le\eta D$, the new left
+side divided by $G$ is at least
+$$
+        2D(\rho-G_C/G)-6\eta D-O(1)>\epsilon D
+$$
+for large $q$. As before this gives an effective bound on $G$,
+and hence on $e$ by §1. This proves (10).
+
+In particular, when $|d_s|/\xi$ is bounded below by a fixed
+positive rational, every class has positive mass for small
+enough $\xi$ and large enough $e$ off the exceptions. Since
+$n_p=\lambda_s k_p$ for heavy primes of that label, (3) and
+(10) then give
+$$
+                  \frac{\sum_{p\in C} k_p\log p}{H}
+                       =\frac1{4b_s}+o(1).
+$$
+Here first make $\delta$ in (2) small. The factor
+$1/(\lambda_s l_s)=1+O(\xi)$, and $S/\lambda_s$ stays
+bounded in this range. Thus each substantial label already
+uses its entire limiting quarter on heavy primes.

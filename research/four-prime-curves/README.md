@@ -17,6 +17,15 @@ relation.
 rank three one can compute a finite list of proper curves and
 points containing the normalized solutions.
 
+**With six center primes**, the [fixed-curve extension](six.md)
+gives an effective bound on every prescribed proper curve, including
+the locus of any prescribed normal. For varying normals it leaves
+just two families up to any fixed tolerance above a computable
+height. The six primes must split into groups of sizes $2,2,1,1$
+by normalized row. Each pair has an edge omission with opposite
+signs of an ordinary root ratio. A common bound for these moving
+families remains open.
+
 **Without a prime count**, the [fixed-curve argument](fixed.md)
 shows that a given proper curve can carry rank-three grids of
 unbounded height only if it fixes their normal. This replaces

@@ -255,6 +255,13 @@ The argument is independent of Lavault's theorem. Its rank
 assumption excludes squarefree center roots, which would have
 rank four.
 
+For [six primes in rank three](../four-prime-curves/six.md),
+every fixed curve can still be handled effectively. Two families
+of varying relations survive the height estimates. In both of
+them the prime powers have to fall into two pairs and two
+singletons, with one Gaussian row up to scaling in each group.
+This leaves open the size of the center across the whole family.
+
 ### A second use of the geometry
 
 One might try to contradict finiteness by producing infinitely many

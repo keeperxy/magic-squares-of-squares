@@ -63,7 +63,9 @@ its gcd and call the largest absolute entry its width.
 - **In rank three with up to five distinct primes, a search bound
   is computable.** The [signed curve argument](research/four-prime-curves/)
   allows arbitrary prime powers. Its constants have not been evaluated.
-  Rank four remains outside this result.
+  With [six primes in rank three](research/four-prime-curves/six.md)
+  the bound still applies on any fixed curve. For varying relations
+  two families remain. Rank four lies outside these results.
 - **A squarefree center root with exactly four prime divisors needs
   at least three full primes.** If exactly three are full, their
   four signs have the same product in each row. The
@@ -128,7 +130,9 @@ in Long's research notes.
 - [Up to five center primes in rank three](research/four-prime-curves/)
   explains how the relative signs of square roots enter the prime count.
   A [calculation at 2](research/four-prime-curves/dyadic.md) detects
-  two different signs at the same direction.
+  two different signs at the same direction. For
+  [six primes](research/four-prime-curves/six.md) the two remaining
+  families have four different rows up to scaling.
 - [Rank three](research/rank-three/) gives the proof by width list
   with all dependencies, certificates and verification commands.
 - [One row of arbitrary width](research/one-wide-row/) combines
