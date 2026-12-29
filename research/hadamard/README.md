@@ -64,6 +64,12 @@ $\delta(R+P_B)=K/L$ modulo Gaussian squares at every height.
 In particular $|K|=L$ gives a rational half without computing a
 rank bound or a list of descent classes.
 
+At each of the four blocks [neither factor is square](fourth-vertex.md)
+in $K=(A+B)(A-B)$, where $A+\mathrm i B=\alpha^8$.
+Thus a square $|K|/L$ forces both factors to contain primes of
+odd valuation in $L$. This uses a rank-one curve over
+$\mathbb Q(\sqrt2)$ and reduction at 11.
+
 The [simultaneous rank argument](vertex-ranks.md) extends the
 class calculation to all eight projective vertices of a primitive
 proper grid, including intermediate indices. The eight two-mark
