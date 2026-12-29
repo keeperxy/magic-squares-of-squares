@@ -11,7 +11,7 @@ block results allow arbitrary multiplicities and any number of
 primes in a block.
 
 **Update of 2026-12-29.** With four prime divisors,
-[every whole prime power exceeds 10000](../axial-integers/#corollary-for-four-prime-divisors).
+[every whole prime power exceeds one million](../axial-integers/#corollary-for-four-prime-divisors).
 The lists below record intermediate results. With arbitrarily many
 primes the same bound holds on each block if neither axis product
 is square. The [two squarefree parts](axial-twist.md) then have

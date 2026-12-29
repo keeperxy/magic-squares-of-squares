@@ -54,26 +54,33 @@ impossible at three.
 If $e$ has exactly four distinct prime divisors, all full with the
 same parity, then
 $$
-             p^k\parallel e\quad\Longrightarrow\quad p^k>10000 .
+             p^k\parallel e\quad\Longrightarrow\quad p^k>10^6,\qquad e>10^{24}.
 $$
 Here and in the two consequences above, four occupied directions
 follow from the [rank restriction for full rows](../endpoints/).
 Each direction therefore contains a single prime power. The theorem
-forces both opposite products to be nonsquares. The
-[quartic and elliptic reduction](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions)
-leaves nineteen oriented block parameters below 10000, including
-five composite norms with more than one prime. Christian
-([keeperxy](https://github.com/keeperxy)) excludes all nineteen
-when both products are nonsquares by testing the
-[four individual gcd characters](https://github.com/keeperxy/magic-squares-of-squares/blob/fcc1044619acfe385726652f19bc1e0fdbbbef5d/research/hadamard/outer-classes.md).
-A separate calculation reproduced all four row counts, eliminating
-3,712,832 assignments in total. The [two squarefree parts](../hadamard/axial-twist.md#5-all-nineteen-small-blocks-with-two-nonsquare-axes)
-give another proof using the same initial reduction.
-Equality at 10000 is impossible since $e$ is odd.
+forces both opposite products to be nonsquares.
+[Christian (keeperxy)](https://github.com/keeperxy) then excludes
+all blocks up to one million in the proposed
+[four-character proof](https://github.com/keeperxy/magic-squares-of-squares/blob/f691e97b9acce3cfa2eb7e2396fe50483c2d5d9f/research/hadamard/million.md).
+The exponent can be larger than one, so this gives no such lower
+bound on the base prime.
 
-The base prime may be smaller if the exponent is large. With multiple
-primes per direction, a block below 10000 requires a square axial
-product and a split of the signs in one of its matching blocks.
+A separate calculation reproduced the sieve counts. Of 17,870
+oriented parameters, 101 admit 396 assignments at the auxiliary
+primes. Testing the primes assigned to individual lines leaves
+twelve assignments on three parameters. The
+[case checks](https://github.com/uwe-schwarz/magic-squares-of-squares/issues/2#issuecomment-8197153381)
+use reductions at 37 and 53 for 456913, the
+[signed model](../four-prime-endpoints/signed.md) at 109 for
+277841 and the [two-mark model](../four-prime-endpoints/) at
+37 for 142561. The earlier [nineteen-block exclusion](../hadamard/axial-twist.md#5-all-nineteen-small-blocks-with-two-nonsquare-axes)
+below 10000 remains a separate check.
+
+With multiple primes per direction the character proof applies to
+**whole blocks** if both products are nonsquares. Thus a block of
+size at most $10^6$ requires a square axial product and a split of
+the signs in one of its matching blocks.
 
 ## 2. Coordinates and certificate
 
