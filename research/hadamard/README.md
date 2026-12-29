@@ -99,6 +99,11 @@ factor over $\mathbf Q(\mathrm i,\sqrt{53})$ and the obstruction
 occurs at a single dyadic place. The finite arithmetic can be
 checked with [Python](thirteen-injection.md) or PARI/GP.
 
+**Denominator twenty-five with equal edge signs.** A
+[cyclic quartic cover](twenty-five.md) excludes this case after
+putting the deficient corner at $b$. The two opposite edge signs
+remain to be treated.
+
 **Denominator twenty-nine at arbitrary support.** In this case
 [a single quartic](twenty-nine.md) suffices. A two-isogeny over
 $\mathbf Q(\sqrt5)$ and a comparison at two give a proof by
