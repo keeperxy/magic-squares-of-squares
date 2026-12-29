@@ -67,9 +67,10 @@ rank bound or a list of descent classes.
 The [simultaneous rank argument](vertex-ranks.md) extends the
 class calculation to all eight projective vertices of a primitive
 proper grid, including intermediate indices. The eight two-mark
-and 32 signed curves have distinct $j$-invariants. At least 32
-must have rank at least three, and at least 12 must have rank at
-least four.
+and 32 signed curves have distinct $j$-invariants. At least 35
+must have rank at least three, and at least 16 must have rank at
+least four. This uses a [separate classification](vertex-17.md)
+of the only exceptional circle parameter.
 
 For the last step, [four halving tests](halving-7529.md)
 put the 7529 block in row $+-+-$ with outer gcds 1 at the

@@ -1,6 +1,6 @@
 # Simultaneous rank conditions at all eight vertices
 
-**2026-12-29. Proposed proof, AI-generated and unrefereed.**
+**2026-12-29. Proposed computer-assisted proof, AI-generated and unrefereed.**
 
 ## 1. Statement
 
@@ -25,18 +25,20 @@ following ranks over $\mathbb Q$ are necessary.
 
 * The [two-mark curve](../four-prime-endpoints/README.md#3-one-elliptic-curve-for-both-choices-of-coordinate)
   has rank at least three.
-* Of the four [signed curves](../four-prime-endpoints/signed.md)
+* All four [signed curves](../four-prime-endpoints/signed.md)
   with the scaling $d=d_0$ for the imaginary coordinate and
-  $d=2d_0$ for the real one, at least three have rank at least
-  four. The fourth has rank at least three.
-* If $d_0=1$, all four signed curves have rank at least four.
-  This includes all full centers with arbitrary parities.
+  $d=2d_0$ for the real one have rank at least four.
 
 Thus at least four of the eight vertices meet these conditions.
 If $L$ is square, all eight do. The forty curves have **forty
-different $j$-invariants**. In particular **at least 32 have
-rank at least three, and at least 12 have rank at least four**.
-For $d_0=1$ these lower bounds increase to 36 and 16.
+different $j$-invariants**. In particular **at least 35 have
+rank at least three, and at least 16 have rank at least four**.
+The first bound increases to 36 unless a vertex has $n=5$.
+This includes all full centers, where $d_0=1$.
+
+The [classification of one dependence](vertex-17.md) uses finite
+checks. Omitting that step gives 32 and 12 by hand, or 36 and 16
+by hand when $d_0=1$.
 These necessary conditions leave the existence problem open.
 
 ## 2. Denominators and mixed pairs
@@ -186,8 +188,15 @@ The prime 3 is impossible, so $z=-1/4$ and the prime is 17.
 Hence any dependence requires $C=17w_0^2$ for an integer $w_0$.
 For even $a_0$ this contradicts $C\equiv5\bmod8$. For odd
 $a_0$ at most one sign can give $a_0/n=-1/4\bmod17$.
-This proves the stated count. The only possible exception
-requires $D=34r_0^2$ as well, since then $v_2(D)=1$.
+Any exception requires $D=34r_0^2$ as well, since then $v_2(D)=1$.
+
+The [two descents over the Gaussian field](vertex-17.md)
+show that the only parameter satisfying both equations is
+$(n,a_0,|b_0|)=(5,3,4)$. Here $|K|=7$, and $L=7$ follows from
+$L\mid K$ and $d_3(L)=d_3(K)$ in the
+[common divisor theorem](common-parts.md#1-statement).
+Thus this exception cannot occur when $|K|/L$ is nonsquare.
+This proves all four signed rank bounds.
 
 ### Why the qualification matters
 
@@ -202,8 +211,7 @@ print(ellrank(E)[1..2]);
 ~~~
 
 This illustrates the failure of unqualified independence for
-arbitrary circle parameters. It gives no grid. Here $|K|=7$ and
-the common divisor theorem would already force $L=7$.
+arbitrary circle parameters. It gives no grid.
 
 ## 5. All forty curves have different $j$-invariants
 
@@ -265,9 +273,21 @@ This separates the two types and all signs. In particular no
 rank count in §1 counts the same $j$ twice.
 
 Let $r$ be the number of vertices with $|K|/L$ nonsquare.
-At each of the $8-r$ other vertices the independence proof in §4
-still gives rank at least three on at least three signed curves.
-The total number of curves of rank at least three is therefore
-at least $5r+3(8-r)=24+2r$, and at least $3r$ have rank
-at least four. For $d_0=1$ the corresponding counts are at least
-$32+r$ and $4r$.
+The argument up to the finite checks gives rank at least three
+on at least three signed curves at each of the $8-r$ other vertices.
+It also gives rank at least four on at least three signed curves at
+each of the $r$ vertices. This proves the bounds $24+2r$ and $3r$
+by hand.
+
+Using the classification, there is at most **one** signed curve
+in the entire list where the four marks including $T$ may fail to
+be independent. Indeed the unordered pair at $n=5$ is unique and
+only the input $3/5$ is exceptional. Put $b=1$ if a vertex with
+$n=5$ occurs, $b=0$ otherwise. We therefore have at least
+$$
+      32+r-b\quad\text{of rank at least three},\qquad
+      4r\quad\text{of rank at least four}.
+$$
+For $d_0=1$ the same conclusion with $b=0$ follows directly
+from the square-denominator case in §4. Since $r\ge4$, this
+proves the counts in §1.
