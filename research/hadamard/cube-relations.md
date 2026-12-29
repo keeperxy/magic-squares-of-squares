@@ -29,6 +29,9 @@ If the unchanged slot is an edge, $L=1$ and every prime of $N$
 is $1\bmod8$, giving $N\ge49635891049$. A separate
 [projective sieve](cube-height.md) strengthens these bounds to
 $N>10^{28}$ in general and $N>10^{30}$ for an unchanged edge.
+The [balance argument](cube-balance.md) gives bounds on each
+of the six group products and
+[all eight vertex denominators](cube-balance.md#5-all-eight-vertex-denominators).
 These conditions leave the general cube question open.
 
 ## 1. The three sign patterns

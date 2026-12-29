@@ -140,6 +140,10 @@ the unchanged slot is an edge. The exclusion of
 one sign change uses two independent descents with the doubled
 coefficient on [an edge](edge-1112.md) or [a corner](corner-1112.md).
 Both exclude the corresponding relation at every height.
+In the remaining case the [six row products](cube-balance.md)
+are all between $N^{1/7}/7$ and $4N^{1/5}$, where $N$ is the
+smaller denominator. Their base-two logarithms differ from
+$(\log_2 N)/6$ by at most $18\sqrt{\log_2 N}$.
 
 **Square denominators.** When one vertex denominator is square,
 all eight are squares. In that case at least seven are
