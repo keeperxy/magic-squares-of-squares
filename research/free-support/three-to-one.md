@@ -198,6 +198,10 @@ leading sign of $w/R$ after the possible simultaneous negation.
 | e | $Y_-$ | $Y_+$ |
 | f | $Y_-$ | $Y_-$ |
 
+The [mixed axial obstruction](../axial-mixed/) excludes cases b
+and c at all heights by a different certificate. For the effective
+finiteness argument we keep all seven cases here.
+
 For each case two polynomial functions $f_1,f_2$ in
 $x,y,W,z,w,B$ have the following certified properties.
 

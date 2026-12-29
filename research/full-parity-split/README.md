@@ -26,6 +26,10 @@ for one level. Both proofs allow multiple primes in the minority block
 and in the majority block indexed by the other slot of the same kind
 as the distinguished slot.
 
+**Update of 2026-12-29.** If the distinguished slot is a corner
+and $e$ has four prime divisors, the [mixed axial obstruction](../axial-mixed/#consequence-for-the-distinguished-corner)
+also handles the other pair. Both products must be nonsquares.
+
 The following results allow any number of primes in each block.
 
 * At every height,
