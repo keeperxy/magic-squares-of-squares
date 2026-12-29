@@ -49,9 +49,9 @@ Write $e$ for the primitive center root. Then
   eight**. The [area test](areas.md) gives three further necessary
   areas for either elliptic factor to have minimum marked rank.
 * For [three prime divisors](blocks.md) of the center root, both
-  Jacobians have rank at least seven, and at least one has rank
-  at least eight. This follows by comparing points at the primes
-  in an intermediate row.
+  Jacobians have rank at least eight. The proof compares points
+  at the primes in an intermediate row and uses a
+  [triangle of canonical heights](active.md) for two edge exceptions.
 * [Two linked square-class tests](#6-the-dependence-of-the-two-tests-and-a-second-descent-coordinate)
   can raise the [bounds on both factors](#7-a-simultaneous-test-on-f).
   In particular if $1-a^2-b^2$ is nonsquare,

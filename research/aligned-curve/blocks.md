@@ -29,11 +29,10 @@ These are restrictions from one group. There is no assumption on
 the directions, number or widths of the other prime rows.
 
 **Application to [three center primes](../three-prime-bound/).**
-Both aligned Jacobians have rational rank at least seven, and at
-least one has rank at least eight. In fact **both have rank at least
-eight** unless the full row is present and the two intermediate rows
-have edge exceptions with the same active sign. These assertions also
-apply to the two surviving grouped cases of that note.
+Both aligned Jacobians have rational rank at least eight.
+This uses the additional [active-edge argument](active.md).
+The result also applies to the two surviving grouped cases
+of that note.
 
 ## 1. Sizes of the intermediate groups
 
@@ -72,7 +71,10 @@ edge product that has a pole, since all three four-sign products
 agree. Thus no edge denominator is coprime to $D$, excluding marked
 rank two by [the odd index argument](heights.md#1-choosing-an-edge).
 The assertions for $F_X$ now follow by considering whether there
-is a corner exception and which signs are inactive. Apply
+is a corner exception and which signs are inactive. When both
+exceptions are edges and the active sign is the same, use
+[the three canonical heights](active.md) for the active sign.
+Apply
 $\operatorname{rank}J(C_X)\ge 2r_E+r_F$.
 
 ## 2. A bound for the coefficients of a rank-one relation on F
