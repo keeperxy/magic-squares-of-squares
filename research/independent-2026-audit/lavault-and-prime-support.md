@@ -84,8 +84,10 @@ On a curve the genus calculation gives a moving canonical system. These
 are exactly the two cases needed to force a drop in dimension when the
 height is large. The resulting bound is independent of the center primes.
 It is too large to run a search, even if the candidates cost one operation
-each. See the [build and verification record](../global-height/verification.md)
-for the scope of the Lean checks.
+each. Our [Lean replay](../global-height/verification.md#completed-replay)
+checked both final height theorems, including the two inputs about
+Carlson's family. These statements require no assumptions about
+the prime divisors of the center.
 
 ### A smaller geometric argument for our matrices
 

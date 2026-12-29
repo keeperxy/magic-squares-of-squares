@@ -121,24 +121,18 @@ must fail at $u=9+8877=8886$.
 logarithmic height of the roots is at most $h$ and equals
 $\log\max_i|z_i|$ for a primitive integral vector.
 [GridBound.lean](GridBound.lean) applies the result to the original
-row order and [GlobalBound.lean](GlobalBound.lean) supplies the two
-family theorems from Lavault's project.
+row order. [GlobalSlices.lean](low-memory/GlobalSlices.lean) supplies
+both properties of Carlson's family needed for the curve case.
 
 ## What has been checked
 
-The [build instructions](verification.md) separate the new argument
-from the large coefficient calculations it uses. Lean 4.36.0 checked
-`MagicHeight.primitive_bound_of_regular` with the two explicit inputs
-`RegularFamily` and `Elimination` and reported only `propext`,
-`Classical.choice` and `Quot.sound`. These are exactly the two
-geometric properties proved for Carlson's family by
-[Lavault's development][pinned]. This check alone does not replay
-the proofs of those properties.
-
-For the [smaller replay](low-memory/), Lean has checked the
-individual coefficient arguments through `AllSlices` and `AtInfinity`,
-and the twelve resultant intervals. The final assembly in
-`GlobalSlices.lean` remains to be checked.
+On 2026-12-29 Lean 4.36.0 checked the rational and primitive integer
+theorems with the [smaller replay](low-memory/). This includes
+`RegularFamily` and `Elimination` for the same family from
+[Lavault's development][pinned]. Neither remains as a hypothesis.
+Both final declarations depend only on `propext`, `Classical.choice`
+and `Quot.sound`. The [verification record](verification.md#completed-replay)
+gives the exact statements, commands and scope of this check.
 
 A [second argument](surface.md) uses the public effective
 Bombieri–Lang and plane Mordell statements. It gives the weaker

@@ -5,6 +5,9 @@ for the [height argument](../README.md). It uses the same nine
 differentials and the same two predicates `RegularFamily` and
 `Elimination`. The conclusion to inspect is
 [`MagicHeight.Slices.primitive_bound`](GlobalSlices.lean).
+We completed this route on 2026-12-29. The [verification record](../verification.md#completed-replay)
+includes both final statements and their axiom reports.
+
 The largest individual computations in the original build are the
 vanishing checks near five exceptional divisors. We replace those
 computations by a proof about the individual coefficients.

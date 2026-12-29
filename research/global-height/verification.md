@@ -87,6 +87,52 @@ report. The only hypotheses about the integer square now are
 `sq.IsNonDegenerate` and `Finset.univ.gcd sq.x = 1`.
 The logarithm is applied to the largest absolute root, before squaring.
 
+## Completed replay
+
+On 2026-12-29 we completed the [smaller replay](low-memory/README.md)
+through [GlobalSlices.lean](low-memory/GlobalSlices.lean). Two x86-64
+Linux machines compiled parts of the proof with the same Lean release,
+upstream revisions and mathlib manifest. We combined the resulting
+`.olean` files for the final import. This included all five finite
+centers, the checks at infinity and all twelve resultant intervals.
+The first interval used the original `CarlsonResRun00`. The replay
+script also offers smaller pieces for that interval. We did not run
+a separate build of the direct `GlobalBound.lean` route above.
+
+To inspect the exported statements after the smaller replay, run
+
+```bash
+cat > "$out/Inspect.lean" <<'LEAN'
+import GlobalSlices
+#check MagicHeight.Slices.rational_bound
+#check MagicHeight.Slices.primitive_bound
+#print axioms MagicHeight.Slices.rational_bound
+#print axioms MagicHeight.Slices.primitive_bound
+#print MSS.MagicSquare3x3.IsNonDegenerate
+LEAN
+lake env bash -c 'LEAN_PATH="$LEAN_PATH:$out" lean "$out/Inspect.lean"'
+```
+
+Lean 4.36.0 reported
+
+```text
+MagicHeight.Slices.rational_bound (sq : MSS.MagicSquare3x3 ℚ) (hd : sq.IsNonDegenerate) :
+  Height.logHeight sq.x < ↑(ack 5 8886)
+MagicHeight.Slices.primitive_bound (sq : MSS.MagicSquare3x3 ℤ) (hd : sq.IsNonDegenerate)
+  (hp : Finset.univ.gcd sq.x = 1) : Real.log ↑(⨆ i, |sq.x i|) < ↑(ack 5 8886)
+'MagicHeight.Slices.rational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicHeight.Slices.primitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The [upstream specification][spec] encodes all eight line sums in the
+type of `sq`. Its `IsNonDegenerate` requires pairwise distinct **squares**,
+even when some of the roots are negative. The integer theorem additionally
+requires the gcd of the roots to be one. Neither final type assumes
+regularity, elimination, a prime-support hypothesis or a height bound
+on another set of points. This checks the formal deduction using the
+pinned libraries. The mathematical interpretation of the imported
+statements and the new application still merit independent review.
+
 ## The separate surface alternative
 
 [SurfaceBound.lean](SurfaceBound.lean) applies the public effective
@@ -112,6 +158,7 @@ The adapted row permutation and the coefficient checks retain
 and [notice](NOTICE-abc) of the arithmetic library. All links below
 use fixed revisions.
 
+[spec]: https://github.com/ALavault/mss-finiteness-lean/blob/5096afc1b46c1eb26b5489617e1581ce94b22da0/MSS/Spec.lean
 [mss]: https://github.com/ALavault/mss-finiteness-lean/tree/5096afc1b46c1eb26b5489617e1581ce94b22da0
 [abc]: https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16
 [rf]: https://github.com/ALavault/mss-finiteness-lean/blob/5096afc1b46c1eb26b5489617e1581ce94b22da0/MSS/Tracks/Finiteness/CarlsonRegFinal.lean#L23

@@ -38,9 +38,10 @@ The [general height bound](research/global-height/) uses Lavault's
 geometry and a dimension argument from the same arithmetic library.
 For the nine primitive roots $z_i$ it gives
 $\log\max_i |z_i| < A(5,8886)$, where $A$ is the Ackermann function.
-This gives a finite range in principle. Even writing out its endpoint
-is beyond reach. The [Lean verification notes](research/global-height/verification.md)
-distinguish the new argument from the large upstream computations.
+Lean 4.36.0 [checked both final theorems](research/global-height/verification.md#completed-replay)
+for rational and primitive integer roots, including the geometric
+hypotheses on Carlson's family. This gives a finite search range
+in principle. Even writing out its endpoint is beyond reach.
 
 A restriction independent of the center primes concerns **the four
 entries halfway along the sides** of the magic square. In a primitive
