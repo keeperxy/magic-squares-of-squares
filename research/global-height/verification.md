@@ -1,0 +1,116 @@
+# Verifying the height bound
+
+The new files use Lean 4.36.0, [Lavault's source tree][mss] at
+`5096afc1b46c1eb26b5489617e1581ce94b22da0` and its stage-two manifest.
+That manifest pins [the arithmetic library][abc] at
+`6b1a33c1a32933e35fb9584b09ac00f74f4eea16`. No local axioms,
+`sorry`, or native decision procedures are needed.
+
+## Prepare the dependencies
+
+Start from this directory. The following commands use Bash, Git,
+Elan and the mathlib cache. Use a new directory for the external
+project. The cache and build products take several gigabytes.
+
+```bash
+export proof_root="$PWD"
+export work="$(mktemp -d)"
+git clone https://github.com/ALavault/mss-finiteness-lean.git "$work/mss"
+cd "$work/mss"
+git checkout --detach 5096afc1b46c1eb26b5489617e1581ce94b22da0
+bash reproduce.sh --verify-hashes-only
+cd paper/finiteness_unconditional/stage2_pkg
+lake exe cache get
+export LEAN_NUM_THREADS=1
+lake build MSS.Spec MSS.Tracks.Finiteness.Jalon4 \
+  MSS.Tracks.Finiteness.CarlsonChart MSS.Tracks.Finiteness.Regularity9Proj \
+  New.GeneralType.BigPairs.Main UnconditionalFiniteness.BridgeMordell
+```
+
+## The new argument
+
+Run these commands from the stage-two package. Keep newly compiled
+modules separate from both source trees. Put the output directory last
+on `LEAN_PATH` so that it cannot hide upstream modules.
+
+```bash
+export out="$work/out"
+mkdir "$out"
+lake env bash -e <<'SH'
+export LEAN_PATH="$LEAN_PATH:$out"
+for name in OpenLucas SmallEquations GenericLucas RationalHeight \
+            CanonicalSurface CurveModel CanonicalCurve TwoCuts HeightInduction GridBound
+do
+  lean -R "$proof_root" -o "$out/$name.olean" "$proof_root/$name.lean"
+done
+SH
+```
+
+The main declaration in this check is
+[`MagicHeight.primitive_bound_of_regular`](GridBound.lean). Its inputs
+are the following two properties of **the same family** of symmetric
+differentials on the Lucas surface.
+
+- `RegularFamily` gives regularity on the curves in the high-genus argument.
+- `Elimination` is the exclusion established by the resultant calculations.
+
+For this theorem Lean should report
+
+```text
+'MagicHeight.primitive_bound_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+There are still two explicit hypotheses in its type. Checking the axiom
+list alone cannot discharge them.
+
+## The full statement with the pinned family
+
+Lavault supplies [`regularFamily_pp`][rf] and [`elimination_pp`][elim].
+[GlobalBound.lean](GlobalBound.lean) applies the preceding theorem to
+them. The following is the direct route. It needs the **large** upstream
+kernel computations. [Lavault's build notes][build] report up to
+73.6 GiB of RAM even with one worker.
+
+```bash
+lake build MSS.Tracks.ConditionalFiniteness
+lake env bash -e <<'SH'
+export LEAN_PATH="$LEAN_PATH:$out"
+lean -R "$proof_root" -o "$out/GlobalBound.olean" "$proof_root/GlobalBound.lean"
+SH
+```
+
+Read the type of `MagicHeight.primitive_bound` as well as the axiom
+report. The only hypotheses about the integer square now are
+`sq.IsNonDegenerate` and `Finset.univ.gcd sq.x = 1`.
+The logarithm is applied to the largest absolute root, before squaring.
+
+## The separate surface alternative
+
+[SurfaceBound.lean](SurfaceBound.lean) applies the public effective
+Bombieri–Lang theorem. It is independent of the two dimension cases
+above. The [exceptional-curve argument](exceptional.md) is not part
+of this Lean check.
+
+```bash
+lake build MSS.Tracks.Finiteness.Jalon1Bridge Statements \
+  Theorems.BombieriLang UnconditionalFiniteness.BridgeBL
+lake env bash -e <<'SH'
+export LEAN_PATH="$LEAN_PATH:$out"
+for name in LucasSize SurfaceBound
+do
+  lean -R "$proof_root" -o "$out/$name.olean" "$proof_root/$name.lean"
+done
+SH
+```
+
+The adapted row permutation and the coefficient checks retain
+[Lavault's license](LICENSE-Lavault). The adapted proof in
+[TwoCuts.lean](TwoCuts.lean) retains [the Apache 2.0 license](LICENSE-abc)
+and [notice](NOTICE-abc) of the arithmetic library. All links below
+use fixed revisions.
+
+[mss]: https://github.com/ALavault/mss-finiteness-lean/tree/5096afc1b46c1eb26b5489617e1581ce94b22da0
+[abc]: https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16
+[rf]: https://github.com/ALavault/mss-finiteness-lean/blob/5096afc1b46c1eb26b5489617e1581ce94b22da0/MSS/Tracks/Finiteness/CarlsonRegFinal.lean#L23
+[elim]: https://github.com/ALavault/mss-finiteness-lean/blob/5096afc1b46c1eb26b5489617e1581ce94b22da0/MSS/Tracks/ConditionalFiniteness.lean#L36
+[build]: https://github.com/ALavault/mss-finiteness-lean/blob/5096afc1b46c1eb26b5489617e1581ce94b22da0/README_FULL_LEAN.md

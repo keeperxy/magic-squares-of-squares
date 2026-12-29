@@ -27,6 +27,7 @@ no Lean verification of our classification or proofs.
 | Result | Scope | What it leaves open |
 | --- | --- | --- |
 | [Lavault, Theorem 1][paper] | Finitely many magic squares of nine distinct rational squares up to common rational-square scaling | Existence, their number and any search cutoff |
+| [Explicit height bound](../global-height/) | For all primitive solutions the logarithm of the largest root is below $A(5,8886)$ | A feasible upper limit and the existence question |
 | [Our prime-support argument](../prime-support/README.md) | Excludes center roots with exactly two prime divisors and the balanced/extreme three-block case, including squarefree `p q r` | Intermediate indices and larger supports |
 | [Our weighted filter](../prime-support/three-block-p2qr.md) and [scans](../coupled-p2qr-scan/README.md) | 16 of 134 classes pass the filter for `p^2 q r`. The complete prime box through 20,000 contains no solution | The filter and scans alone do not decide existence above their bounds |
 | [Long, Theorems 1 and 2][long] | Proposed exclusion of all 16 at every height, also for matching rows on disjoint groups of split primes | Independent review of his computation and other row patterns |
@@ -36,7 +37,7 @@ no Lean verification of our classification or proofs.
 | [One wide row](../one-wide-row/) | Excludes `p^k q r` for every `k`. Rank three requires two distinct normalized directions with intermediate entries | Two or more such directions |
 | [Variable widths](../variable-width/) | For three distinct prime divisors the two smallest exponents sum to at least five. The proof covers intervals of exponent ratios | General pairs of unrestricted exponents |
 | [Two wide rows and a full row](../two-wide-full/) | Both intermediate magnitudes are at least three quarters of the corresponding width | Simultaneously approaching the two full rows |
-| [Three-prime bound](../three-prime-bound/) | Effective finiteness for exactly three prime divisors. The exponent lists start at `(1,11,11)` or `(7,10,10)`, depending on the rows | Whether any such primitive solution exists, and a general effective bound |
+| [Three-prime bound](../three-prime-bound/) | Effective finiteness for exactly three prime divisors. The exponent lists start at `(1,11,11)` or `(7,10,10)`, depending on the rows | Whether any such primitive solution exists |
 | [Up to five primes in rank three](../four-prime-curves/) | Effective finiteness for rank three with arbitrary exponents on at most five center primes | Rank four and larger supports |
 | [Six primes in rank three](../four-prime-curves/six.md) | Effective bounds on fixed curves and a search with $\exp(O((\log X)^{1-\epsilon}))$ candidates up to center root $X$ for some effective $\epsilon>0$ | A uniform bound across two families of varying relations |
 | [Signed boundary](../global-gaussian/) and [half-angle calculation](../split-edge/) | Among four primes of a squarefree center root at least three are full. If exactly three are full their sign products agree | Three or four full primes |
@@ -59,7 +60,7 @@ integer tuples coincide. Thus qualitative finiteness applies to every
 prime support, including all 16 classes. It does not imply finiteness
 of the isolated three-offset relations `111` or `211`.
 
-### Where a search bound is lost
+### From qualitative finiteness to a height bound
 
 [Lavault's Theorem 2][conditional] takes two hypotheses, qualitative
 Bombieri–Lang and a height bound for plane curves. The first puts the
@@ -72,8 +73,17 @@ number to put into a scanner.
 [Sections 8–9][lean] report how Theorem 1 discharges both hypotheses
 using the unrefereed `abc-lean` revision `6b1a33c1a329`. The separate
 [Lean project][formal] reports only the three standard axioms for both
-theorems. We reviewed the statements and verification record in the paper
-without rebuilding that project.
+theorems.
+
+Our [height argument](../global-height/) goes inside the same arithmetic
+library to use [its dimension induction](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/GeneralType/BigPairs/DimensionInduction.lean#L343).
+On a surface, ratios of regular two-forms recover two corner coordinates.
+On a curve the genus calculation gives a moving canonical system. These
+are exactly the two cases needed to force a drop in dimension when the
+height is large. The resulting bound is independent of the center primes.
+It is too large to run a search, even if the candidates cost one operation
+each. See the [build and verification record](../global-height/verification.md)
+for the scope of the Lean checks.
 
 ### A smaller geometric argument for our matrices
 

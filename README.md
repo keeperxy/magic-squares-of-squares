@@ -31,6 +31,14 @@ the prime factors of the center root `e` after dividing the nine roots by
 their common gcd. The latest results are proposed computer-assisted proofs
 at every height.
 
+The [general height bound](research/global-height/) uses Lavault's
+geometry and a dimension argument from the same arithmetic library.
+For the nine primitive roots $z_i$ it gives
+$\log\max_i |z_i| < A(5,8886)$, where $A$ is the Ackermann function.
+This gives a finite range in principle. Even writing out its endpoint
+is beyond reach. The [Lean verification notes](research/global-height/verification.md)
+distinguish the new argument from the large upstream computations.
+
 A restriction independent of the center primes concerns **the four
 entries halfway along the sides** of the magic square. In a primitive
 solution their positive square roots must all be composite. At least
@@ -105,7 +113,10 @@ Antoine Lavault's preprint [*A Lean 4 proof of finiteness for 3 × 3 magic squar
 of distinct rational squares*](https://hexagonmath.org/pdf/2612.08411v1)
 reports finiteness up to a common rational square factor. Equivalently,
 there are only finitely many primitive integer solutions, possibly none.
-The proof gives no upper bound for a search. Our
+Lavault's statement gives no search cutoff. We can retain the
+exclusion of curves of low genus and use [two explicit dimension
+drops](research/global-height/TwoCuts.lean) to obtain the general
+bound above. Our much smaller
 [three-prime bound](research/three-prime-bound/) uses a separate
 argument. Controlling the primes at which a Gaussian phase product has
 a pole lets us apply an explicit height theorem to a quartic equation.
@@ -333,7 +344,11 @@ reproducible derivation where possible. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-- Source code is licensed under the [MIT License](LICENSE).
+- Source code is licensed under the [MIT License](LICENSE) except
+  where otherwise indicated. Adaptations in the Lean argument retain
+  [Lavault's MIT license](research/global-height/LICENSE-Lavault)
+  or the [Apache 2.0 license](research/global-height/LICENSE-abc)
+  and [notice](research/global-height/NOTICE-abc) of the arithmetic library.
 - The paper, research notes, README files, and artwork are licensed under
   [Creative Commons Attribution 4.0 International](LICENSE-CONTENT).
 
