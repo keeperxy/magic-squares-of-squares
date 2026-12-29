@@ -37,7 +37,7 @@ no Lean verification of our classification or proofs.
 | [Variable widths](../variable-width/) | For three distinct prime divisors the two smallest exponents sum to at least five. The proof covers intervals of exponent ratios | General pairs of unrestricted exponents |
 | [Two wide rows and a full row](../two-wide-full/) | Both intermediate magnitudes are at least three quarters of the corresponding width | Simultaneously approaching the two full rows |
 | [Three-prime bound](../three-prime-bound/) | Effective finiteness for exactly three prime divisors. The exponent lists start at `(1,5,5)` or `(4,6,6)`, depending on the rows | Whether any such primitive solution exists, and a general effective bound |
-| [Four primes in rank three](../four-prime-curves/) | Effective finiteness for rank three with up to four center primes. Reduction to finitely many computable curves with five | Rank four, and the five-prime points on those curves |
+| [Up to five primes in rank three](../four-prime-curves/) | Effective finiteness for rank three with arbitrary exponents on at most five center primes | Rank four and larger supports |
 | [Signed boundary](../global-gaussian/) and [half-angle calculation](../split-edge/) | Among four primes of a squarefree center root at least three are full. If exactly three are full their sign products agree | Three or four full primes |
 | [Three corner exceptions](../intermediate-roots/) | For three center primes each dividing a corner pair, the three exceptional indices must all be nonzero | Mixed positions and three nonzero exceptions |
 | [Square relation](../phase-square/) and [proportional columns](../proportional-columns/) | Two Gaussian index columns cannot be in absolute ratio two. Any proportional pair needs at least four distinct primes | Larger ratios on larger supports and independent columns |
@@ -235,7 +235,7 @@ combining those local conditions into one.
 
 ### Computing the curves in rank three
 
-The [four-prime argument](../four-prime-curves/) supplies its own
+The [five-prime argument](../four-prime-curves/) supplies its own
 finite list of equations. It uses the linear relation between the
 Gaussian index columns to predict the relative sizes of the prime
 powers at the boundary of the surface. The prediction also records
@@ -248,10 +248,12 @@ chosen point at infinity forces a large solution to approach that
 point at some finite place. Different orders or incompatible
 relative signs can require different rational primes. The
 [fixed-curve case split](../four-prime-curves/README.md#4-the-fixed-curve-cases)
-gives an effective bound for four primes in rank three. The
-argument uses neither a plane cover supplied by Lavault's theorem
-nor an assumption that all four-prime grids have rank three.
-In particular, squarefree center roots would have rank four.
+gives an effective bound for up to five primes in rank three.
+For example, [reduction at 2](../four-prime-curves/dyadic.md)
+can force two different signs at a single boundary direction.
+The argument is independent of Lavault's theorem. Its rank
+assumption excludes squarefree center roots, which would have
+rank four.
 
 ### A second use of the geometry
 

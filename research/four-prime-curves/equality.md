@@ -15,9 +15,9 @@ $$
          \qquad B,C>0,\quad \gcd(B,C)=1 .
 $$
 
-**Theorem.** The proper primitive grids on $X$ with at most four
+**Theorem.** The proper primitive grids on $X$ with at most five
 distinct primes in the center root form an effectively finite set.
-In fact the proof allows five primes and requires no rank hypothesis.
+There is no rank hypothesis.
 
 ## 1. The three active roots
 

@@ -1,4 +1,4 @@
-# Effective finiteness in Gaussian rank three with four center primes
+# Effective finiteness in Gaussian rank three with up to five center primes
 
 **Proposed proof, 2026-12-29. AI-generated and unrefereed.**
 The argument uses earlier proposed results including computer-assisted
@@ -8,7 +8,7 @@ claimed here. The general existence problem remains open.
 **Theorem.** In a magic square of nine distinct positive squares
 divide the roots by their common gcd. Let the center now be $e^2$.
 There is an algorithm to bound $e$ for **Gaussian rank three
-and at most four distinct prime divisors of $e$**. There is no
+and at most five distinct prime divisors of $e$**. There is no
 a priori restriction on their exponents, the widths, the number
 of primes sharing a direction or the coefficients of the Gaussian
 relation.
@@ -164,25 +164,52 @@ identified this normal with the normal of any given grid.
   In both exceptional cases rank three supplies a product
   supported on a fixed finite set of primes. An effective
   hyperelliptic bound then applies.
-* If $\kappa$ is a unit, all actual rows annihilate $h$. For
-  weights with zeros use the [zero coefficient proof](zeros.md)
-  and the [three-term equality proof](equality.md). The latter
-  keeps both square roots of the fourth offset.
-* With $\kappa$ a unit and all weights positive, every actual
-  row occurs among the geometric rays by the
-  [local row argument](local.md#5-unit-constants-and-actual-rows).
-  Rank three therefore requires at least three independent rays.
-  Five or more marks are already sufficient by §3. With three
-  rays apply the [three-ray proof](three.md), including the
-  case of several primes on a balanced or intermediate row.
-  With four rays including a full ray apply the
-  [full-ray symmetry](full.md). With four nonfull rays and
-  only one mark per ray use the
-  [axis and degree calculation](nonfull.md).
+* Suppose $\kappa\in\mu_4$. If only one coefficient is active,
+  its offset vanishes. Two equal active coefficients identify
+  offsets up to sign. If exactly three are active and one is
+  the sum of the others use the [three-term equality proof](equality.md).
+  That proof keeps both square roots of the fourth offset.
+* In all remaining unit cases, a full ray is possible only with
+  all weights positive, and any omitted slot has positive weight.
+  Indeed a zero weight at an omission would require the other
+  weights to have vanishing signed sum. These facts apply to
+  actual rows too, since they annihilate $h$. By the
+  [local row argument](local.md#5-unit-constants-and-actual-rows)
+  every actual row occurs among the geometric rays. There are
+  therefore at least three independent rays, and the
+  [one-wide-row corollary](../one-wide-row/more-rows.md)
+  forces at least two distinct strictly intermediate ones.
+
+We finish the last case by the number of rays.
+
+1. With exactly three, all must occur. If one is balanced the
+   [axis calculation](three-five.md) forces six marks. It allows
+   one zero weight. With two active unequal weights every row
+   is strictly intermediate since the larger weight always has
+   the unique omission. If there is no balanced ray, we can
+   apply the [three-group bound](../three-prime-bound/README.md#1-why-there-are-just-two-cases)
+   $\log\log e<2^{51}$ directly.
+   The [Hadamard sign proof](../repeated-directions/) covers three
+   strictly intermediate groups and the [two-wide argument](../two-wide-full/)
+   covers two such groups and a full row. The bounds allow
+   several primes with the same normalized row up to reversal.
+2. With at least four rays, if one is full, the
+   [full-ray symmetry](full.md) forces at least six marks.
+   Otherwise the [dyadic argument](dyadic.md) gives six marks.
+   At a strictly intermediate ray we follow the orders of the
+   four functions inward over 2. A quadratic equation in
+   characteristic two can force two different root signs back
+   at infinity. If a ray escapes this splitting, its symmetry
+   still constrains all other rays.
+
+Six marks require six distinct rational primes by §3 except
+on a computable finite set. This finishes the unit cases.
+The earlier arguments for [four nonfull rays](nonfull.md),
+[three rays](three.md) and [zero coefficients](zeros.md) also
+give a route for up to four center primes without the new
+dyadic splitting argument.
 
 This proves the theorem. Constructing the exceptional equations,
 normalizing their components, computing the relevant divisors
 and taking finite fibers are finite algebraic procedures. The
-proof does not make those computations small. In particular the
-five-prime reduction in §2 alone does not bound the points left
-on the curves.
+proof does not make those computations small.

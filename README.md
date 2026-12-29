@@ -60,8 +60,8 @@ its gcd and call the largest absolute entry its width.
   also gives an explicit upper bound of `log(log(e)) < 2^48` with
   natural logarithms. Even for three primes this leaves a search
   far beyond practical reach.
-- **In rank three with four distinct primes, a search bound is
-  computable.** The [signed curve argument](research/four-prime-curves/)
+- **In rank three with up to five distinct primes, a search bound
+  is computable.** The [signed curve argument](research/four-prime-curves/)
   allows arbitrary prime powers. Its constants have not been evaluated.
   Rank four remains outside this result.
 - **A squarefree center root with exactly four prime divisors needs
@@ -94,7 +94,7 @@ The proof gives no upper bound for a search. Our
 [three-prime bound](research/three-prime-bound/) uses a separate
 argument. Controlling the primes at which a Gaussian phase product has
 a pole lets us apply an explicit height theorem to a quartic equation.
-For [four distinct primes in rank three](research/four-prime-curves/)
+For [four or five distinct primes in rank three](research/four-prime-curves/)
 we instead construct a finite list of curves and count how many primes
 their points at infinity would need. The [comparison](research/independent-2026-audit/lavault-and-prime-support.md)
 explains where these finiteness arguments differ.
@@ -125,9 +125,10 @@ in Long's research notes.
   split and the upper bound. A [balanced prime](research/two-intermediate-balanced/)
   would give a zero index and is excluded. In both remaining cases
   the three sign rows are mutually orthogonal.
-- [Four center primes in rank three](research/four-prime-curves/)
+- [Up to five center primes in rank three](research/four-prime-curves/)
   explains how the relative signs of square roots enter the prime count.
-  The first reduction to finitely many curves works for five primes too.
+  A [calculation at 2](research/four-prime-curves/dyadic.md) detects
+  two different signs at the same direction.
 - [Rank three](research/rank-three/) gives the proof by width list
   with all dependencies, certificates and verification commands.
 - [One row of arbitrary width](research/one-wide-row/) combines

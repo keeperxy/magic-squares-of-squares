@@ -1,4 +1,4 @@
-# Four rays including a full ray
+# At least four rays including a full ray
 
 **Proposed proof, 2026-12-29. AI-generated and unrefereed.**
 
@@ -18,11 +18,11 @@ order of $D_j$ is twice the absolute order of $Z_j$ when nonzero.
 A full ray has four such entries.
 
 **Theorem.** Suppose a positive rational vector $c$ annihilates all
-rays, exactly four rays occur and at least one is full. Then the
+rays, at least four rays occur and at least one is full. Then the
 Gaussian rational points with all $|Z_j|=1$ and finite valuations
 supported over at most **five rational primes** form an effectively
 finite set. This includes the primitive proper grids on $C$ with
-$\omega(e)\le4$. No rank condition on individual points or prior
+$\omega(e)\le5$. No rank condition on individual points or prior
 identification of their rows is needed.
 
 Clear denominators in $c$. The character $Z^c$ is constant, say
@@ -140,17 +140,17 @@ them identical. With two distinct full rays all nonfull rays split.
 
 ## 3. Counting marks
 
-There are at most two full rays under the four-ray hypothesis.
+There are at most two full rays when at least four rays occur.
 A one-against-three equality makes its singleton weight half the
 total, so it is the only full partition. Three two-against-two
 equalities would make all weights equal, ruling out any nonfull
 ray since three signs have sum of absolute value at least one.
 There are only three full partitions of this latter type.
 
-With one full ray at least two of the other three split. With
-two full rays both remaining rays split. Mark one boundary point
+With one full ray at least two of the remaining rays split. With
+two full rays all remaining rays split. Mark one boundary point
 per ray and an additional point of the same orientation with
-opposite ratio sign on each of two split rays. These six marks
+opposite ratio sign on each of two split rays. At least six marks
 satisfy precisely the conditions of the
 [effective place argument](../hadamard-intermediate/two-split.md#3-counting-rational-primes-effectively).
 In particular, two places above the same rational prime seeing
