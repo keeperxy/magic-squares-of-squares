@@ -139,7 +139,11 @@ Run [the certificate](five_dyadic.gp) in a fresh PARI/GP session
 `gp -fq -s 64M research/hadamard/five_dyadic.gp`.
 Check for the final `Certified.` line and no errors. Both twists
 should give dimension three and rank three at the first dyadic
-place. The script runs the following checks.
+place. An [independent certificate](five-injection.md) uses only
+the Python standard library for the finite arithmetic. Either
+verification suffices for (3).
+
+The GP script runs the following checks.
 
 1. Let $\mathcal S$ be the 22 primes of $H$ above $2,5,7,13,17,29$.
    The script checks that these cover all prime factors of $cM$.
