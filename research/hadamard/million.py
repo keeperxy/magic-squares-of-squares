@@ -19,48 +19,59 @@ def prime(p):
     return p >= 2 and all(p % j for j in range(2, isqrt(p)+1))
 
 
-def parameters():
+def parameters(limit=LIMIT):
     """Positive representatives up to conjugation, subject to necessary conditions."""
     for p in SMALL:
         require(prime(p))
         d = 4 if p % 8 == 1 else 2
         roots = {pow(z, d, p) for z in range(1, p)}
         require(not any((1+t) % p in roots and (1-t) % p in roots for t in roots))
-    for x in range(1, isqrt(LIMIT-1)+1, 2):
-        for y in range(8, isqrt(LIMIT-1-x*x)+1, 8):
+    for x in range(1, isqrt(limit-1)+1, 2):
+        for y in range(8, isqrt(limit-1-x*x)+1, 8):
             b = x*x+y*y
             if gcd(x, y) == 1 and all(b % p for p in SMALL):
                 yield b, x, y
 
 
-def factor_batch(batch):
-    """Factor |Re(alpha^16)| in two coprime parts and check all prime bases."""
+def factor_numbers(numbers):
+    """Use GP to prove every prime base and check each product in Python."""
     commands = [
         "default(nbthreads,1);",
         "default(factor_proven,1);",
         "proof(n)={my(f=factor(n));for(j=1,matsize(f)[1],"
         "if(!isprime(f[j,1]),quit(1)));print([Vec(f[,1]),Vec(f[,2])])};",
     ]
-    for _, x, y in batch:
-        a, b = power((x, y), 8)
-        commands.extend(f"proof({abs(n)});" for n in (a+b, a-b))
+    for n in numbers:
+        require(type(n) is int and n > 0)
+        commands.append(f"proof({n});")
     commands.append("quit(0);")
     result = subprocess.run(["gp", "-fq"], input="\n".join(commands)+"\n",
                             text=True, capture_output=True, check=True)
     if result.stderr:
         raise ArithmeticError(result.stderr)
     lines = result.stdout.splitlines()
-    require(len(lines) == 2*len(batch))
+    require(len(lines) == len(numbers))
+    results = []
+    for n, line in zip(numbers, lines):
+        qs, es = json.loads(line)
+        require(len(qs) == len(es) and all(q > 2 for q in qs) and all(e > 0 for e in es))
+        require(prod(q**e for q, e in zip(qs, es)) == n)
+        results.append(tuple(zip(qs, es)))
+    return results
+
+
+def factor_batch(batch):
+    """Factor |Re(alpha^16)| in two coprime parts."""
+    numbers = []
+    for _, x, y in batch:
+        a, b = power((x, y), 8)
+        numbers.extend((abs(a+b), abs(a-b)))
+    parts = factor_numbers(numbers)
     for k, (b, x, y) in enumerate(batch):
-        primes = []
-        total = 1
-        for line in lines[2*k:2*k+2]:
-            qs, es = json.loads(line)
-            require(len(qs) == len(es) and all(q > 2 for q in qs) and all(e > 0 for e in es))
-            primes.extend(qs)
-            total *= prod(q**e for q, e in zip(qs, es))
-        require(total == abs(power((x, y), 16)[0]) and len(set(primes)) == len(primes))
-        batch[k] = (b, x, y, tuple(primes))
+        primes = tuple(q for q, _ in parts[2*k]+parts[2*k+1])
+        require(numbers[2*k]*numbers[2*k+1] == abs(power((x, y), 16)[0]))
+        require(len(set(primes)) == len(primes))
+        batch[k] = (b, x, y, primes)
     return batch
 
 
@@ -87,11 +98,35 @@ def local_table(p):
     return p, inverses, negative, results
 
 
+def order_columns(factors, rules):
+    """Permute columns, prioritizing rules with few unplaced factors."""
+    n = len(factors)
+    chosen = 0
+    order = []
+    for _ in factors:
+        score = [0]*n
+        for mask, allowed in rules.items():
+            todo = mask & ~chosen
+            weight = (16-allowed.bit_count()) * 4**(n-todo.bit_count())
+            while todo:
+                j = todo.bit_length()-1
+                score[j] += weight
+                todo ^= 1 << j
+        j = max((k for k in range(n) if not (chosen >> k) & 1), key=score.__getitem__)
+        order.append(j)
+        chosen |= 1 << j
+    new_rules = {sum(((mask >> j) & 1) << i for i, j in enumerate(order)): v
+                 for mask, v in rules.items()}
+    return tuple(factors[j] for j in order), new_rules
+
+
 def assignments(factors, rules):
     """XOR the line bits. Apply a rule once its last participating factor is placed."""
     n = len(factors)
     if n < 2 or any(v == 0 for v in rules.values()) or not (rules.get(0, 1) & 1):
         return
+    if n >= 9:
+        factors, rules = order_columns(factors, rules)
     by_last = [[] for _ in factors]
     columns = [0]*n
     for bit, (mask, allowed) in enumerate(rules.items()):
@@ -168,9 +203,7 @@ def check_block(block, tables):
             before += 1
             if all(at_gcd(block, row, g, q) for q in primes if prod(g) % q == 0):
                 survivors.add((row, g))
-    if survivors:
-        require(block[:3] in RESIDUAL and survivors == tuples(x, y))
-    return before, len(survivors)
+    return before, tuple(sorted(survivors))
 
 
 def batch_counts(batch):
@@ -182,9 +215,9 @@ def set_tables(tables):
     TABLES = tables
 
 
-def verify(jobs):
-    candidates = sorted(parameters())
-    require(len(candidates) == 17870)
+def scan(jobs, limit, expected):
+    candidates = sorted(parameters(limit))
+    require(len(candidates) == expected[0])
     aux = [p for p in range(3, 602) if prime(p)]
     with ProcessPoolExecutor(jobs) as pool:
         tables = list(pool.map(local_table, aux))
@@ -193,14 +226,21 @@ def verify(jobs):
     with ProcessPoolExecutor(jobs, initializer=set_tables, initargs=(tables,)) as pool:
         counts = [v for chunk in pool.map(batch_counts, batches) for v in chunk]
     require(len(counts) == len(candidates))
-    left = [b for b, (_, n) in zip(candidates, counts) if n]
+    left = {b: cases for b, (_, cases) in zip(candidates, counts) if cases}
     print("Parameters:", len(candidates))
-    for i, stage in enumerate(("Auxiliary primes", "Assigned factors")):
-        print(stage, sum(v[i] > 0 for v in counts), "parameters,",
-              sum(v[i] for v in counts), "assignments")
-    require(sum(v[0] > 0 for v in counts) == 101 and sum(v[0] for v in counts) == 396)
-    require(sum(v[1] for v in counts) == 12)
+    first = sum(n > 0 for n, _ in counts), sum(n for n, _ in counts)
+    second = len(left), sum(len(cases) for cases in left.values())
+    for stage, (size, cases) in zip(("Auxiliary primes", "Assigned factors"), (first, second)):
+        print(stage, size, "parameters,", cases, "assignments")
+    require((first, second) == expected[1:])
+    return left
+
+
+def verify(jobs):
+    left = scan(jobs, LIMIT, (17870, (101, 396), (3, 12)))
     require(tuple(left) == RESIDUAL)
+    for (_, x, y), cases in left.items():
+        require(set(cases) == tuples(x, y))
     verify_residual()
     print("All parameters below one million excluded on two nonsquare axes.")
 

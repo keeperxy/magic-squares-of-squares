@@ -90,7 +90,7 @@ def solution_masks(generators, conditions):
     return masks
 
 
-def classes(p, h, c, k_factors, gaussians):
+def classes(p, h, c, k_factors, gaussians, *, prove=certify):
     m = h*h+c*c
     counts = Counter(gaussians)
     qs = list(map(norm, counts))
@@ -99,7 +99,7 @@ def classes(p, h, c, k_factors, gaussians):
     require(m == (m & -m)*prod(map(norm, gaussians)))
     require(len(set(k_factors)) == len(k_factors))
     for q in qs + list(k_factors):
-        certify(q)
+        prove(q)
         require(q != p)
     generators = [(0, 1), (1, 1), *counts, *((q, 0) for q in k_factors)]
     tests = []
@@ -113,6 +113,8 @@ def classes(p, h, c, k_factors, gaussians):
             tests.append(lambda g, q=q, i=i: chi(g[0]+i*g[1], q) *
                          (chi(-2*h, q) if norm(g) % q == 0 else 1))
     for q in k_factors:
+        if c % (q*q) == 0:
+            continue  # Keep the generator and omit the simple-prime restriction.
         tests.append(lambda g, q=q: chi(norm(g), q) if norm(g) % q else chi(h, q))
     masks = solution_masks(generators, tests)
     # Each norm class is recorded by the bits for 1+i and the split factors.

@@ -5,7 +5,7 @@ from functools import cache
 from itertools import product
 from math import gcd, isqrt, prod
 
-from block_1217 import norm
+from block_1217 import add, norm
 from common_parts import BLOCKS, ROWS, certify_prime, chi, power, require
 from outer_classes import at_center, characters
 from residual_slopes import slopes_for_prime
@@ -30,27 +30,11 @@ LEVELS = (
 )
 
 
-def add_mark(point, q):
-    """Add the rational point with X = C*(N+A)/(N-A)."""
-    u = C*(N+A)*pow(N-A, -1, q) % q
-    v = 2*K*u*pow(B, -1, q) % q
-    require((v*v-u*((u-H)**2+D*D)) % q == 0)
-    if point is None:
-        return u, v
-    x, y = point
-    require((y*y-x*((x-H)**2+D*D)) % q == 0)
-    if x == u:
-        if (y+v) % q == 0:
-            return None
-        m = (3*x*x-4*H*x+M)*pow(2*y, -1, q)
-    else:
-        m = (y-v)*pow(x-u, -1, q)
-    w = (m*m+2*H-u-x) % q
-    return w, (m*(u-w)-v) % q
-
-
-def images(q, i, row, roots):
+def images(q, i, row, roots, vertex, gcds, slopes):
     """Possible oriented points R via the two transformed mixed vertices."""
+    N, B, A = vertex
+    C = 5*N*N+8*A*A-12*A*N
+
     def re(z):
         return (z+pow(z, -1, q))*half % q
 
@@ -65,16 +49,16 @@ def images(q, i, row, roots):
         return C*(1+x)*pow(1-x, -1, q) % q, 2*C*nw*pow(1-x, -2, q) % q
 
     half = pow(2, -1, q)
-    if q == P:
+    if slopes is not None:
         result = set()
-        for t in slopes_for_prime(P):
+        for t in slopes:
             vs = roots[t*(1-t)*pow(1+t, -1, q) % q]
             require(len(vs) == 2)
             for v in vs:
                 result.add(point(v, t*pow(v, -1, q) % q))
         return result
 
-    signature = tuple(chi(z, q) for z in (1, 1, B+A, B-A))
+    signature = tuple(chi(z, q) for z in gcds)
     target = (B+i*A)*pow(N, -1, q) % q
     if signature in at_center(q, i).get((row, target), ()):
         return None  # q could divide e in this row, so skip this test
@@ -108,22 +92,37 @@ def images(q, i, row, roots):
     return result
 
 
-@cache
-def sieve(q, row):
+def half_images(q, row, vertex, gcds, levels, center=None):
+    """Character pairs for halves of R plus its mark at one split prime."""
+    N, B, A = vertex
+    K = B*B-A*A
+    H, D = 3*N*N, 4*K
+    M = H*H+D*D
+    C = 5*N*N+8*A*A-12*A*N
     certify_prime(q)
     require(q % 4 == 1 and (N-A)*B*C*M*D % q)
     roots = [[] for _ in range(q)]
     for x in range(q):
         roots[x*x % q].append(x)
-    i = -77*pow(40, -1, P) % P if q == P else roots[-1][0]
+    if center is None:
+        require(N % q)
+        i, slopes = roots[-1][0], None
+    else:
+        i, slopes = center
     require((i*i+1) % q == 0)
-    candidates = images(q, i, row, roots)
+    candidates = images(q, i, row, roots, vertex, gcds, slopes)
     if candidates is None:
         return None
     require(candidates)
+    u = C*(N+A)*pow(N-A, -1, q) % q
+    v = 2*K*u*pow(B, -1, q) % q
+    require((v*v-u*((u-H)**2+D*D)) % q == 0)
     targets = set()
     for point in candidates:
-        total = add_mark(point, q)
+        if point is not None:
+            x, y = point
+            require((y*y-x*((x-H)**2+D*D)) % q == 0)
+        total = add(point, (u, v), q, H, M)
         targets.add(None if total is None else total[0])
 
     r, s = (H+i*D) % q, (H-i*D) % q
@@ -140,13 +139,19 @@ def sieve(q, row):
         return (x*x-M)**2*pow(4*v, -1, q) % q if v else None
 
     answers = {}
-    for j in range(1, len(LEVELS)+1):
+    for j in range(1, levels+1):
         next_table = defaultdict(set)
         for x, pairs in table.items():
             next_table[double(x)].update(pairs)
         table = next_table
         answers[j] = set().union(*(table.get(x, set()) for x in targets))
     return i, answers
+
+
+@cache
+def sieve(q, row):
+    center = (-77*pow(40, -1, P) % P, slopes_for_prime(P)) if q == P else None
+    return half_images(q, row, (N, B, A), (1, 1, B+A, B-A), len(LEVELS), center)
 
 
 def square(z):

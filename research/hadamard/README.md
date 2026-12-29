@@ -34,8 +34,8 @@ $e\le M$ is at most $M^{3/13+o(1)}$. See
 hypotheses, the stronger count and extensions to composite blocks.
 
 **Individual blocks.** With two nonsquare axis products
-[every whole block exceeds one million](million.md). This also
-gives $p^k>10^6$ for each $p^k\parallel e$ in the four-prime
+[every whole block exceeds ten million](ten-million.md). This also
+gives $p^k>10^7$ for each $p^k\parallel e$ in the four-prime
 case, using the independent [axial integer obstruction](https://github.com/uwe-schwarz/magic-squares-of-squares/blob/248c6841c40b3d9beb5884a60bae8d9cbd101562/research/axial-integers/README.md#1-statement).
 No upper bound on the other prime powers is imposed. The
 four-prime case at larger block norms remains open.
@@ -73,7 +73,9 @@ block below $10^{445}$, a contradiction. Both arguments use
 the same normalization. The sign choice in the upper bound is
 the step that can fail with several primes in the aligned partner.
 
-**Smaller certificates on two nonsquare axes.** In this case
+**Smaller certificates on two nonsquare axes.** The
+[million bound](million.md) uses three separate final tests.
+For just the earlier 10000 bound,
 [the four individual gcd characters](outer-classes.md) exclude
 all nineteen parameters in the earlier list, including composite
 blocks. Combining this computation with that list, every block
