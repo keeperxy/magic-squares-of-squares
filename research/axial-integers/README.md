@@ -49,6 +49,11 @@ two, one function is divisible by a specified power of two and strictly
 smaller in absolute value than that power. Its resulting zero is
 impossible at three.
 
+For the related problem with just seven roots there is a separate
+[reconstruction from one block](../hadamard/axial-recovery.md).
+It keeps the square and sign hypotheses, and drops the remaining
+two roots and the common parity assumption.
+
 ### Corollary for four prime divisors
 
 If $e$ has exactly four distinct prime divisors, all full with the

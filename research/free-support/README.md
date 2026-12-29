@@ -111,6 +111,12 @@ repository arguments linked in the individual notes.
 
 ## Additional results
 
+* [One-block recovery for seven roots](../hadamard/axial-recovery.md)
+  uses just the slots $a,c,d$. Assume these are full, the product
+  of the two outer gcds at $1\pm a$ is square and the signs agree
+  within each matching block after dropping slot $b$. Either
+  nonmatching block determines a finite list for all the others.
+  If that block is a prime power, at most four trials suffice.
 * [The exact label count](full-labels.md) and [matrix criterion](criterion.md)
   characterize strict vanishing at a set of full directions on
   finite étale covers of the smooth affine surface with a

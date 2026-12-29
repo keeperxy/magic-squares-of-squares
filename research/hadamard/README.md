@@ -18,6 +18,12 @@ is square. The [two squarefree parts](twist-pairs.md) then have
 product at least 59,335,489. Any [two oriented blocks](axial-twist.md)
 determine the two axis products exactly, even when either is a square.
 
+**Seven roots.** The [one-block recovery](axial-recovery.md)
+only uses the three full slots $a,c,d$. If the product on that
+axis is square and the two matching projected blocks have coherent
+signs, both other projected blocks must exceed $10^9$.
+The omitted slot can be nonfull or absent altogether.
+
 **All heights.** Form one Gaussian integer $\alpha_i$ of norm $B_i$
 from each block, with the orientations specified below. Define
 $$
