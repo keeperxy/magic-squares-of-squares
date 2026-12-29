@@ -47,6 +47,10 @@ and its dependencies. The default is `GlobalSlices`. Check the type
 of the final theorem and read its `#print axioms` report. The expected
 list is `[propext, Classical.choice, Quot.sound]`.
 
+The optional [FiniteSearch](FiniteSearch.lean) target takes the
+last step from those bounds to the [two decision criteria](../verification.md#an-exact-finite-criterion).
+Pass `FiniteSearch` as a positional argument to include it.
+
 ## What changes mathematically
 
 **At the five finite centers.** In the chart

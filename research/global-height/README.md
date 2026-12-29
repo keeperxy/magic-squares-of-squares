@@ -134,6 +134,12 @@ Both final declarations depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The [verification record](verification.md#completed-replay)
 gives the exact statements, commands and scope of this check.
 
+The [finite criterion](verification.md#an-exact-finite-criterion) goes
+one step further. For either [open problem in the specification](https://github.com/ALavault/mss-finiteness-lean/blob/5096afc1b46c1eb26b5489617e1581ce94b22da0/MSS/Spec.lean#L59),
+Lean checked equivalence to a single Boolean search over three root
+indices below $3^{A(5,8886)}$. These are the two top corners and
+the center. The other six entries are determined by the line sums.
+
 A [second argument](surface.md) uses the public effective
 Bombieri–Lang and plane Mordell statements. It gives the weaker
 $A(8,10)$ bound. Its exceptional-curve argument is written

@@ -133,6 +133,46 @@ on another set of points. This checks the formal deduction using the
 pinned libraries. The mathematical interpretation of the imported
 statements and the new application still merit independent review.
 
+## An exact finite criterion
+
+After the completed replay, run
+
+```bash
+lake env python3 -B "$proof_root/low-memory/replay.py" --out "$out" FiniteSearch
+```
+
+[FiniteSearch.lean](low-memory/FiniteSearch.lean) clears the denominators
+of a rational grid and divides the integral roots by their gcd.
+Since $1<\log 3$, each absolute primitive root is strictly below
+$N=3^{A(5,8886)}$. The Boolean function `search` takes $N$ as an argument
+and ranges over triples of natural numbers below $N$. With $a,b$ the
+squares of the first two indices and $e$ the square of the third,
+it checks the entries
+
+$$
+ \begin{pmatrix}
+ a&3e-a-b&b\\
+ e-a+b&e&e+a-b\\
+ 2e-b&a+b-e&2e-a
+ \end{pmatrix}.
+$$
+
+Here $e$ denotes the **central entry** in the function `entries`.
+Every entry must be nonzero and equal to the square of its integer
+square root, and all nine must differ. The proof checks both directions
+against the two open problems as defined in [MSS/Spec.lean][spec].
+On 2026-12-29 Lean gave
+
+```text
+MagicHeight.Slices.integer_criterion : OpenProblem_MSS_Int ↔ search (3 ^ ack 5 8886) = true
+MagicHeight.Slices.rational_criterion : OpenProblem_MSS_Rat ↔ search (3 ^ ack 5 8886) = true
+'MagicHeight.Slices.integer_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicHeight.Slices.rational_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The check proves the equivalences without evaluating the Boolean at
+this bound. The value there remains unknown.
+
 ## The separate surface alternative
 
 [SurfaceBound.lean](SurfaceBound.lean) applies the public effective

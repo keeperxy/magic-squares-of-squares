@@ -40,8 +40,10 @@ For the nine primitive roots $z_i$ it gives
 $\log\max_i |z_i| < A(5,8886)$, where $A$ is the Ackermann function.
 Lean 4.36.0 [checked both final theorems](research/global-height/verification.md#completed-replay)
 for rational and primitive integer roots, including the geometric
-hypotheses on Carlson's family. This gives a finite search range
-in principle. Even writing out its endpoint is beyond reach.
+hypotheses on Carlson's family. Lean also checked that existence
+is [equivalent to a finite search](research/global-height/verification.md#an-exact-finite-criterion)
+over the center and two corner roots below $3^{A(5,8886)}$.
+Even writing out that endpoint is beyond reach.
 
 A restriction independent of the center primes concerns **the four
 entries halfway along the sides** of the magic square. In a primitive
