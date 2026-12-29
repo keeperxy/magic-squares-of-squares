@@ -33,8 +33,13 @@ least 1217 by these calculations. The
 [seven more signed curves](../hadamard/signed-blocks.md)
 leave only 7529 from the fourteen prime powers. The
 [composite block tests](../hadamard/composite-blocks.md)
-finish the composite list. At most one block is below 10000. With two nonsquare axis products
-[every block is at least 10000](../hadamard/outer-classes.md).
+finish the composite list. Finally [four successive halvings](../hadamard/halving-7529.md)
+and an [explicit upper bound](../hadamard/axial-bound.md)
+exclude 7529 when its aligned partner is a prime power. Thus in
+the four-prime Hadamard case **every whole prime power is at least
+10000**. With two nonsquare axis products
+[every block is at least 10000](../hadamard/outer-classes.md)
+even with multiple primes per direction.
 
 There are two elliptic calculations. The first, proved below,
 attaches one curve with two independent marked points to a full

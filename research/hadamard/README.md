@@ -33,10 +33,15 @@ $e\le M$ is at most $M^{3/13+o(1)}$. See
 [the axial argument and its certificate](axial-gap.md) for precise
 hypotheses, the stronger count and extensions to composite blocks.
 
-**Small individual blocks.** At most **one** block can be below
-10000. It forces $L=|K_i|$ and its norm must be **7529**.
-This holds even with multiple primes per direction. No completion
-is known for 7529.
+**Small individual blocks.** If the center root has exactly four
+prime divisors, **every whole prime power in it is at least 10000**.
+No upper bound on the other prime powers is imposed. The
+four-prime case at larger block norms remains open.
+
+With multiple primes per direction, at most one block can be
+below 10000. It forces $L=|K_i|$ and its norm must be **7529**.
+In this case its aligned partner must have at least two distinct
+prime divisors, and a mixed partner exceeds $10^{880}$.
 
 These restrictions build on the [previous nineteen blocks](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions).
 The local calculation in §3 forces nineteen distinct values of $L$.
@@ -50,6 +55,15 @@ The [composite block tests](composite-blocks.md) exclude
 The [outer gcd and slope calculation](residual-slopes.md)
 gives the intermediate finite sets, including the remaining slopes
 for 7529.
+
+For the last step, [four halving tests](halving-7529.md)
+put the 7529 block in row $+-+-$ with outer gcds 1 at the
+midpoints $1\pm a$. The block in row $++++$ exceeds $10^{880}$.
+If the aligned partner in row $+--+$ is a prime power, the
+[explicit axial bound](axial-bound.md) puts this same $++++$
+block below $10^{445}$, a contradiction. Both arguments use
+the same normalization. The sign choice in the upper bound is
+the step that can fail with several primes in the aligned partner.
 
 **Two nonsquare axis products.** In this case
 [the four individual gcd characters](outer-classes.md) exclude
