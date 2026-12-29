@@ -31,6 +31,10 @@ both nonmatching projected blocks of full primes, provided each
 matching block has at most one prime. Thus for three full primes
 and one balanced prime omitting $a$, a square axis there requires
 opposite edge signs in the missing full direction.
+[Removing a pole of order three](axial-poles.md) then bounds
+all three remaining block products in terms of the balanced prime
+power. In the all-full case this also improves the exponent 104
+of the explicit axial bound to 28.
 
 **All heights.** Form one Gaussian integer $\alpha_i$ of norm $B_i$
 from each block, with the orientations specified below. Define
