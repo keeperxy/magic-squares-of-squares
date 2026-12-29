@@ -287,10 +287,13 @@ We have no general construction of infinitely many squares from one.
 
 Instead the genus-321 curve gives a necessary condition on a single
 square. The [fixed-slope Jacobian argument](../global-descent/)
-raises [Long's bound of 312][slope-jacobian] to **352** on the
-Mordell–Weil rank. The sign decomposition separates the contributions
-from 219 factors. Thus a rank upper bound of 351 for the whole
-Jacobian excludes a slope at every height. For any slope that actually
+raises [Long's bound of 312][slope-jacobian] to
+[**384**](../global-descent/all-heights.md) on the Mordell–Weil
+rank. The sign decomposition separates the contributions from 219
+factors. Thus a rank upper bound of 383 for the whole Jacobian
+excludes a slope at every height. With exactly three distinct
+prime divisors of the center root the [necessary rank is at least
+484](../global-descent/intermediate-pairs.md). For any slope that actually
 works, classical Chabauty's requirement of rank below genus fails on
 the full curve. This calculation uses the ratio of the two square-grid
 steps. The next section uses different parameters.

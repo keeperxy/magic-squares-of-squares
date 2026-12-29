@@ -261,7 +261,7 @@ an effective description of the entire exceptional thin set.
 For a proper rational square of **any** slope the same pairs give
 $$
  \operatorname{rank}J_s(\mathbb Q(i))\ge
- \operatorname{rank}J_s(\mathbb Q)+43 \ge395 .
+ \operatorname{rank}J_s(\mathbb Q)+49 \ge433 .
 $$
 Indeed a twist pair of multiplicities $m,n$ and individual
 rational ranks $r,t$ gains $mt+nr$ over $\mathbb Q(i)$ by the
@@ -271,10 +271,31 @@ and for the split sextets there are two independent logarithms
 in total, forcing both elliptic factors to have positive rank.
 The sum of $m+n$ across the eleven pairs is
 $18+18+6=42$. The five-copy box has rank at least two by
-[the box theorem](five-boxes.md), adding one more. The rational
-lower bound used here is [the combined theorem](README.md).
-This argument uses distinct sign factors even if a specialization
-has further isomorphisms. It does not need the Frobenius upper
+[the box theorem](five-boxes.md), adding one more.
+
+Use now [the all-height proof](all-heights.md). Both T factors
+1 and 33 have rank at least two with partners of multiplicity
+two, adding four. At least two of the shears 11, 34, 42, 48
+have rank at least two whenever $E\nmid AB$. Indeed if
+$\Delta>1$ all four increase, and otherwise some diagonal
+shares a prime with the center. This adds at least two since
+the partners have multiplicity one. If $E\mid AB$ at least
+one T quotient has rank at least three, also adding two.
+Hence the increment is at least $42+1+4+2=49$.
+
+For [three distinct center primes](intermediate-pairs.md)
+the increment is at least **69**, giving rank at least **553**
+over $\mathbb Q(i)$. In this case the two T quotients have
+rank at least four and all shears increase. Also factors 4 and
+36 (represented by $0127,0356$) have rank at least two in
+both rows of the noncentral table. Factors 40 and 51
+($0457,1456$) have rank at least two by the central test and
+at least one of them has rank at least three by the infinity
+argument. Each of these last four factors has a partner of
+multiplicity two. This gives $43+12+4+4+6=69$.
+
+These counts use distinct sign factors even if a specialization
+has further isomorphisms. They do not need the Frobenius upper
 bound.
 
 [L]: https://github.com/long-mathematics/magic-square-of-squares/blob/01c62e5f24f399e4736a58a921f142bb3e7bd4d3/notes/nonabelian-slope-descent.md

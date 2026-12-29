@@ -49,9 +49,10 @@ with the following table.
 | $N_d$ | 0 | 5 | 8 | 10 | 10 | 17 | 20 | 22 | 24 | 24 | 26 | 28 | 28 |
 | $M_d$ | 0 | 5 | 8 | 10 | 10 | 18 | 22 | 25 | 27 | 27 | 30 | 32 | 32 |
 
-The [all-height bounds 352 and 358](README.md) remain available,
-and the two displayed bounds here increase by two whenever all
-eight noncentral octic ranks are obtained locally.
+The two displayed bounds here increase by two whenever all eight
+noncentral octic ranks are obtained locally. The separate
+[bound of 384](all-heights.md) rules out the low-rank alternative
+below. Take the maximum of the bounds because the counts overlap.
 
 * If any prime $p\equiv5\bmod8$ divides $e$, both $N_d,M_d$ in
   the inequalities can be replaced by their maxima with 8. This

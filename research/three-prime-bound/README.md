@@ -35,8 +35,9 @@ Three restrictions of a different kind follow at every height.
 rational rank at least eight, and at least six distinct
 [$j$-invariants](../direction-index/) occur among direction curves
 of rank at least three. [Both T quotients](../slope-obstruction/three-groups.md)
-need rank at least four, raising the necessary rank of the slope
-Jacobian to at least 374. None of these restrictions is needed for (1).
+need rank at least four. Together with [other quartet factors](../global-descent/intermediate-pairs.md)
+the necessary rank of the slope Jacobian is at least 484.
+None of these restrictions is needed for (1).
 
 [The finiteness preprint](../independent-2026-audit/lavault-and-prime-support.md)
 reports a result for **all** primitive squares, without an explicit

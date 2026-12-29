@@ -1,6 +1,6 @@
 # Global descent and amplification for a square of squares
 
-**2026-12-27. Proposed proofs, unrefereed.** The existence problem
+**2026-12-29. Proposed proofs, unrefereed.** The existence problem
 remains open. The strongest all-height result here is a necessary
 rank bound on the Jacobian of the fixed-slope curve. There are also
 obstructions to constructing further squares by elliptic and
@@ -29,16 +29,36 @@ the Gaussian phase rank or the ranks of the two Robertson triples.
 
 **Theorem.** A proper square forces
 $$
- \boxed{\quad\operatorname{rank}J(\mathbb Q)\ge352.\quad}
+ \boxed{\quad\operatorname{rank}J(\mathbb Q)\ge384.\quad}
 $$
-The rank is **at least 358** if $E\nmid AB(A-B)(A+B)$.
-In particular a slope of verified rank at most 351 is excluded at
-every center height. The strict classical Chabauty rank inequality
+In particular an upper bound of **383** excludes a slope at any height.
+The [proof](all-heights.md) tests the two rational points over
+$\pm E$ on [quartets containing the center](central-branches.md).
+The unshared part $\Delta=E/\gcd(E,AB(A-B)(A+B))$ gives more
+information. At $\Delta\ge E^{0.21}$ all 56 of these pairs
+are independent and the bound is **392**. At $\Delta\ge E^{0.7}$
+it rises to **400**.
+
+With **exactly three distinct prime divisors** of $e$ the bound
+is [**484**](intermediate-pairs.md). A large intermediate group
+forces a third independent point on at least six edge families
+and five centered pairs. The proof also gives rank at least two
+on at least 19 of the 22 reflected pairs of widths $(2,2)$
+avoiding the center. This argument uses the computer-assisted
+[three-prime reduction](../three-prime-bound/), while 384 only
+needs the much smaller set of inputs in [the general proof](all-heights.md).
+
+The strict classical Chabauty rank inequality
 on this full Jacobian is already incompatible with a square. This
 does not exclude using smaller quotients, a deficient local span
 or higher versions of Chabauty's method.
 
 ### Proof and independent weaker bounds
+
+Here is the earlier argument giving **352**, or **358** when
+$E\nmid AB(A-B)(A+B)$. It records the baseline contributions
+used in the stronger proofs and is independent of the large
+[center scan](../prime-support/center-relation-scan.md).
 
 By the sign decomposition in [Long][LS] or [§1 here](slope-rank.md),
 the Jacobian is isogenous over $\mathbb Q$ to the product of the
@@ -86,7 +106,7 @@ and is not added. This gives $350+2=352$ also in this case.
 Finally if $E\nmid AB(A-B)(A+B)$,
 [§1 of the center argument](center-quartets.md#1-six-parallelogram-families)
 gives sixteen ranks instead of ten using four shears and two
-T shapes. This proves the theorem.
+T shapes. This proves the earlier bound of 358.
 
 The [local logarithm calculation at 3](slope-rank.md) and its
 [analogue at 2](dyadic-rank.md) each give dimension at least
@@ -94,19 +114,15 @@ The [local logarithm calculation at 3](slope-rank.md) and its
 The higher rational ranks on elliptic factors do not increase
 these local dimensions.
 
-### A low-rank alternative at every height
+### Square classes of reflected quartets
 
 [The reflected quartets](quartet-classes.md) and their
-[binary rank calculation](quartet_classes.py) give further
-restrictions from halves of the moving points. If any prime
-$5\bmod8$ divides the primitive center root $e$, the rank is
-at least **366**, or **372** under the extra nondivisibility
-above. A square with rank below 360 would produce four distinct
-positive rationals $b_i$ with $1+b_i^2$ and **both** $1\pm b_i b_j$
-square for every pair. In particular these would be a strong
-rational Diophantine quadruple. Also all six pairwise products
-of distinct absolute reduced offsets would be congruent numbers.
-These are necessary conditions in the low-rank case.
+[binary rank calculation](quartet_classes.py) give separate
+restrictions using halves of the moving points. For example, if
+the twelve classes in that note are independent the lower rank
+bound becomes **406**, or **420** when $\Delta>1$. The low-rank
+hypothesis there that would force a strong rational Diophantine
+quadruple is now excluded by 384.
 
 ### Restrictions directly on Gaussian rank four
 
@@ -177,7 +193,7 @@ the center even without a finiteness theorem.
   $\mathbb Q(s)$ and 256 over $\overline{\mathbb Q}(s)$, using
   the Picard numbers in [Bąk, Table 11][B]. It also determines
   each rational sign-factor rank. Thus a square requires a jump
-  of at least **156**, including an increase in all 84 genus-two
+  of at least **188**, including an increase in all 84 genus-two
   sign factors. The numerical upper bounds on generic rank use
   recent geometric computations as inputs.
 * [The height-specialization proof](height-specialization.md) studies
@@ -201,7 +217,7 @@ the center even without a finiteness theorem.
   usual full-Jacobian quadratic Chabauty rank criterion is $r<702$,
   incompatible with the 727 bound where it applies. Eleven pairs
   of factors related by twisting also give
-  $\operatorname{rank}J(\mathbb Q(i))\ge395$ for **every** proper
+  $\operatorname{rank}J(\mathbb Q(i))\ge433$ for **every** proper
   rational square, with no restriction on the slope or height.
 
 ## Does one square force infinitely many primitive squares?

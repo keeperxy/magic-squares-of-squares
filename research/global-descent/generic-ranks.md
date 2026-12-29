@@ -39,7 +39,8 @@ the elliptic quotient $z=x^2$, so its other genus-two quotient
 has rational generic rank zero.
 
 Consequently any proper square forces an increase from 196 to at
-least [352](README.md) at every height. In particular **all 84 genus-two sign
+least [384](all-heights.md) at every height, a jump of at least 188.
+In particular **all 84 genus-two sign
 factors must gain rank at once**. So must the 22 parallelogram
 factors, at least six noncentral octics and the central octic.
 This is a numerical comparison of ranks. It needs no assertion that

@@ -167,7 +167,9 @@ in Long's research notes.
   of those pairs may differ.
 - [The slope Jacobian](research/global-descent/) gives a restriction
   independent of prime count. A proper square would force rational
-  rank at least 352 on a specific Jacobian of dimension 321.
+  rank [at least 384](research/global-descent/all-heights.md) on a
+  Jacobian of dimension 321. With exactly three distinct prime divisors
+  of the center root, the [lower bound is 484](research/global-descent/intermediate-pairs.md).
   This rank measures rational points on the Jacobian and differs
   from the Gaussian matrix rank above.
 - [Two curves of genus three](research/aligned-curve/) would each

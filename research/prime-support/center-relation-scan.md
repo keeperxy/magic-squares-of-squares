@@ -47,7 +47,7 @@ count is unambiguous: no such triple exists.
 ## Reproduction
 
 ```sh
-cd magic-square-of-squares
+cd research/prime-support
 
 clang++ -O3 -std=c++20 -Wall -Wextra -pedantic \
   center_relation_search.cpp -o /tmp/center_relation_search
