@@ -22,7 +22,7 @@ exponents of the three primes.
 
 | Gaussian rows | Minimum widths | Minimum $\Omega(e)$ |
 | --- | --- | ---: |
-| Two strictly intermediate, one full | $1,5,5$ | 11 |
+| Two strictly intermediate, one full | $1,11,11$ | 23 |
 | Three strictly intermediate | $4,6,6$ | 16 |
 
 In both cases the three sign rows are mutually orthogonal and no
@@ -60,8 +60,10 @@ width one.
   in the third row when the other two are strictly intermediate.
   This step uses the individual primes.
 * If the third row is full, [the four sign pairs](../two-wide-full/)
-  give the orthogonality assertion. [The width-four exclusion](../two-intermediate-full/)
-  gives $\alpha>4$ on both other rows, so each has $k\ge5$.
+  give the orthogonality assertion. After
+  [excluding width four](../two-intermediate-full/), the
+  [joint interval calculation](../two-intermediate-full/intervals.md)
+  gives $\alpha>10$ on both other rows, so each has $k\ge11$.
 * Otherwise [the repeated-direction argument](../repeated-directions/)
   gives orthogonal signs. [The three-row inequalities](../hadamard-intermediate/)
   give $\alpha_{(1)}>3$ and $\alpha_{(2)}>5$ in increasing order.
@@ -208,6 +210,7 @@ python3 -B research/two-wide-full/verify.py
 python3 -B research/two-wide-full/ranges.py
 python3 -B research/two-intermediate-full/verify.py
 python3 -B research/two-intermediate-full/corners.py
+python3 -B research/two-intermediate-full/intervals.py
 python3 -B research/repeated-directions/verify.py
 python3 -B research/three-near-full/verify.py
 python3 -B research/hadamard-intermediate/check.py
@@ -215,8 +218,10 @@ python3 -B research/hadamard-intermediate/through_five.py
 ~~~
 
 For the balanced row expect 8,000 signed branches, each empty or
-isolating only the origin. With a full row, the strict bound uses
-192 cases. In the remaining case the sign proof checks 853
+isolating only the origin. With a full row, the first strict bound uses
+192 cases. The interval calculation verifies 192 expressions over 24
+representatives and four bands, with 1,612,560 final congruence
+checks for small gap products. In the remaining case the sign proof checks 853
 certificates and the last two calculations check 1,324 and 372
 final boxes respectively. Some verifiers construct short vectors
 at run time, so witness counts can depend on the library version.

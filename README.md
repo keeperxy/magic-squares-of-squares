@@ -53,10 +53,11 @@ its gcd and call the largest absolute entry its width.
   For example, `p^100 q r` passes the numerical factor count but
   has at most one row of width above one.
 - **For exactly three distinct primes the exponents are at least
-  `(1,5,5)` or `(4,6,6)` in increasing order**, according as one
+  `(1,11,11)` or `(4,6,6)` in increasing order**, according as one
   prime is full or none is. A prime is full if it divides none
-  of the eight noncentral roots. This rules out total multiplicity
-  nine and ten for three primes. The [three-prime proof](research/three-prime-bound/)
+  of the eight noncentral roots. In particular at least 16 prime
+  factors are necessary with multiplicity, or 23 with a full prime.
+  The [three-prime proof](research/three-prime-bound/)
   also gives an explicit upper bound of `log(log(e)) < 2^48` with
   natural logarithms. Even for three primes this leaves a search
   far beyond practical reach.
@@ -147,8 +148,9 @@ in Long's research notes.
   [Interpolation at 2](research/variable-width/interpolation.md)
   handles the cases with large coefficients.
 - With [two wide rows and a full row](research/two-wide-full/) all
-  four pairs of signs must occur. The [strict bound](research/two-intermediate-full/)
-  places both intermediate indices above three quarters of the row
+  four pairs of signs must occur. The
+  [joint interval bound](research/two-intermediate-full/intervals.md)
+  places both intermediate indices above nine tenths of the row
   width in absolute value.
 - With [three intermediate rows](research/repeated-directions/) the
   [slope bounds](research/hadamard-intermediate/) place all three

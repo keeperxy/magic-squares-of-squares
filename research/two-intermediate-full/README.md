@@ -19,14 +19,17 @@ intermediate magnitude.
   equation then bounds the widths. The [center bound](../three-prime-bound/)
   uses the same quartics directly. No exhaustive search is claimed.
 * In **each** intermediate row the intermediate magnitude is
-  **strictly greater than three quarters** of its width.
-  The proof below is independent of the interpolation lemma.
+  **strictly greater than nine tenths** of its width.
+  The proof below first excludes equality at three quarters.
+  The [joint interval calculation](intervals.md) then treats the
+  remaining slopes up to 10. Neither step uses the interpolation
+  lemma.
 
-In particular both normalized widths are at least five. This excludes
-$(4,4,1)$ and every $(k,4,1)$ with a full last row, including composite
+In particular both normalized widths are at least eleven. This excludes
+every $(k,j,1)$ with $j\le10$ and a full last row, including composite
 group bases and arbitrary multiplicities. A width-one row with a zero
 is outside these theorems. Whether the finite set with both ratios
-strictly above $3/4$ is empty remains open.
+strictly above $9/10$ is empty remains open.
 
 Two additional proposed bounds apply with **both widths unrestricted**.
 
