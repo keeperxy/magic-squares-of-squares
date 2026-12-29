@@ -1,6 +1,6 @@
 # What finiteness changes for the prime-support search
 
-**Source comparison, 2026-12-27.** The existence question remains open.
+**Source comparison, 2026-12-27, updated 2026-12-29.** The existence question remains open.
 Antoine Lavault reports a global finiteness theorem. Christopher D. Long's
 work on the 16 matrices that pass our filters suggested a way to prove
 nonexistence in specific cases. We now have a separate finite proof
@@ -36,6 +36,7 @@ no Lean verification of our classification or proofs.
 | [One wide row](../one-wide-row/) | Excludes `p^k q r` for every `k`. Rank three requires two distinct normalized directions with intermediate entries | Two or more such directions |
 | [Variable widths](../variable-width/) | For three distinct prime divisors the two smallest exponents sum to at least five. The proof covers intervals of exponent ratios | General pairs of unrestricted exponents |
 | [Two wide rows and a full row](../two-wide-full/) | Both intermediate magnitudes are at least three quarters of the corresponding width | Simultaneously approaching the two full rows |
+| [Three-prime bound](../three-prime-bound/) | Effective finiteness for exactly three prime divisors. The exponent lists start at `(1,5,5)` or `(4,6,6)`, depending on the rows | Whether any such primitive solution exists, and a general effective bound |
 | [Signed boundary](../global-gaussian/) and [half-angle calculation](../split-edge/) | Among four primes of a squarefree center root at least three are full. If exactly three are full their sign products agree | Three or four full primes |
 | [Three corner exceptions](../intermediate-roots/) | For three center primes each dividing a corner pair, the three exceptional indices must all be nonzero | Mixed positions and three nonzero exceptions |
 | [Square relation](../phase-square/) and [proportional columns](../proportional-columns/) | Two Gaussian index columns cannot be in absolute ratio two. Any proportional pair needs at least four distinct primes | Larger ratios on larger supports and independent columns |
@@ -196,29 +197,40 @@ curve $Y^2=X^3-4X^2+16$. This correction concerns a proof in the
 external research notes. It has no bearing on the Lean finiteness
 theorem or Carlson's comparison.
 
-### Two next calculations
+### An effective bound for three distinct primes
 
-The smallest total multiplicity still worth testing in rank three is
-nine. For example, take three distinct primes and $e=p^4q^4r$.
-Since the widths divide the exponents and sum to at least nine,
-they must be exactly $(4,4,1)$. If the last prime is full, the
-[two-wide-row bound](../two-wide-full/ranges.md) forces both
-intermediate magnitudes to be three. This is a fixed equality
-case for the interval method. A balanced last prime requires
-a separate analysis of the exceptional slots. The
-[corner calculation](../intermediate-roots/) eliminates the
-case in which all three exceptional slots are corners. For
-$(3,3,3)$ every intermediate magnitude is at most two, so the
-[three-row interval bound](../three-near-full/intervals.md) excludes
-three distinct sign directions of the same parity.
+The next two cases in the original comparison, $(k,4,1)$ and
+$(k,3,2)$, are now covered. For exactly three distinct primes
+the [balanced calculation](../two-intermediate-balanced/) first
+excludes a zero index. The [two-wide-row proof](../two-wide-full/)
+and the [three-intermediate sign proof](../repeated-directions/)
+force three orthogonal sign rows. With one full row the
+[strict inequality](../two-intermediate-full/) excludes $(k,4,1)$.
+With three intermediate rows the
+[simultaneous inequalities](../hadamard-intermediate/) exclude
+$(k,3,2)$ and $(3,3,3)$. In particular the two smaller exponents
+sum to at least six. A lower bound of eleven on total multiplicity
+here uses the **three-prime** assumption. The bound of nine above
+applies more generally in rank three.
 
-For a stronger statement uniform in the largest exponent, the next
-two lists after the [variable-width theorem](../variable-width/)
-are $(k,4,1)$ and $(k,3,2)$. Settling both for three prime divisors
-would raise the minimum sum of the two smaller exponents from five
-to six. At a rational breakpoint in an interval argument one must
-check the exact reduced widths, including any hypothesis that a
-particular group contains only one prime.
+The [new height argument](../three-prime-bound/) differs from
+applying Faltings separately to each fixed matrix. It bounds the
+center even while the matrix varies. If an intermediate magnitude
+stays away from the full width in relative terms, the old and new
+height comparisons bound the center directly. If all the ratios
+tend to one, a product of the phases has a small height relative to
+the center. Its poles depend only on the gaps between indices
+and full widths. [Interpolation](../hadamard-intermediate/interpolation.md)
+bounds the height of this product absolutely. A quartic equation
+then bounds the remaining heights by an explicit theorem of
+[Bérczes, Evertse and Győry](https://arxiv.org/pdf/1301.7168#page=4).
+
+This route yields $\log\log e<2^{48}$ with natural logarithms for
+three primes, independently of Lavault's theorem. The bound does
+not decide whether a solution exists. For larger supports, a
+single sign direction can occur with different exceptional slots.
+The proof that controls the gaps for three rows does not justify
+combining those local conditions into one.
 
 ### A second use of the geometry
 

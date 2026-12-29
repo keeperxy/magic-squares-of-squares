@@ -52,16 +52,16 @@ its gcd and call the largest absolute entry its width.
   exclude all `e = p^k q r` for distinct primes and arbitrary `k`.
   For example, `p^100 q r` passes the numerical factor count but
   has at most one row of width above one.
-- **For three distinct primes the two smaller exponents sum to at
-  least five.** The [variable-width proof](research/variable-width/)
-  treats `(k,2,1)`, `(k,2,2)` and `(k,3,1)` at every width `k > 1`.
-  Combined with the preceding results it also excludes `p^k q^2 r`,
-  `p^k q^2 r^2` and `p^k q^3 r`, even when a row has a nontrivial gcd.
-  At total multiplicity nine, these bounds leave just the exponent
-  lists `(4,4,1)`, `(4,3,2)` and `(3,3,3)` to investigate.
+- **For exactly three distinct primes the exponents are at least
+  `(1,5,5)` or `(4,6,6)` in increasing order**, according as one
+  prime is full or none is. A prime is full if it divides none
+  of the eight noncentral roots. This rules out total multiplicity
+  nine and ten for three primes. The [three-prime proof](research/three-prime-bound/)
+  also gives an explicit upper bound of `log(log(e)) < 2^48` with
+  natural logarithms. Even for three primes this leaves a search
+  far beyond practical reach.
 - **A squarefree center root with exactly four prime divisors needs
-  at least three full primes.** A prime is full if it divides none
-  of the eight noncentral roots. If exactly three are full, their
+  at least three full primes.** If exactly three are full, their
   four signs have the same product in each row. The
   [signed-root proofs](research/global-gaussian/) and
   [half-angle calculation](research/split-edge/) give these
@@ -86,7 +86,12 @@ Antoine Lavault's preprint [*A Lean 4 proof of finiteness for 3 × 3 magic squar
 of distinct rational squares*](https://hexagonmath.org/pdf/2612.08411v1)
 reports finiteness up to a common rational square factor. Equivalently,
 there are only finitely many primitive integer solutions, possibly none.
-The proof gives no upper bound for a search.
+The proof gives no upper bound for a search. Our
+[three-prime bound](research/three-prime-bound/) uses a separate
+argument. Controlling the primes at which a Gaussian phase product has
+a pole lets us apply an explicit height theorem to a quartic equation.
+The [comparison](research/independent-2026-audit/lavault-and-prime-support.md)
+explains where the two finiteness arguments differ.
 
 [Reference 9 on page 25](https://hexagonmath.org/pdf/2612.08411v1#page=25)
 mentions U. Schwarz for the squarefree `p q r` exclusion via
@@ -102,8 +107,7 @@ width-six proof addresses the two three-prime patterns in
 [Long's list at equality][six]. The rank-three proof covers his other
 three cases and also treats total widths seven and eight.
 It includes a [replacement for a faulty doubled-corner calculation](research/endpoints/README.md#6-the-two-pairs)
-in Long's research notes. The [comparison](research/independent-2026-audit/lavault-and-prime-support.md)
-explains the scope of each result and corrections to the earlier work.
+in Long's research notes.
 
 [six]: https://github.com/long-mathematics/magic-square-of-squares/blob/01c62e5f24f399e4736a58a921f142bb3e7bd4d3/notes/rank-three-five-factors.md#the-remaining-cases-at-equality
 [audit]: https://github.com/long-mathematics/magic-square-of-squares/blob/01c62e5f24f399e4736a58a921f142bb3e7bd4d3/audits/schwarz-p2qr.md
@@ -111,6 +115,10 @@ explains the scope of each result and corrections to the earlier work.
 
 ## Start here
 
+- [Three center primes](research/three-prime-bound/) traces the case
+  split and the upper bound. A [balanced prime](research/two-intermediate-balanced/)
+  would give a zero index and is excluded. In both remaining cases
+  the three sign rows are mutually orthogonal.
 - [Rank three](research/rank-three/) gives the proof by width list
   with all dependencies, certificates and verification commands.
 - [One row of arbitrary width](research/one-wide-row/) combines
@@ -121,14 +129,14 @@ explains the scope of each result and corrections to the earlier work.
   [Interpolation at 2](research/variable-width/interpolation.md)
   handles the cases with large coefficients.
 - With [two wide rows and a full row](research/two-wide-full/) all
-  four pairs of signs must occur. Each intermediate magnitude must
-  be at least three quarters of its row width.
-  [Comparing the gaps](research/near-full/) bounds either ratio of
-  width to gap in terms of the other.
-- With [three intermediate rows](research/three-near-full/) whose
-  sign patterns are distinct up to reversal and have the same sign
-  product, some intermediate magnitude exceeds two thirds of its
-  width. This rules out that part of `(3,3,3)`.
+  four pairs of signs must occur. The [strict bound](research/two-intermediate-full/)
+  places both intermediate indices above three quarters of the row
+  width in absolute value.
+- With [three intermediate rows](research/repeated-directions/) the
+  [slope bounds](research/hadamard-intermediate/) place all three
+  magnitudes above two thirds of the width and at least two above
+  four fifths. The [interpolation argument](research/hadamard-intermediate/uniform.md)
+  handles simultaneous approach to the full widths.
 - [Three corner exceptions](research/intermediate-roots/) exclude
   `e = p^k q^l r` at all exponents if each of the three primes
   divides both roots of some opposite corner pair. The positions
@@ -138,6 +146,12 @@ explains the scope of each result and corrections to the earlier work.
   rank at least 352 on a specific Jacobian of dimension 321.
   This rank measures rational points on the Jacobian and differs
   from the Gaussian matrix rank above.
+- [Two curves of genus three](research/aligned-curve/) would each
+  have at least 56 rational points. A [right triangle test](research/aligned-curve/areas.md)
+  raises the required ranks of both Jacobians. Other tests use
+  [eight sign directions](research/direction-index/) and
+  [two elliptic quotients of the slope curve](research/slope-obstruction/).
+  These tests apply independently of the number of center primes.
 - [Four-prime endpoint results](research/four-prime-endpoints/)
   give elliptic constraints. With four full rows of the
   [same parity](research/hadamard/) at most one of the four prime
@@ -221,6 +235,10 @@ gp -q -f -s 128M research/paired-characters/verify.gp
 UNEQUAL_FAMILY=rank gp -q -f -s 64M research/unequal-character/verify.gp
 gp -q -f -s 256M research/paired-six/verify.gp
 ```
+
+For the [three-prime result](research/three-prime-bound/), also see
+the [finite checks and dependencies](research/three-prime-bound/README.md#4-verifying-the-reduction).
+The numerical height estimate relies on the arguments in the notes.
 
 Run the regression suite with
 
