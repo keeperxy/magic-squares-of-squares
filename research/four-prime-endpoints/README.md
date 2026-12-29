@@ -27,10 +27,21 @@ case. For $e=pqrs$ squarefree, all four primes must therefore
 be $1\bmod8$. With arbitrarily many primes per direction,
 [five composite products](quartic.md#6-several-primes-per-direction)
 join the displayed list. In particular every Hadamard block is at
-least 1217, regardless of the other three. The
-[common divisor argument](../hadamard/) further reduces the list
-of prime powers from fourteen to six. It also shows that at most
-one block is below 10000.
+least 1217 by these calculations. The
+[common divisor argument](../hadamard/), the
+[Gaussian descent at 1217](../hadamard/block-1217.md) and
+[seven more signed curves](../hadamard/signed-blocks.md)
+leave only 7529 from the fourteen prime powers. The
+[composite block tests](../hadamard/composite-blocks.md)
+finish the composite list. Finally [four successive halvings](../hadamard/halving-7529.md)
+and an [explicit upper bound](../hadamard/axial-bound.md)
+exclude 7529 when its aligned partner is a prime power. Thus in
+the four-prime Hadamard case **every whole prime power is at least
+10000**. A [larger character sieve](../hadamard/ten-million.md)
+puts **every block above ten million** on two nonsquare axes,
+even with multiple primes per direction. The independent
+[axial integer obstruction](https://github.com/uwe-schwarz/magic-squares-of-squares/blob/248c6841c40b3d9beb5884a60bae8d9cbd101562/research/axial-integers/README.md#1-statement)
+gives the nonsquare hypotheses with four prime divisors.
 
 There are two elliptic calculations. The first, proved below,
 attaches one curve with two independent marked points to a full

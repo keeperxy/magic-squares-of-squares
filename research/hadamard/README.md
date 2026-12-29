@@ -46,26 +46,119 @@ the corresponding matching blocks must have primes carrying
 opposite axial signs. See the [earlier gap argument](axial-gap.md)
 for a separate calculation with a square product.
 
-**Small individual blocks.** At most **one** block can be below
-10000. It must be one of
-~~~
-1217   2113   2593   3089   4993   5809   6649   7529   8473
-~~~
-and it forces $L=|K_i|$. If $e$ has exactly four prime divisors,
-the only possible prime powers $p^k\parallel e$ below 10000 are
-~~~
-1217   2113   2593   3089   4993   7529
-~~~
-All six are primes. These lists are necessary conditions. No block
-on either list is known here to have a completion.
+**Individual blocks.** With two nonsquare axis products
+[every whole block exceeds one hundred million](hundred-million.md).
+This gives $p^k>10^8$ for each $p^k\parallel e$ and $e>10^{32}$
+in the four-prime
+case, using the independent [axial integer obstruction](https://github.com/uwe-schwarz/magic-squares-of-squares/blob/248c6841c40b3d9beb5884a60bae8d9cbd101562/research/axial-integers/README.md#1-statement).
+No upper bound on the other prime powers is imposed. The
+four-prime case at larger block norms remains open.
 
-This improves the [previous nineteen blocks](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions)
-by comparing their individual divisors with the same four gcds.
+**The earlier 10000 bound without axis assumptions.** With
+multiple primes per direction, at most one block can be
+below 10000. It forces $L=|K_i|$ and its norm must be **7529**.
+In this case its aligned partner must have at least two distinct
+prime divisors, and a mixed partner exceeds $10^{880}$.
+
+These restrictions build on the [previous nineteen blocks](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions).
 The local calculation in §3 forces nineteen distinct values of $L$.
-A separate character argument excludes 1249. For the other nine
-exclusions we use two additional elliptic curves, each with a
-rank-two subgroup when the signed value of $L$ agrees with $K_i$
-modulo squares.
+A separate character argument excludes 1249. Sections 4 and 5
+exclude nine blocks using elliptic curves with a rank-two subgroup.
+The [Gaussian descent for 1217](block-1217.md) and
+[seven signed curves for four more primes](signed-blocks.md)
+exclude 1217, 2113, 2593, 3089 and 4993 without an axis assumption.
+The [composite block tests](composite-blocks.md) exclude
+5809, 6649 and 8473 under the same hypotheses.
+The [outer gcd and slope calculation](residual-slopes.md)
+gives the intermediate finite sets, including the remaining slopes
+for 7529.
+
+The [mixed-point square class](mixed-class.md) gives
+$\delta(R+P_B)=K/L$ modulo Gaussian squares at every height.
+In particular $|K|=L$ gives a rational half without computing a
+rank bound or a list of descent classes. The
+[valuation formula for the half](half-support.md) determines the
+parities of its Gaussian orders at all primes over $K$, also
+when the half is defined over a real quadratic field.
+
+At each of the four blocks [neither factor is square](fourth-vertex.md)
+in $K=(A+B)(A-B)$, where $A+\mathrm i B=\alpha^8$.
+Thus a square $|K|/L$ forces both factors to contain primes of
+odd valuation in $L$. This uses a rank-one curve over
+$\mathbb Q(\sqrt2)$ and reduction at 11.
+
+The [simultaneous rank argument](vertex-ranks.md) extends the
+class calculation to all eight projective vertices of a primitive
+proper grid, including intermediate indices. The eight two-mark
+and 32 signed curves have distinct $j$-invariants. At least 36
+must have rank at least three, and at least 16 must have rank at
+least four. This uses a [separate classification](vertex-17.md)
+of the only exceptional circle parameter and a
+[rank-one argument](vertex-five.md) at denominator five. The
+[twist test](vertex-twists.md) extends the local argument to
+other square classes.
+
+**The two aligned quartics.** A [binary matrix](aligned-matrix.md)
+restricts the two square classes simultaneously for every primitive
+Pythagorean triple, including composite denominators. A proper
+grid with $|K|/L$ square imposes [additional restrictions](aligned-support.md)
+from its axis gcds and its center primes. Two distinct parameters
+in a common class force rank at least two by a
+[uniform argument over a quartic field](uniform-aligned.md).
+A [one-quartic variant](one-aligned.md) gives a related test
+over a real quadratic field.
+The [edge denominator](edge-denominator.md) obeys additional
+quadratic and fourth-power tests shared by all vertices. A
+[comparison of the two-isogeny Selmer spaces](aligned-selmer.md)
+bounds the number of twists for a given assignment of the outer
+primes. With one square axis it often suffices to test a single
+reference curve.
+
+**Denominator five at arbitrary support.** The
+[two simultaneous quartics](five-dyadic.md) have exactly four
+rational parameters. This [real quadratic descent](five-classes.md)
+and a comparison at the two places above two exclude **every**
+vertex of least denominator five. This is independent of the
+earlier [conditional sign obstruction](mixed-five.md).
+
+**Denominator thirteen at arbitrary support.** A
+[second pair of quartics](thirteen-dyadic.md) rules out this
+denominator as well. Here the elliptic cover uses a Gaussian
+factor over $\mathbf Q(\mathrm i,\sqrt{53})$ and the obstruction
+occurs at a single dyadic place. The finite arithmetic can be
+checked with [Python](thirteen-injection.md) or PARI/GP.
+
+**Denominator twenty-five at arbitrary support.** Put the
+deficient corner at $b$. A [cyclic quartic cover](twenty-five.md)
+excludes equal edge signs. For [opposite signs](mixed-twenty-five.md),
+a local test detects successive global halves. A product of Hilbert
+symbols on two tangent lines then contradicts reciprocity.
+
+**Denominator twenty-nine at arbitrary support.** In this case
+[a single quartic](twenty-nine.md) suffices. A two-isogeny over
+$\mathbf Q(\sqrt5)$ and a comparison at two give a proof by
+hand, including the local character matrices.
+
+For the last step, [four halving tests](halving-7529.md)
+put the 7529 block in row $+-+-$ with outer gcds 1 at the
+midpoints $1\pm a$. The block in row $++++$ exceeds $10^{880}$.
+If the aligned partner in row $+--+$ is a prime power, the
+[explicit axial bound](axial-bound.md) puts this same $++++$
+block below $10^{445}$, a contradiction. Both arguments use
+the same normalization. The sign choice in the upper bound is
+the step that can fail with several primes in the aligned partner.
+
+**Smaller certificates on two nonsquare axes.** The
+[ten-million calculation](ten-million.md) introduces the test on
+the rational half and the
+[million bound](million.md) uses three separate final tests.
+For just the earlier 10000 bound,
+[the four individual gcd characters](outer-classes.md) exclude
+all nineteen parameters in the earlier list, including composite
+blocks. Combining this computation with that list, every block
+must be at least 10000. For a squarefree center root with exactly
+four prime divisors, a [short proof for 1217](outer-characters.md)
+uses only six test primes and works without the small-block lists.
 
 ## 1. Orientation
 
