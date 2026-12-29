@@ -25,8 +25,15 @@ height. The six primes must split into groups of sizes $2,2,1,1$
 by normalized row. Each pair has an edge omission with opposite
 signs of an ordinary root ratio. Exact [paired weights](../paired-wide/)
 and [three weights with one the sum of the others](equality-uniform.md)
-are effectively bounded even as the ratios vary. A common bound
-for grids approaching these two families remains open.
+are effectively bounded even as the ratios vary.
+
+In both remaining families [at least five exponents grow](arithmetic-widths.md)
+as $e$ increases. This gives an effective search with
+$O_\epsilon(X^\epsilon)$ candidates for $e\le X$ for every
+$\epsilon>0$. At least three of the four outer progressions
+must have [nonsquare root gcds](progressions.md) above a computable
+bound. A common upper bound for $e$ across the two families
+remains open.
 
 **Without a prime count**, the [fixed-curve argument](fixed.md)
 shows that a given proper curve can carry rank-three grids of

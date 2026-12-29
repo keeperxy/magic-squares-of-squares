@@ -38,6 +38,7 @@ no Lean verification of our classification or proofs.
 | [Two wide rows and a full row](../two-wide-full/) | Both intermediate magnitudes are at least three quarters of the corresponding width | Simultaneously approaching the two full rows |
 | [Three-prime bound](../three-prime-bound/) | Effective finiteness for exactly three prime divisors. The exponent lists start at `(1,5,5)` or `(4,6,6)`, depending on the rows | Whether any such primitive solution exists, and a general effective bound |
 | [Up to five primes in rank three](../four-prime-curves/) | Effective finiteness for rank three with arbitrary exponents on at most five center primes | Rank four and larger supports |
+| [Six primes in rank three](../four-prime-curves/six.md) | Effective bounds on fixed curves and a search with $O_\epsilon(X^\epsilon)$ candidates up to center root $X$ for every $\epsilon>0$ | A uniform bound across two families of varying relations |
 | [Signed boundary](../global-gaussian/) and [half-angle calculation](../split-edge/) | Among four primes of a squarefree center root at least three are full. If exactly three are full their sign products agree | Three or four full primes |
 | [Three corner exceptions](../intermediate-roots/) | For three center primes each dividing a corner pair, the three exceptional indices must all be nonzero | Mixed positions and three nonzero exceptions |
 | [Square relation](../phase-square/) and [proportional columns](../proportional-columns/) | Two Gaussian index columns cannot be in absolute ratio two. Any proportional pair needs at least four distinct primes | Larger ratios on larger supports and independent columns |
@@ -260,7 +261,16 @@ every fixed curve can still be handled effectively. Two families
 of varying relations survive the height estimates. In both of
 them the prime powers have to fall into two pairs and two
 singletons, with one Gaussian row up to scaling in each group.
-This leaves open the size of the center across the whole family.
+The [outer progressions](../four-prime-curves/progressions.md)
+force at least one singleton to be nonfull. The
+[width proof](../four-prime-curves/arithmetic-widths.md) shows that the
+exponents of all nonfull primes must grow. For any prescribed
+$\epsilon>0$ the product of those primes is then at most $e^\epsilon$
+above an effective bound. If a full prime remains, its contribution
+to the four Gaussian phases is determined up to four choices by a
+single offset equation. This controls the number of candidates at
+each height but leaves open the size of the center across the
+whole family.
 
 ### A second use of the geometry
 

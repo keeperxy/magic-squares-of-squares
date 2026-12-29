@@ -65,7 +65,9 @@ its gcd and call the largest absolute entry its width.
   allows arbitrary prime powers. Its constants have not been evaluated.
   With [six primes in rank three](research/four-prime-curves/six.md)
   the bound still applies on any fixed curve. For varying relations
-  two families remain. Rank four lies outside these results.
+  two families remain. A [search up to center root X](research/four-prime-curves/arithmetic-widths.md)
+  in these families needs at most `O(X^ε)` candidates for each
+  fixed `ε > 0`. Rank four lies outside these results.
 - **A squarefree center root with exactly four prime divisors needs
   at least three full primes.** If exactly three are full, their
   four signs have the same product in each row. The
@@ -132,7 +134,9 @@ in Long's research notes.
   A [calculation at 2](research/four-prime-curves/dyadic.md) detects
   two different signs at the same direction. For
   [six primes](research/four-prime-curves/six.md) the two remaining
-  families have four different rows up to scaling.
+  families have four different rows up to scaling. Above a computable
+  bound at least three [outer progressions](research/four-prime-curves/progressions.md)
+  have nonsquare gcds of their three roots.
 - [Rank three](research/rank-three/) gives the proof by width list
   with all dependencies, certificates and verification commands.
 - [One row of arbitrary width](research/one-wide-row/) combines

@@ -118,6 +118,25 @@ their two limiting ends through the variable $t$. The
 exact model normals in (1) and (2) by increasing the bound.
 The issue is approach to these models without equality.
 
+### Further restrictions on the two families
+
+All the following statements hold above effective bounds.
+The [progression argument](progressions.md), including
+[the ends of the intervals](progression-ends.md), forces
+at least three distinct primes outside the center to divide
+the root gcds of different outer progressions to odd orders.
+At least one singleton omits a corner with odd actual gap.
+The [congruences on the normal](arithmetic-outer.md) restrict
+the other singleton if it is full.
+
+The [width argument](arithmetic-widths.md) forces every
+nonfull width to grow, including those of **both** pairs.
+It gives a search up to $X$ with $O_\epsilon(X^\epsilon)$
+candidates for every $\epsilon>0$. The
+[common-power argument](arithmetic-powers.md) excludes each
+fixed prime divisor from the gcd of the oriented differences
+of the two corner columns.
+
 ## 3. Away from the ends
 
 First keep $c$ a fixed positive distance from all permutations
