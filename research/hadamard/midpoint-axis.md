@@ -280,6 +280,9 @@ $$
             \quad\Longrightarrow\quad s_c\ne s_d.              \tag{5}
 $$
 This restriction alone uses no bounded search.
+A [separate finite certificate](split-x.md) further forces
+**opposite endpoint signs at the balanced prime itself**, with
+the same square-axis hypothesis and no restriction on $k$.
 
 For a concrete consequence, suppose $k$ at the balanced prime
 is odd, in particular if $e$ is squarefree. The denominator of
