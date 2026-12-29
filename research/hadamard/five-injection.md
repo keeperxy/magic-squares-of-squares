@@ -103,7 +103,8 @@ an independent verification of the finite step in that argument.
 python3 -B research/hadamard/five_injection.py
 ~~~
 
-[The script](five_injection.py) uses only integer arithmetic and
+[The script](five_injection.py) and the [shared local arithmetic](local_square_classes.py)
+use only integer arithmetic and
 the Python standard library. The field basis is
 $1,\omega,\nu,\omega\nu$ and their multiples by $\mathrm i$, where
 $\omega=(1+\sqrt{29})/2$, $\nu=(1+\sqrt{221})/2$.

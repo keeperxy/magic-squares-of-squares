@@ -91,6 +91,13 @@ and a comparison at the two places above two exclude **every**
 vertex of least denominator five. This is independent of the
 earlier [conditional sign obstruction](mixed-five.md).
 
+**Denominator thirteen at arbitrary support.** A
+[second pair of quartics](thirteen-dyadic.md) rules out this
+denominator as well. Here the elliptic cover uses a Gaussian
+factor over $\mathbf Q(\mathrm i,\sqrt{53})$ and the obstruction
+occurs at a single dyadic place. The finite arithmetic can be
+checked with [Python](thirteen-injection.md) or PARI/GP.
+
 For the last step, [four halving tests](halving-7529.md)
 put the 7529 block in row $+-+-$ with outer gcds 1 at the
 midpoints $1\pm a$. The block in row $++++$ exceeds $10^{880}$.
