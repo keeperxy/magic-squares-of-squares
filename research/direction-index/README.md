@@ -56,6 +56,14 @@ The two mixed pairings give only one new point modulo the marks
 up to sign, as shown in §9.
 These lower bounds hold at every height.
 
+A stronger count on a larger set of curves comes from
+[Christian's vertex ranks](https://github.com/keeperxy/magic-squares-of-squares/blob/e5ca1527492add8939a21201a38fa5c7c235f98f/research/hadamard/vertex-ranks.md).
+Including the four signed curves at each vertex gives forty
+distinct $j$-invariants. At least 36 curves must have rational
+rank at least three, including at least 16 of rank at least four.
+See [an independent descent and an extra rank-four curve](../free-support/vertex-17.md)
+for the role of the denominator-five exception.
+
 The [missing-direction argument](missing.md) gives an additional
 rank jump outside an effective finite range. In the case of three
 distinct Hadamard sign rows, this gives **all eight** curves with
