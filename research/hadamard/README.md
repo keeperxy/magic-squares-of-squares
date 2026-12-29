@@ -160,6 +160,15 @@ representations at **325 and 533**. At **85**, two independent
 representation $(13\pm84\mathrm i)/85$. This rules out all three
 denominators entirely.
 
+**Prime denominators 53 and 73.** At [53](fifty-three.md),
+the same choice of edge signs controls the support at 53 and 73.
+A tangent pairing lowers the dimension bound by two in each
+of the two remaining twists. At [73](seventy-three.md),
+two inert primes identify the exceptional corner even though two
+is a fourth power at the center prime. Both exclusions use the
+[prime-denominator descent](../prime-vertices/) and apply with
+arbitrary center support.
+
 **Denominator 65.** The [two cyclic quartic tests](sixty-five.md)
 and an [additional test of a local half](sixty-five-halves.md)
 leave only $(-63\pm16\mathrm i)/65$ with both 5 and 13 dividing
