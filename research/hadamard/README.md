@@ -122,6 +122,15 @@ both square and nonsquare axes. A denominator in this range requires
 two individually square outer gcds on one axis, a nonsquare product
 on the other, and square central gcds at both edges.
 
+**Square denominators.** When one vertex denominator is square,
+all eight are squares. In that case at least seven are
+[greater than $10^{16}$](square-denominators.md). If both axial
+products are nonsquares, all eight exceed this bound. For exactly
+four distinct prime divisors of $e$, all full, this gives
+$e>10^{35}$ in the three-to-one split. Together with the
+[same-parity calculation](hundred-million.md), this forces
+$e>10^{32}$ across both splits, with arbitrary prime multiplicities.
+
 **Composite denominators.** The [one-sign calculation](composite-cm.md)
 excludes 42 specified vertex representations, beginning with
 $(77\pm36\mathrm i)/85$. It uses a single aligned quartic and
