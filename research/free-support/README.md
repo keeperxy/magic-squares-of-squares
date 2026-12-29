@@ -142,6 +142,11 @@ repository arguments linked in the individual notes.
   argument over $\mathbf Q(\sqrt{2405})$. The two primes 7 and 23
   in its common divisor must occur on the same axis. This leaves
   just two twists in a single quartic test.
+* [Sixteen more prime denominators](../prime-vertices/) are excluded
+  by matching the two quartics at their common primes. For each of
+  the sixteen denominators, the simultaneous norm equations admit
+  only two projective pairs of Pythagorean legs with the even leg
+  second. Both pairs are incompatible with a grid.
 * [An effective bound from one fixed vertex](effective.md)
   controls the center by the denominator of a phase product
   and the weight of disagreement of certain local signs.

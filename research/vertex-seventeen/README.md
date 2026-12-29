@@ -232,10 +232,11 @@ for the extensions by $w$ and by $r$ give the following bounds.
 | $F$ | 10 | $2\cdot8-1-3=12$ | 5 |
 | $K$ | 14 | $2\cdot12-1-5=18$ | |
 
-The bounds are attained by the checked $S$-units. The script
-certifies the integral bases with `nfcertify` and uses `bnfunits`
-only for candidates. For each basis it checks support of both
-the elements and their inverses, and independence in the direct
+The [shared verifier](../prime-vertices/descent.gp) certifies the
+integral bases with `nfcertify` and uses `bnfunits` only to propose
+candidates attaining the bounds. After reducing exponents modulo two,
+it checks every outside valuation for evenness by ideal factorization.
+For each basis it checks independence in the direct
 sum of the local square class groups. These use valuation parity
 and unit classes modulo the $(2v_{\mathfrak p}(2)+1)$-st power
 of the prime ideal, with normalized integral valuations.
