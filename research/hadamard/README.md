@@ -114,6 +114,14 @@ bounds the number of twists for a given assignment of the outer
 primes. With one square axis it often suffices to test a single
 reference curve.
 
+**All primitive grids.** At most [one of the eight vertex
+denominators](variable-keys.md) can be at most $10^8$. The
+[signature classification](variable-denominators.md) that gives this
+bound includes both parities, arbitrary intermediate indices and
+both square and nonsquare axes. A denominator in this range requires
+two individually square outer gcds on one axis, a nonsquare product
+on the other, and square central gcds at both edges.
+
 **Composite denominators.** The [one-sign calculation](composite-cm.md)
 excludes 42 specified vertex representations, beginning with
 $(77\pm36\mathrm i)/85$. It uses a single aligned quartic and
