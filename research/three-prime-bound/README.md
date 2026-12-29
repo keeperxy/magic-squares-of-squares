@@ -23,11 +23,12 @@ exponents of the three primes.
 | Gaussian rows | Minimum widths | Minimum $\Omega(e)$ |
 | --- | --- | ---: |
 | Two strictly intermediate, one full | $1,11,11$ | 23 |
-| Three strictly intermediate | $4,6,6$ | 16 |
+| Three strictly intermediate | $7,10,10$ | 27 |
 
 In both cases the three sign rows are mutually orthogonal and no
 row has a zero. The conclusions in the table are necessary conditions.
-In particular we do not assert that equality can occur.
+Thus the two smaller exponents sum to at least 12 and the three
+sum to at least 23. We do not assert that equality can occur.
 
 Two restrictions of a different kind follow at every height.
 [Both aligned Jacobians](../aligned-curve/blocks.md) must have
@@ -66,7 +67,8 @@ width one.
   gives $\alpha>10$ on both other rows, so each has $k\ge11$.
 * Otherwise [the repeated-direction argument](../repeated-directions/)
   gives orthogonal signs. [The three-row inequalities](../hadamard-intermediate/)
-  give $\alpha_{(1)}>3$ and $\alpha_{(2)}>5$ in increasing order.
+  followed by the [higher-order calculation](../hadamard-intermediate/bands.md)
+  give $\alpha_{(1)}>6$ and $\alpha_{(2)}>9$ in increasing order.
   Since $k\ge\alpha$ on each row this gives the second line of
   the table.
 
@@ -215,15 +217,17 @@ python3 -B research/repeated-directions/verify.py
 python3 -B research/three-near-full/verify.py
 python3 -B research/hadamard-intermediate/check.py
 python3 -B research/hadamard-intermediate/through_five.py
+python3 -B research/hadamard-intermediate/bands.py
 ~~~
 
 For the balanced row expect 8,000 signed branches, each empty or
 isolating only the origin. With a full row, the first strict bound uses
 192 cases. The interval calculation verifies 192 expressions over 24
 representatives and four bands, with 1,612,560 final congruence
-checks for small gap products. In the remaining case the sign proof checks 853
-certificates and the last two calculations check 1,324 and 372
-final boxes respectively. Some verifiers construct short vectors
+checks for small gap products. In the remaining case the sign proof
+checks 853 certificates. The three slope calculations check 1,324,
+372 and 660 regions respectively. The last includes 31,363
+determinant checks. Some verifiers construct short vectors
 at run time, so witness counts can depend on the library version.
 
 The programs check the finite parts. To audit the uniform step,

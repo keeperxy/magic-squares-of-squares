@@ -18,12 +18,14 @@ prime powers.
 
 **Theorem.** In increasing order the slopes satisfy
 $$
-                 \alpha_{(1)}>3,\qquad \alpha_{(2)}>5 .
+                 \alpha_{(1)}>6,\qquad \alpha_{(2)}>9 .
 $$
-Thus **every** intermediate magnitude exceeds two thirds of its
-row width and at least two exceed four fifths. In particular
-the widths cannot be $(k,3,2)$, including $(4,3,2)$, or even
-$(k,5,5)$ for any $k$. The finite proof is in §§1–6.
+Thus **every** intermediate magnitude exceeds five sixths of
+its row width and at least two exceed eight ninths. The sorted
+widths are at least $(7,10,10)$ componentwise. Sections 1–6
+below give the first bounds $\alpha_{(1)}>3,\alpha_{(2)}>5$.
+The [higher-order calculation](bands.md) proves the stated
+bounds using a lower bound for the product of the three gaps.
 
 **Uniform finiteness.** The [uniform argument](uniform.md)
 with its [interpolation lemma](interpolation.md) proposes an
@@ -50,14 +52,14 @@ obstruction on the normalization of a curve.
 **Two consequences.**
 
 * The [positive multiplicative relation](../three-near-full/README.md#6-the-multiplicative-relation)
-  has smallest weight greater than $11/15$ times its largest weight.
+  has smallest weight greater than $31/36$ times its largest weight.
   Indeed, if the largest weight is $d$, the three absolute
-  differences of pair sums are each below $d/3$ and two are
-  below $d/5$. Twice the difference of the extreme weights is
+  differences of pair sums are each below $d/6$ and two are
+  below $d/9$. Twice the difference of the extreme weights is
   the sum of the two largest differences of pair sums.
 * With $E=e^2$ and $D$ as in the
   [slope obstruction](../slope-obstruction/), we have
-  $D>E^{18/25}$. In particular both T-shaped elliptic quotients
+  $D>E^{31/36}$. In particular both T-shaped elliptic quotients
   there need rank at least three, using that separate proposed
   result. Here are the details of the size bound.
 
@@ -67,20 +69,20 @@ At each center prime exactly one integer offset has positive
 valuation, equal to $2un_i$ since the exceptional magnitude is
 nonzero. Thus the common step is a unit at that prime and
 $\log D=2(H-G)$. Let $i$ attain the smallest slope. Integrality
-gives $3g_i\le x_i-L$ and $5g_j\le x_j-L$ for both other groups.
-If $\delta=G-7H/25\ge0$, then $15G\le3H+2x_i-11L$ gives
-$x_i\ge3H/5+11L/2+15\delta/2$. Hence
-$z_i\ge H+19L/2+25\delta/2$, while
-$\sum z_j=2H-G\le43H/25$ gives some other $z_j\le9H/25$.
+gives $6g_i\le x_i-L$ and $9g_j\le x_j-L$ for both other groups.
+If $\delta=G-5H/36\ge0$, then $18G\le2H+x_i-7L$ gives
+$x_i\ge H/2+7L+18\delta$. Hence
+$z_i\ge 11H/12+R$ with $R=13L+33\delta$, while
+$\sum z_j=2H-G\le67H/36$ gives some other $z_j\le17H/36$.
 Now $(z_i-z_j)^2/(z_i+z_j)$ increases in $z_i$ and decreases
 in $z_j$ in this range. Since
 $$
- \frac{(16H/25+19L/2+25\delta/2)^2}{34H/25+19L/2+25\delta/2}
-       > 7H/25+L+\delta
+ \frac{(4H/9+R)^2}{25H/18+R}
+       > 5H/36+R/2 > G+L
 $$
 by expansion, this contradicts the
 [Vieta bound](../three-near-full/README.md#3-keeping-the-gap-contribution-throughout-vieta-iteration).
-Thus $G<7H/25$.
+Thus $G<5H/36$.
 
 ## Repeated signs at more primes
 

@@ -62,8 +62,8 @@ def use(terms):
 
 
 @cache
-def table(i, o, low, high):
-    """All coefficients possibly of weight <= 1, including infinite high."""
+def table(i, o, low, high, gain=1):
+    """All coefficients possibly of weight <= gain, including infinite high."""
     r = o ^ (i + 1)
     params = []
     for j in range(4):
@@ -100,7 +100,7 @@ def table(i, o, low, high):
             if x < 0 and high is None:
                 top = bounds[x]
             else:
-                top = 1 - (2*(high if x < 0 else low)-1)*x
+                top = gain - (2*(high if x < 0 else low)-1)*x
             if x >= 0 and top < b:
                 break
             for y in range(b, top+1):

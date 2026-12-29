@@ -53,10 +53,10 @@ its gcd and call the largest absolute entry its width.
   For example, `p^100 q r` passes the numerical factor count but
   has at most one row of width above one.
 - **For exactly three distinct primes the exponents are at least
-  `(1,11,11)` or `(4,6,6)` in increasing order**, according as one
+  `(1,11,11)` or `(7,10,10)` in increasing order**, according as one
   prime is full or none is. A prime is full if it divides none
-  of the eight noncentral roots. In particular at least 16 prime
-  factors are necessary with multiplicity, or 23 with a full prime.
+  of the eight noncentral roots. At least 23 prime factors are
+  necessary with multiplicity, or 27 if no prime is full.
   The [three-prime proof](research/three-prime-bound/)
   also gives an explicit upper bound of `log(log(e)) < 2^48` with
   natural logarithms. Even for three primes this leaves a search
@@ -139,7 +139,9 @@ in Long's research notes.
   [six primes](research/four-prime-curves/six.md) the two remaining
   families have four different rows up to scaling. Above a computable
   bound at least three [outer progressions](research/four-prime-curves/progressions.md)
-  have nonsquare gcds of their three roots.
+  have nonsquare gcds of their three roots. Taken together with
+  [eight signed forms](research/four-prime-curves/moving-arithmetic-triples.md),
+  the outer gcds require at least ten distinct primes outside `6e`.
 - [Rank three](research/rank-three/) gives the proof by width list
   with all dependencies, certificates and verification commands.
 - [One row of arbitrary width](research/one-wide-row/) combines
@@ -155,9 +157,9 @@ in Long's research notes.
   places both intermediate indices above nine tenths of the row
   width in absolute value.
 - With [three intermediate rows](research/repeated-directions/) the
-  [slope bounds](research/hadamard-intermediate/) place all three
-  magnitudes above two thirds of the width and at least two above
-  four fifths. The [interpolation argument](research/hadamard-intermediate/uniform.md)
+  [slope bounds](research/hadamard-intermediate/bands.md) place all
+  three magnitudes above five sixths of the width and at least two
+  above eight ninths. The [interpolation argument](research/hadamard-intermediate/uniform.md)
   handles simultaneous approach to the full widths.
 - [Three corner exceptions](research/intermediate-roots/) exclude
   `e = p^k q^l r` at all exponents if each of the three primes

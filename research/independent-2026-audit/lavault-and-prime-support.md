@@ -36,7 +36,7 @@ no Lean verification of our classification or proofs.
 | [One wide row](../one-wide-row/) | Excludes `p^k q r` for every `k`. Rank three requires two distinct normalized directions with intermediate entries | Two or more such directions |
 | [Variable widths](../variable-width/) | For three distinct prime divisors the two smallest exponents sum to at least five. The proof covers intervals of exponent ratios | General pairs of unrestricted exponents |
 | [Two wide rows and a full row](../two-wide-full/) | Both intermediate magnitudes are at least three quarters of the corresponding width | Simultaneously approaching the two full rows |
-| [Three-prime bound](../three-prime-bound/) | Effective finiteness for exactly three prime divisors. The exponent lists start at `(1,11,11)` or `(4,6,6)`, depending on the rows | Whether any such primitive solution exists, and a general effective bound |
+| [Three-prime bound](../three-prime-bound/) | Effective finiteness for exactly three prime divisors. The exponent lists start at `(1,11,11)` or `(7,10,10)`, depending on the rows | Whether any such primitive solution exists, and a general effective bound |
 | [Up to five primes in rank three](../four-prime-curves/) | Effective finiteness for rank three with arbitrary exponents on at most five center primes | Rank four and larger supports |
 | [Six primes in rank three](../four-prime-curves/six.md) | Effective bounds on fixed curves and a search with $\exp(O((\log X)^{1-\epsilon}))$ candidates up to center root $X$ for some effective $\epsilon>0$ | A uniform bound across two families of varying relations |
 | [Signed boundary](../global-gaussian/) and [half-angle calculation](../split-edge/) | Among four primes of a squarefree center root at least three are full. If exactly three are full their sign products agree | Three or four full primes |
@@ -210,9 +210,10 @@ force three orthogonal sign rows. With one full row the
 [joint interval bound](../two-intermediate-full/intervals.md)
 excludes $(k,j,1)$ for every $j\le10$.
 With three intermediate rows the
-[simultaneous inequalities](../hadamard-intermediate/) exclude
-$(k,3,2)$ and $(3,3,3)$. In particular the two smaller exponents
-sum to at least ten. The lower bound of sixteen on total multiplicity
+[higher-order bounds](../hadamard-intermediate/bands.md) require
+widths at least $(7,10,10)$ after sorting. In particular across
+the two cases the two smaller exponents sum to at least twelve.
+The lower bound of 23 on total multiplicity
 uses the **three-prime** assumption. The bound of nine above
 applies more generally in rank three.
 
