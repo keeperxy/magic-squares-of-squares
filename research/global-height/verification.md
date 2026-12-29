@@ -69,7 +69,10 @@ Lavault supplies [`regularFamily_pp`][rf] and [`elimination_pp`][elim].
 [GlobalBound.lean](GlobalBound.lean) applies the preceding theorem to
 them. The following is the direct route. It needs the **large** upstream
 kernel computations. [Lavault's build notes][build] report up to
-73.6 GiB of RAM even with one worker.
+73.6 GiB of RAM even with one worker. On a smaller machine, follow
+the [coefficient-by-coefficient replay](low-memory/README.md)
+instead of this command block. Both routes use the same height
+proof up to and including `GridBound.lean`.
 
 ```bash
 lake build MSS.Tracks.ConditionalFiniteness

@@ -135,6 +135,11 @@ geometric properties proved for Carlson's family by
 [Lavault's development][pinned]. This check alone does not replay
 the proofs of those properties.
 
+For the [smaller replay](low-memory/), Lean has checked the
+individual coefficient arguments through `AllSlices` and `AtInfinity`,
+and the twelve resultant intervals. The final assembly in
+`GlobalSlices.lean` remains to be checked.
+
 A [second argument](surface.md) uses the public effective
 Bombieri–Lang and plane Mordell statements. It gives the weaker
 $A(8,10)$ bound. Its exceptional-curve argument is written
