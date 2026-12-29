@@ -33,7 +33,10 @@ Thus at least four of the eight vertices meet these conditions.
 If $L$ is square, all eight do. The forty curves have **forty
 different $j$-invariants**. In particular **at least 36 have
 rank at least three, and at least 16 have rank at least four**.
-A vertex with $n=5$ increases these bounds to 38 and 28.
+The count below treats the potential exception $n=5$ separately.
+An independent [dyadic argument](five-dyadic.md) excludes that
+denominator entirely. Together the results require **all 32 signed
+curves** to have rank at least three.
 
 The [classification of one dependence](vertex-17.md) uses finite
 checks. Omitting that step gives 32 and 12 by hand, or 36 and 16
@@ -298,5 +301,6 @@ The [real quadratic twist test](vertex-twists.md) applies to other
 common denominator and numerator square classes as well. If the
 squarefree part of $L$ is a prime $7\bmod8$ and every prime of
 $d_0$ is $5\bmod8$, the [prime twist theorem](prime-twists.md)
-gives $r\ge7$. This also covers $d_0=1$, giving at least 39 and
-28 curves in that case.
+gives $r\ge7$. The [denominator-five exclusion](five-dyadic.md) gives
+$b=0$, so these hypotheses force at least 39 and 28 curves,
+including when $d_0=1$.

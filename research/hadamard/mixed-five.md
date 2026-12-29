@@ -2,6 +2,10 @@
 
 **2026-12-29. Proposed computer-assisted proof, AI-generated and unrefereed.**
 
+The later [dyadic proof](five-dyadic.md) excludes both cases.
+This separate argument records what follows from the axial signs
+and a finite disk calculation.
+
 Use the [signed phases](common-parts.md) of a primitive magic square
 of nine distinct positive squares. Suppose a vertex
 $U_s=\prod Z_j^{s_j}$ has least denominator five. We allow
@@ -29,8 +33,8 @@ The sign condition and integer disk calculation adapt
 [Schwarz's seven-root recovery](https://github.com/uwe-schwarz/magic-squares-of-squares/blob/c40c06a354ec523fa3d9d211f06b649e4ac48635/research/hadamard/axial-recovery.md)
 to a nonfull prime in the middle slot. No sign at five is
 prescribed. The case $s_c=s_d$ is outside this theorem.
-A [real quadratic descent](five-classes.md) gives further
-necessary conditions for both cases.
+The [real quadratic descent](five-classes.md) for the later
+proof covers both cases.
 
 ## 1. The row at five
 
