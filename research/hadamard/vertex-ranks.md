@@ -31,13 +31,13 @@ following ranks over $\mathbb Q$ are necessary.
 
 Thus at least four of the eight vertices meet these conditions.
 If $L$ is square, all eight do. The forty curves have **forty
-different $j$-invariants**. In particular **at least 35 have
+different $j$-invariants**. In particular **at least 36 have
 rank at least three, and at least 16 have rank at least four**.
-The first bound increases to 36 unless a vertex has $n=5$.
-This includes all full centers, where $d_0=1$.
+A vertex with $n=5$ increases these bounds to 38 and 28.
 
-The [classification of one dependence](vertex-17.md) uses finite
-checks. Omitting that step gives 32 and 12 by hand, or 36 and 16
+The [classification of one dependence](vertex-17.md) and the
+[denominator-five argument](vertex-five.md) use finite checks.
+Omitting those steps gives 32 and 12 by hand, or 36 and 16
 by hand when $d_0=1$.
 These necessary conditions leave the existence problem open.
 
@@ -289,5 +289,10 @@ $$
       4r\quad\text{of rank at least four}.
 $$
 For $d_0=1$ the same conclusion with $b=0$ follows directly
-from the square-denominator case in §4. Since $r\ge4$, this
-proves the counts in §1.
+from the square-denominator case in §4. When $b=0$, $r\ge4$
+suffices. When $b=1$, the [circle lemma](vertex-five.md) forces
+$r=7$ because $d_0=5$ and $L=7$. The counts are then at least
+38 and 28, proving §1 also in this case.
+
+The [real quadratic twist test](vertex-twists.md) applies to other
+common denominator and numerator square classes as well.
