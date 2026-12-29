@@ -235,8 +235,11 @@ in Long's research notes.
   isolates one exceptional triple, $(5,3,4)$. Two descents using
   [different projections](research/vertex-five/) rule out denominator
   five for every signed product of the four Gaussian phases, so the
-  exception cannot occur. These tests apply independently of the
-  number of center primes.
+  exception cannot occur. A [real quadratic descent](research/vertex-seventeen/)
+  excludes denominator 17. Christian also proposes exclusions for
+  [13](https://github.com/keeperxy/magic-squares-of-squares/blob/6f63c1277e3b3cdf9917f9c01e614dafd30f2851/research/hadamard/thirteen-dyadic.md)
+  and [29](https://github.com/keeperxy/magic-squares-of-squares/blob/ad71f71909f6268cb274cec9b45c3787aefcbe88/research/hadamard/twenty-nine.md).
+  These tests apply independently of the number of center primes.
 - [Boundary heights with arbitrary prime support](research/free-support/)
   restrict the distribution of Gaussian indices when the gcds of
   the roots on two opposite outer lines of the coefficient array

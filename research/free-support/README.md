@@ -138,6 +138,10 @@ repository arguments linked in the individual notes.
   exception in [Christian's rank argument](https://github.com/keeperxy/magic-squares-of-squares/blob/e5ca1527492add8939a21201a38fa5c7c235f98f/research/hadamard/vertex-ranks.md)
   by comparing four embeddings at 41. The [two descents at denominator
   five](../vertex-five/) show that this triple cannot occur in a grid.
+* [Denominator 17](../vertex-seventeen/) is excluded by a separate
+  argument over $\mathbf Q(\sqrt{2405})$. The two primes 7 and 23
+  in its common divisor must occur on the same axis. This leaves
+  just two twists in a single quartic test.
 * [An effective bound from one fixed vertex](effective.md)
   controls the center by the denominator of a phase product
   and the weight of disagreement of certain local signs.
