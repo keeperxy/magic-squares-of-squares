@@ -23,15 +23,14 @@ and $d_3(K_i)=d_3(L)$. For the proof, a signed refinement and a
 general restriction modulo 3, see [the common divisor theorem](common-parts.md).
 In particular $e\equiv1\bmod3$.
 
-**Four prime divisors.** At least one outer progression gcd has
-a prime to odd order. In particular $L>1$. More precisely, if the
-product of the two outer gcds for step $b$ is a square, the product
-of the two blocks with $s_c=s_d$ exceeds **10000 times** the product
-of the other two. Exchanging the axes inverts this ratio. With a
-square product on at least one axis the number of grids up to
-$e\le M$ is at most $M^{3/13+o(1)}$. See
-[the axial argument and its certificate](axial-gap.md) for precise
-hypotheses, the stronger count and extensions to composite blocks.
+**Four prime divisors.** The [integer obstruction](../axial-integers/)
+of 2026-12-29 forces **both products of opposite outer gcds to
+be nonsquares**. This applies at every height and allows arbitrary
+exponents. At least one prime on each axis occurs to odd order in
+an outer gcd. More generally, if either product is square, one of
+the corresponding matching blocks must have primes carrying
+opposite axial signs. See the [earlier gap argument](axial-gap.md)
+for a separate calculation with a square product.
 
 **Small individual blocks.** At most **one** block can be below
 10000. It must be one of

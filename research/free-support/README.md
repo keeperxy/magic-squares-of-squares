@@ -36,8 +36,10 @@ such primitive grids. This follows from the
 [Long's parity obstruction][Long] and the two cases below.
 The rank theorem forces four independent directions, and the
 parity obstruction leaves the four-to-zero and three-to-one
-splits. Each direction then has just one prime. The algorithm
-has no demonstrated practical running time.
+splits. Each direction then has just one prime. In the first split
+the [integer obstruction](../axial-integers/) actually excludes every
+such grid. For the other split the algorithm has no demonstrated
+practical running time.
 
 **Arbitrary support.** The [weighted theorem](weighted.md)
 gives an effective lower bound $(\log e)/30000-C$ on weight

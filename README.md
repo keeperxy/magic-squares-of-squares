@@ -98,6 +98,12 @@ its gcd and call the largest absolute entry its width.
   [half-angle calculation](research/split-edge/) give these
   restrictions even for arbitrary prime powers if all rows have
   width one. The four-prime case is still open.
+- **With four full primes of the same parity, both axes need
+  nonsquare products.** Rearrange the entries in coefficient
+  order $e^2(1+ia+jb)$. For each of its four outer lines take the
+  gcd of the three integer roots. The [integer obstruction](research/axial-integers/)
+  shows that neither pair of opposite gcds can have square product.
+  The proof works for arbitrary exponents.
 - **The case `e = p^2 q r` has a separate proof.** The original filter
   left 16 of 134 classes. The [Laurent certificates](research/laurent-certificates/)
   treat all 1,072 signed systems before size filters. This calculation

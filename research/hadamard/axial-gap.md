@@ -4,6 +4,10 @@
 The explicit constant uses a finite local certificate. The other
 bounds are independent of this computation.
 
+Under the hypotheses below the [integer obstruction](../axial-integers/)
+now excludes a square product on either axis. We retain the
+independent argument here, in particular the identities of §1.
+
 Assume the [Hadamard hypotheses](README.md) with **one prime power
 in each direction**. In the coefficient array $1+ma+nb$, write
 $L_b$ for the product of the two integer root gcds on the outer lines

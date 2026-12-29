@@ -30,6 +30,11 @@ This applies in particular to four full center primes in the four
 Hadamard directions with either axial product square. The proof
 does not determine the set or give a practical search cutoff.
 
+Under exactly these hypotheses, the [integer obstruction](../axial-integers/)
+now excludes every grid by combining the local expansion at three
+with congruences at two and a real estimate. The curve argument
+below also supplies ingredients for the [weighted theorem](weighted.md).
+
 For each $\delta$ independently, choose the sign on
 $p_\delta=h_\delta$ to make its selected leading ratio **minus**
 one. This is possible since exactly one matching direction per
