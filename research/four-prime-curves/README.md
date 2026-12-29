@@ -35,8 +35,16 @@ for some effective $\epsilon>0$. At least three of the four outer progressions
 must have [nonsquare root gcds](progressions.md) above a computable
 bound. The [eight signed forms](moving-arithmetic-triples.md)
 together with these gcds require at least ten distinct primes
-outside $6e$. A common upper bound for $e$ across the two
-families remains open.
+outside $6e$.
+
+For either repeated row of width $b$ and **each** prime $p$ on
+that row, [two more characters](simultaneous.md) give
+$\log e\le C b^A p$ with effective absolute $C,A$. Hence
+a prime smaller than $(\log e)^{1-\delta}$ for fixed $\delta>0$
+forces that width to grow at least as a positive power of $\log e$.
+A [determinant of the same characters](simultaneous-powers.md)
+also forces large common powers when the width is small. A common
+upper bound for $e$ across the two families remains open.
 
 **Without a prime count**, the [fixed-curve argument](fixed.md)
 shows that a given proper curve can carry rank-three grids of
