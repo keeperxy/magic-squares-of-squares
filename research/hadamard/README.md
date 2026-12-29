@@ -34,13 +34,9 @@ $e\le M$ is at most $M^{3/13+o(1)}$. See
 hypotheses, the stronger count and extensions to composite blocks.
 
 **Small individual blocks.** At most **one** block can be below
-10000. It forces $L=|K_i|$ and must be one of
-~~~
-5809   6649   7529   8473
-~~~
-If $e$ has exactly four prime divisors, the only possible prime
-power $p^k\parallel e$ below 10000 is **7529**. It is prime.
-No completion is known for any of the four blocks.
+10000. It forces $L=|K_i|$ and its norm must be **7529**.
+This holds even with multiple primes per direction. No completion
+is known for 7529.
 
 These restrictions build on the [previous nineteen blocks](../four-prime-endpoints/quartic.md#1-consequences-for-four-full-directions).
 The local calculation in §3 forces nineteen distinct values of $L$.
@@ -49,6 +45,8 @@ exclude nine blocks using elliptic curves with a rank-two subgroup.
 The [Gaussian descent for 1217](block-1217.md) and
 [seven signed curves for four more primes](signed-blocks.md)
 exclude 1217, 2113, 2593, 3089 and 4993 without an axis assumption.
+The [composite block tests](composite-blocks.md) exclude
+5809, 6649 and 8473 under the same hypotheses.
 The [outer gcd and slope calculation](residual-slopes.md)
 gives the intermediate finite sets, including the remaining slopes
 for 7529.

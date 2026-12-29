@@ -31,8 +31,9 @@ least 1217 by these calculations. The
 [common divisor argument](../hadamard/), the
 [Gaussian descent at 1217](../hadamard/block-1217.md) and
 [seven more signed curves](../hadamard/signed-blocks.md)
-leave only 7529 from the fourteen prime powers. At most
-one block is below 10000. With two nonsquare axis products
+leave only 7529 from the fourteen prime powers. The
+[composite block tests](../hadamard/composite-blocks.md)
+finish the composite list. At most one block is below 10000. With two nonsquare axis products
 [every block is at least 10000](../hadamard/outer-classes.md).
 
 There are two elliptic calculations. The first, proved below,
