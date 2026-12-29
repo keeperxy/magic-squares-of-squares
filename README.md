@@ -106,8 +106,8 @@ its gcd and call the largest absolute entry its width.
   The [product of their squarefree parts](research/hadamard/twist-pairs.md)
   is at least 59,335,489. Combining the obstruction with
   [Christian's character sieve](research/axial-integers/#corollary-for-four-prime-divisors)
-  gives $p^k>10^6$ for each whole prime power $p^k\parallel e$,
-  hence $e>10^{24}$ in this case.
+  gives $p^k>10^7$ for each whole prime power $p^k\parallel e$,
+  hence $e>10^{28}$ in this case.
 - **The case `e = p^2 q r` has a separate proof.** The original filter
   left 16 of 134 classes. The [Laurent certificates](research/laurent-certificates/)
   treat all 1,072 signed systems before size filters. This calculation

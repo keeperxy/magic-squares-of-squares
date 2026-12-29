@@ -59,18 +59,31 @@ two roots and the common parity assumption.
 If $e$ has exactly four distinct prime divisors, all full with the
 same parity, then
 $$
-             p^k\parallel e\quad\Longrightarrow\quad p^k>10^6,\qquad e>10^{24}.
+             p^k\parallel e\quad\Longrightarrow\quad p^k>10^7,\qquad e>10^{28}.
 $$
 Here and in the two consequences above, four occupied directions
 follow from the [rank restriction for full rows](../endpoints/).
 Each direction therefore contains a single prime power. The theorem
 forces both opposite products to be nonsquares.
 [Christian (keeperxy)](https://github.com/keeperxy) then excludes
-all blocks up to one million in the proposed
-[four-character proof](https://github.com/keeperxy/magic-squares-of-squares/blob/f691e97b9acce3cfa2eb7e2396fe50483c2d5d9f/research/hadamard/million.md).
+all blocks up to ten million in the proposed
+[character and halving proof](https://github.com/keeperxy/magic-squares-of-squares/blob/7adf46a4edfd54beecdfc3c418983cd9344e09ce/research/hadamard/ten-million.md).
 The exponent can be larger than one, so this gives no such lower
 bound on the base prime.
 
+The [independent calculation](https://github.com/uwe-schwarz/magic-squares-of-squares/issues/2#issuecomment-8197912379)
+recovered 179,286 parameters. Testing the auxiliary primes
+through 601 leaves 3,888 assignments on 979 parameters. The primes
+assigned to the outer gcds leave 132 assignments on 36 parameters.
+Two more fail at 617. The remaining 130 assignments have a total
+of 4,192 candidate Gaussian square classes for one rational half.
+Each class fails at some witness prime, even after skipping the
+16 applications in which the auxiliary prime can divide the center.
+For the norm 4,122,977 a [shorter check](https://github.com/uwe-schwarz/magic-squares-of-squares/issues/2#issuecomment-8197642774)
+uses just 29, 293 and 881 at the halving stage.
+
+There is also a separate [proof through one million](https://github.com/keeperxy/magic-squares-of-squares/blob/f691e97b9acce3cfa2eb7e2396fe50483c2d5d9f/research/hadamard/million.md)
+with a different last step.
 A separate calculation reproduced the sieve counts. Of 17,870
 oriented parameters, 101 admit 396 assignments at the auxiliary
 primes. Testing the primes assigned to individual lines leaves
@@ -84,7 +97,7 @@ below 10000 remains a separate check.
 
 With multiple primes per direction the character proof applies to
 **whole blocks** if both products are nonsquares. Thus a block of
-size at most $10^6$ requires a square axial product and a split of
+size at most $10^7$ requires a square axial product and a split of
 the signs in one of its matching blocks.
 
 ## 2. Coordinates and certificate
