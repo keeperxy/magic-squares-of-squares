@@ -280,6 +280,9 @@ $$
             \quad\Longrightarrow\quad s_c\ne s_d.              \tag{5}
 $$
 This restriction alone uses no bounded search.
+The [subsequent certificates](split-y-last.md) exclude the square
+product altogether in this four-prime configuration. In particular
+the denominator bound below for odd $k$ now holds for every $s$.
 A [separate finite certificate](split-x.md) further forces
 **opposite endpoint signs at the balanced prime itself**, with
 the same square-axis hypothesis and no restriction on $k$.

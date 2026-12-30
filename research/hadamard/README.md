@@ -28,18 +28,20 @@ The omitted slot can be nonfull or absent altogether.
 zero at one prime and the endpoints are full throughout, a
 [square axis at this midpoint](midpoint-axis.md) still requires
 both nonmatching projected blocks of full primes, provided each
-matching block has at most one prime. Thus for three full primes
-and one balanced prime omitting $a$, a square axis there requires
-opposite edge signs in the missing full direction.
-[Equal edge signs at the balanced prime](split-x.md) are then
-impossible as well, even with arbitrary exponents.
-For opposite signs orient the exceptional row positively at $c$
-and take $Y_1=1$. The matching exponents
-[$(1,-3)$ are excluded](split-y-13.md), leaving only $(3,-1)$
-with [a prescribed relative sign](split-y-31.md).
-[Removing a pole of order three](axial-poles.md) then bounds
-all three remaining block products in terms of the balanced prime
-power. In the all-full case this improves the exponent 104
+matching block has at most one prime. For three full primes in distinct
+directions of the same parity and one balanced prime omitting $a$, the
+[product on this axis cannot be square](split-y-last.md), with
+no restriction on the exponents. The proof excludes successively
+[equal edge signs](split-x.md), [opposite signs with exponents
+$(1,-3)$](split-y-13.md), and the [first](split-y-31.md) and
+[last](split-y-last.md) relative signs for $(3,-1)$.
+For odd balanced exponent the missing vertex denominator must
+therefore exceed $10^8$.
+
+**Axial bounds.** [Removing a pole of order three](axial-poles.md)
+bounds the other three block products in terms of the distinguished
+one under the indicated square hypothesis. In the all-full case
+this improves the exponent 104
 of the explicit axial bound to 28. With a fourth integral function,
 [a short certificate gives 11 and a longer one gives 7](axial-full.md).
 

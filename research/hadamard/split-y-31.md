@@ -9,7 +9,8 @@ that theorem the sign at $b$ is $-\epsilon$. Take the same rational
 root $h$ with $T=h/Z_a$ reducing to one at the pole of $\rho$.
 
 **Theorem.** At the zero of $\lambda$ we must have $T\equiv-1$.
-The case with this negative relative sign remains open.
+The [last certificate](split-y-last.md) excludes this negative
+relative sign separately.
 
 ## 1. Local signs
 
