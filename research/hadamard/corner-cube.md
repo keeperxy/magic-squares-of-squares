@@ -277,3 +277,8 @@ this block agree.
 The [repeated matching block argument](other-axis.md) excludes
 the latter possibility as well. This leaves only the $m=3$
 case in the list above.
+
+For $m=3$ with opposite missing edge signs the exceptional
+prime [fills the missing matching direction](matching-three.md).
+That proof excludes a square $L_b$ in this last case, completing
+the even-exponent bounds above.

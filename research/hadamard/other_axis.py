@@ -96,6 +96,8 @@ def remaining(sign, bound):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O.")
     data = json.loads(Path(__file__).with_suffix(".json").read_text())
     for sign, target in [(1, 374), (-1, 11451764)]:
         coeff = {}
