@@ -24,6 +24,27 @@ axis is square and the two matching projected blocks have coherent
 signs, both other projected blocks must exceed $10^9$.
 The omitted slot can be nonfull or absent altogether.
 
+**One deficient midpoint.** If the slot $a$ instead has index
+zero at one prime and the endpoints are full throughout, a
+[square axis at this midpoint](midpoint-axis.md) still requires
+both nonmatching projected blocks of full primes, provided each
+matching block has at most one prime. For three full primes in distinct
+directions of the same parity and one balanced prime omitting $a$, the
+[product on this axis cannot be square](split-y-last.md), with
+no restriction on the exponents. The proof excludes successively
+[equal edge signs](split-x.md), [opposite signs with exponents
+$(1,-3)$](split-y-13.md), and the [first](split-y-31.md) and
+[last](split-y-last.md) relative signs for $(3,-1)$.
+For odd balanced exponent the missing vertex denominator must
+therefore exceed $10^8$.
+
+**Axial bounds.** [Removing a pole of order three](axial-poles.md)
+bounds the other three block products in terms of the distinguished
+one under the indicated square hypothesis. In the all-full case
+this improves the exponent 104
+of the explicit axial bound to 28. With a fourth integral function,
+[a short certificate gives 11 and a longer one gives 7](axial-full.md).
+
 **All heights.** Form one Gaussian integer $\alpha_i$ of norm $B_i$
 from each block, with the orientations specified below. Define
 $$
@@ -113,6 +134,82 @@ quadratic and fourth-power tests shared by all vertices. A
 bounds the number of twists for a given assignment of the outer
 primes. With one square axis it often suffices to test a single
 reference curve.
+
+The [joint matrix](joint-aligned.md) combines the edge and axis
+conditions, including [parity tests on the supports](support-parity.md).
+An [affine version](affine-aligned.md) tests nontrivial norm classes.
+For 1,327 of the 1,593 normalized triples through $n=10^4$, the
+[rank test with a fixed axis](cube-rank.md) forces rank at least two
+on both signs over the indicated quadratic and quartic fields.
+This uses a third reference parameter for the cube signatures.
+
+**All primitive grids.** At most [one of the eight vertex
+denominators](variable-keys.md) can be at most $10^8$. The
+[signature classification](variable-denominators.md) that gives this
+bound includes both parities, arbitrary intermediate indices and
+both square and nonsquare axes. A denominator in this range requires
+two individually square outer gcds on one axis, a nonsquare product
+on the other, and square central gcds at both edges.
+
+**Cube relations.** If [one vertex is the cube of another](cube-relations.md),
+exactly three signs must change and the center root must be the
+square of the smaller denominator. All [six possible primitive
+rows](cube-relations.md#2-all-six-rows-are-necessary) must occur,
+all of width two. The smaller denominator
+[exceeds $10^{28}$](cube-height.md) and even $10^{30}$ if
+the unchanged slot is an edge. The exclusion of
+one sign change uses two independent descents with the doubled
+coefficient on [an edge](edge-1112.md) or [a corner](corner-1112.md).
+Both exclude the corresponding relation at every height.
+In the remaining case the [six row products](cube-balance.md)
+are all between $N^{1/7}/7$ and $4N^{1/5}$, where $N$ is the
+smaller denominator. Their base-two logarithms differ from
+$(\log_2 N)/6$ by at most $18\sqrt{\log_2 N}$.
+
+**Square denominators.** When one vertex denominator is square,
+all eight are squares. In that case at least seven are
+[greater than $10^{16}$](square-denominators.md). If both axial
+products are nonsquares, all eight exceed this bound. For exactly
+four distinct prime divisors of $e$, all full, this gives
+$e>10^{35}$ in the three-to-one split. Together with the
+[same-parity calculation](hundred-million.md), this forces
+$e>10^{32}$ across both splits, with arbitrary prime multiplicities.
+
+**Composite denominators.** The [one-sign calculation](composite-cm.md)
+excludes 42 specified vertex representations, beginning with
+$(77\pm36\mathrm i)/85$. It uses a single aligned quartic and
+allows all center primes and all intermediate indices. The
+[paired calculation](paired-composite.md) also excludes the other
+representations at **325 and 533**. At **85**, two independent
+[tests of local halves](eighty-five.md) exclude the remaining
+representation $(13\pm84\mathrm i)/85$. This rules out all three
+denominators entirely.
+
+**Prime denominators 53 and 73.** At [53](fifty-three.md),
+the same choice of edge signs controls the support at 53 and 73.
+A tangent pairing lowers the dimension bound by two in each
+of the two remaining twists. At [73](seventy-three.md),
+two inert primes identify the exceptional corner even though two
+is a fourth power at the center prime. Both exclusions use the
+[prime-denominator descent](../prime-vertices/) and apply with
+arbitrary center support.
+
+**Prime denominator 89.** A [rational tangent calculation](eighty-nine-rational.md)
+recovers the doubling coset. The [pairing with a class from the base field](pure-isogeny.md)
+then needs only two conics over the cyclic quartic, even when the
+first class lies in a quadratic extension. This gives
+[rank at most one for both twists](eighty-nine.md) and excludes 89
+at every height.
+
+**Denominator 65.** The [two cyclic quartic tests](sixty-five.md)
+and an [additional test of a local half](sixty-five-halves.md)
+leave only $(-63\pm16\mathrm i)/65$ with both 5 and 13 dividing
+the edge denominator. The [omitted place lemma](relaxed-halves.md)
+permits a comparison class which fails the local condition at
+the dyadic place. A [further descent](sixty-five-residual.md)
+forces a global point of class 221 locally divisible by four.
+A [single pairing on the dual curve](sixty-five-dual.md) excludes
+both of its possible lifts, ruling out denominator **65** entirely.
 
 **Denominator five at arbitrary support.** The
 [two simultaneous quartics](five-dyadic.md) have exactly four

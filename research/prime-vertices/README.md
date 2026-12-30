@@ -17,6 +17,10 @@ adds **13, 61 and 1409** with the same reduction and a different
 rank bound. This concerns the denominator of the **whole product**.
 Any of these primes can still occur in the support allowed for the center.
 
+A [separate certificate](fourth.md) excludes **seven more primes**
+where two is a fourth power. The outer gcds then locate the
+exceptional slot and impose a common support condition.
+
 The method extends the [real quadratic descent at 17](../vertex-seventeen/).
 It builds on Christian's [single-quartic argument at 29][twentynine]
 and [dyadic argument at 13][thirteen]. At 29 the other sign of the

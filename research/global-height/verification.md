@@ -22,7 +22,7 @@ bash reproduce.sh --verify-hashes-only
 cd paper/finiteness_unconditional/stage2_pkg
 lake exe cache get
 export LEAN_NUM_THREADS=1
-lake build MSS.Spec MSS.Tracks.Finiteness.Jalon4 \
+lake build MSS.Spec MSS.Tracks.Finiteness.Jalon4 Lib.Pluricanonical.Curve \
   MSS.Tracks.Finiteness.CarlsonChart MSS.Tracks.Finiteness.Regularity9Proj \
   New.GeneralType.BigPairs.Main UnconditionalFiniteness.BridgeMordell
 ```
@@ -98,6 +98,19 @@ centers, the checks at infinity and all twelve resultant intervals.
 The first interval used the original `CarlsonResRun00`. The replay
 script also offers smaller pieces for that interval. We did not run
 a separate build of the direct `GlobalBound.lean` route above.
+
+A second replay completed on 2026-12-30 on one x86-64 Linux host.
+It used a fresh checkout at the same pin and Lean 4.36.0, with
+[partition.py](low-memory/partition.py) applied to both form tables
+and **all twelve** resultant intervals, including `CarlsonResRun00`.
+The build resumed from its own outputs and compiled independent
+modules in parallel. This run reached both `GlobalSlices` and
+[FiniteSearch](low-memory/FiniteSearch.lean). A fresh import of
+`FiniteSearch` confirmed the types and reported exactly
+`[propext, Classical.choice, Quot.sound]` for `rational_bound`,
+`primitive_bound`, `root_bound`, `integer_criterion` and
+`rational_criterion` in `MagicHeight.Slices`. The finite search
+itself was not evaluated.
 
 To inspect the exported statements after the smaller replay, run
 
