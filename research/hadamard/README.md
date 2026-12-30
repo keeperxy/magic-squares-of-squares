@@ -133,6 +133,14 @@ bounds the number of twists for a given assignment of the outer
 primes. With one square axis it often suffices to test a single
 reference curve.
 
+The [joint matrix](joint-aligned.md) combines the edge and axis
+conditions, including [parity tests on the supports](support-parity.md).
+An [affine version](affine-aligned.md) tests nontrivial norm classes.
+For 1,327 of the 1,593 normalized triples through $n=10^4$, the
+[rank test with a fixed axis](cube-rank.md) forces rank at least two
+on both signs over the indicated quadratic and quartic fields.
+This uses a third reference parameter for the cube signatures.
+
 **All primitive grids.** At most [one of the eight vertex
 denominators](variable-keys.md) can be at most $10^8$. The
 [signature classification](variable-denominators.md) that gives this
