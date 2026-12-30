@@ -33,6 +33,9 @@ and one balanced prime omitting $a$, a square axis there requires
 opposite edge signs in the missing full direction.
 [Equal edge signs at the balanced prime](split-x.md) are then
 impossible as well, even with arbitrary exponents.
+For opposite signs orient the exceptional row positively at $c$
+and take $Y_1=1$. The matching exponents
+[$(1,-3)$ are excluded](split-y-13.md), leaving only $(3,-1)$.
 [Removing a pole of order three](axial-poles.md) then bounds
 all three remaining block products in terms of the balanced prime
 power. In the all-full case this also improves the exponent 104
