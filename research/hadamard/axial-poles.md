@@ -13,6 +13,8 @@ $10^{124}$. The improvement uses the other square root of the quartic.
 Its leading term at the pole has degree three. A linear multiplier
 suffices to remove the pole. The same calculation gives three
 bounds for a [square axis through a deficient corner](midpoint-axis.md).
+For the all-full case a [fourth integral function](axial-full.md)
+sharpens the first bound to $A^2<2^{18}p^7$.
 
 ## 1. Both configurations
 

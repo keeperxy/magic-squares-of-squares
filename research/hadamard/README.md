@@ -38,8 +38,9 @@ and take $Y_1=1$. The matching exponents
 [$(1,-3)$ are excluded](split-y-13.md), leaving only $(3,-1)$.
 [Removing a pole of order three](axial-poles.md) then bounds
 all three remaining block products in terms of the balanced prime
-power. In the all-full case this also improves the exponent 104
-of the explicit axial bound to 28.
+power. In the all-full case this improves the exponent 104
+of the explicit axial bound to 28. With a fourth integral function,
+[a short certificate gives 11 and a longer one gives 7](axial-full.md).
 
 **All heights.** Form one Gaussian integer $\alpha_i$ of norm $B_i$
 from each block, with the orientations specified below. Define
