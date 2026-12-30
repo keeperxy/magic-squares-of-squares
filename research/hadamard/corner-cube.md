@@ -193,3 +193,83 @@ failure of (1), the two products are nonsquares regardless of
 the signs. This gives the bound of §5 for $m=1$. For $m=3$ we
 get $M^3>10^{16}$ and $e>7\cdot10^{39}$ by the same square
 denominator theorem and $e>2^{-27}M^9$.
+
+## 7. A second use of the equal-sign certificate
+
+Take $b$ omitted, $m=1$ and the single agreeing index $z$ an
+**edge**. For four distinct center primes, $L_b$ is nonsquare
+for either pair of edge signs and **every exponent**. By §5
+only opposite edge signs of the missing direction need attention.
+Its restriction to $a,c,d$ then has opposite edge signs, and the
+balanced row has equal edge signs since exactly one of the two
+signs was reversed relative to that restriction after orientation.
+
+Suppose $L_b$ is square. Use the
+[projection onto $a,c,d$](axial-recovery.md#1-statement),
+interchanging $c,d$ and negating $b$ as necessary to put the
+missing direction at $Y_1$. Let the full block at $Y_2$ have norm
+$N>1$ and phase $\rho=\gamma/\bar\gamma$. Let $\beta_1,\beta_2$
+be the two full phases at $X_1,X_2$ before including $M$. The
+exceptional row projects to a nonmatching block. Orient its phase
+$\lambda$ positively at $a$ and put $\delta=\pm1$ for its common
+edge sign. With full parity $\epsilon$ we have
+$$
+ Z_a=\beta_1\beta_2\rho\lambda,\quad
+ Z_b=(\beta_1\beta_2/\rho)^\epsilon,\quad
+ Z_c=F/\rho,\quad Z_d=F\rho,\qquad
+ F=(\beta_1/\beta_2)\lambda^\delta .
+$$
+
+Write $\gamma=r+\mathrm i s$. We have
+$b=(c-d)/2=-\Re(F^2)\Im(\rho^2)$.
+The left side is integral at $p$ since the $b$ index is zero.
+The real part on the right has valuation $-2k$ there, since
+$F^2$ and $F^{-2}$ have opposite orders of magnitude $2k$.
+Consequently
+$$
+ M^2\mid 4rs(r-s)(r+s).
+$$
+All four factors after the 4 are nonzero and pairwise coprime
+at odd primes. One is divisible by $M^2$, so $M^4\le2N$.
+
+Now the [two vertices](split-x.md#1-the-phases-and-the-two-height-scales)
+are $u=Z_a Z_b^{-\epsilon}Z_c/Z_d=\lambda$ and
+$x=Z_a Z_b^{-\epsilon}Z_d/Z_c=u\rho^4$. Thus the
+[Laurent polynomial argument](split-x.md#2-a-laurent-polynomial-vanishing-at-the-second-pole)
+gives $N^8\le B M^{23/2}$ with $B=653462445328885$.
+To check the transfer, the quartic identities and the square
+root of $R_a-(R_c-R_d)/2$ use precisely the present square
+assumption at $1\pm a$. The other two vertices are units at the
+pole of $\rho$, which is unique since $N$ is a prime power.
+All pole and dyadic checks on the polynomial then use only
+$u,x$ and their displayed relation. The earlier lower bound
+on $N$ from an integral **$a$** is not used.
+Combining gives
+$$
+                 M^{41}\le 2^{16}B^2<7^{41}.
+$$
+But $p\equiv1\bmod8$ by §6. This is impossible.
+
+## 8. The effect on even exponents
+
+In the same four-prime setting, let $m=3$ and suppose
+$s_{*,c}=s_{*,d}$. If $L_b$ is square, the projection of
+the balanced row occupies exactly the missing nonmatching block,
+since it agrees up to orientation with the three ordinary signs of
+$s_*$. The two matching blocks are each prime powers, so the
+[axial recovery theorem](axial-recovery.md#1-statement) applies
+and gives $M>10^9$ for that entire nonmatching block. If $L_b$ is
+nonsquare, both axes are nonsquare as before. Thus $M^3>10^{16}$
+in either case when $k$ is even.
+
+Combining §§5–8, for even $k$ we have $M^m>10^{16}$ and hence
+$e>9\cdot10^{206}$ for $m=1$ or $e>7\cdot10^{39}$ for $m=3$
+**except possibly** when all of the following hold.
+
+* The residue conditions (1) hold and $L_b$ is square.
+* The missing direction has opposite edge signs.
+* Either $m=3$ or $m=1$ with $z=a$.
+
+In the latter $m=1$ case the exceptional row would join the
+occupied matching block. One cannot assume the two local signs in
+this block agree.
