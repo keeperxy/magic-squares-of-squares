@@ -273,3 +273,7 @@ $e>9\cdot10^{206}$ for $m=1$ or $e>7\cdot10^{39}$ for $m=3$
 In the latter $m=1$ case the exceptional row would join the
 occupied matching block. One cannot assume the two local signs in
 this block agree.
+
+The [repeated matching block argument](other-axis.md) excludes
+the latter possibility as well. This leaves only the $m=3$
+case in the list above.
