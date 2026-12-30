@@ -33,9 +33,9 @@ for $M^3\le10^{16}$ would have opposite missing edge signs and
 $L_b$ square, excluded here. In particular we use
 [the square denominator bound](square-denominators.md) when
 both products are nonsquares, and [the height inequality](../one-balanced/advance-corner.md)
-$e>2^{-27}M^9$. When $m=3$ and the missing edge signs agree,
-a square $L_b$ is still open, but would imply $M>10^9$ by
-[axial recovery](axial-recovery.md#1-statement). The table does
+$e>2^{-27}M^9$. The [nonmatching block argument](nonmatching-slot.md)
+also excludes a square $L_b$ when $m=3$ and the missing edge
+signs agree. The table does
 not exclude the existence of a grid above these lower bounds.
 
 ## 1. The positive branch
