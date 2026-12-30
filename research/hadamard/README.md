@@ -35,7 +35,8 @@ opposite edge signs in the missing full direction.
 impossible as well, even with arbitrary exponents.
 For opposite signs orient the exceptional row positively at $c$
 and take $Y_1=1$. The matching exponents
-[$(1,-3)$ are excluded](split-y-13.md), leaving only $(3,-1)$.
+[$(1,-3)$ are excluded](split-y-13.md), leaving only $(3,-1)$
+with [a prescribed relative sign](split-y-31.md).
 [Removing a pole of order three](axial-poles.md) then bounds
 all three remaining block products in terms of the balanced prime
 power. In the all-full case this improves the exponent 104
