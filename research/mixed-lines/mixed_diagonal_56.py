@@ -119,7 +119,7 @@ def check(data):
     assert not bad
 
     C = max(sum(cost(tuple(col)) * abs(u) for *col, u in row) for row in rows)
-    assert 5**loss * C**4 < 2 ** (loss + 33 * (4 * d - loss))
+    assert 5**loss * C**4 < 2 ** (loss + 39 * (4 * d - loss))
     print("closed", lo, hi, d, loss, prime, len(rows), C.bit_length())
 
 
@@ -127,7 +127,7 @@ def main():
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
     data = json.loads(Path(__file__).with_suffix(".json").read_text())
-    assert [row[:2] for row in data] == [[39, 65], [65, 99]]
+    assert [row[:2] for row in data] == [[39, 65], [65, 111]]
     for row in data:
         check(row)
 

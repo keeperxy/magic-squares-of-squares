@@ -74,7 +74,9 @@ $3,4,5,6,0,1,2,7,8$.
 
 Use level parameters $a=\{10V'\}$ and $\{\kappa-a\}$ at
 the two targets, writing braces for fractional part. Their
-profiles sum to $\mathbf1_{\{a<\kappa\}}/10$. Thus
+profiles sum to $\mathbf1_{\{a<\kappa\}}/10$ almost surely.
+The exceptional value $a=\kappa$ has probability zero and does
+not affect the averaging inequality. Thus
 $$
        V''=V'+\mathbf1_{\{a<\kappa\}}/10-\kappa^2/4
            =(\lfloor10V'\rfloor+\{a-\kappa\})/10

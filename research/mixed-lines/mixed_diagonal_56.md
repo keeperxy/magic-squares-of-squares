@@ -1,4 +1,4 @@
-# A diagonal fraction below one fiftieth for agreement of lines 2 and 3
+# A diagonal fraction below one fifty-sixth for agreement of lines 2 and 3
 
 **Proposed computer-assisted proof, AI-generated and unrefereed.**
 
@@ -11,29 +11,29 @@ Assume $\theta=1$, the case where the diagonal and the
 primitive side agree. The [side-diagonal notation](../side-diagonal/README.md#1-the-three-patterns)
 interchanges lines 2 and 3 and writes $\ell$ for $j$.
 
-**Theorem.** Under these hypotheses $j>50h$.
+**Theorem.** Under these hypotheses $j>56h$.
 
 ## 1. Removing the pole on the unbounded side
 
 Let $\rho=2k/g-1$ and $\sigma=2j/h-1$. The [individual
 bounds](mixed_individual.md) give $\rho,\sigma>39$. Assume
-$\sigma\le99$. We have
+$\sigma\le111$. We have
 $$
-          A^4<5B/2,\qquad B>2^{33}                             \tag{1}
+          A^4<5B/2,\qquad B>2^{39}                             \tag{1}
 $$
 by the [trace inequality](mixed_twelfth.md#1-signs-and-traces)
-and the [diagonal lower bound](../side-diagonal/agreement-23-product.md).
+and the [diagonal lower bound](../side-diagonal/agreement_23_range.md).
 The latter uses the opposite numbering of the primitive side
 and the diagonal, leaving their agreeing pair unchanged.
 
 Use the odd Laurent monomials, sign conventions, residue test
 and absolute bounds of the [two-change proof](mixed_double_change.md).
-The [data](mixed_diagonal_50.json) specify an interval for
+The [data](mixed_diagonal_56.json) specify an interval for
 $\sigma$, an order $d$, a loss $a$, a residue prime and sparse
 rows in the same format as there. Write $C$ for the largest
 absolute bound over the rows of an interval.
 
-The [checker](mixed_diagonal_50.py) verifies that over $p$
+The [checker](mixed_diagonal_56.py) verifies that over $p$
 every term including its reflection has pole indices $l\le1$
 and $r\le a$. The full coefficient of $Z^{-1}$ vanishes by
 the polynomial test of
@@ -104,7 +104,7 @@ the denominator and applying (1) gives
 $$
          B^d\le C A^a,\qquad
          2^a B^{4d-a}<5^a C^4
-              <2^{a+33(4d-a)} .
+              <2^{a+39(4d-a)} .
 $$
 The last inequality is checked in integers, contradicting (1)
 in each interval. This proves the theorem.
@@ -114,7 +114,7 @@ dependencies and the JSON data alongside the checker.
 Run with standard Python and assertions enabled.
 
 ~~~sh
-python3 -B mixed_diagonal_50.py
+python3 -B mixed_diagonal_56.py
 ~~~
 
 Each line gives the endpoints, order, loss, residue prime,
@@ -122,5 +122,5 @@ number of vectors and bit length of $C$.
 
 ~~~text
 closed 39 65 32 3 5 3 416
-closed 65 99 30 2 5 4 955
+closed 65 111 29 3 5 2 1068
 ~~~

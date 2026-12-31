@@ -71,15 +71,16 @@ loss = (
 )
 assert 0 < loss < Q("0.00101")
 assert beta - Q("0.00101") > kappa
-Tlo = (kappa - 1 / N) ** 2 / 8
+Tlo = (kappa - Q(1, N)) ** 2 / 8
 assert Tlo > f - Q("1e-12")
 extra = 0
 for s in (mu, Q(1)):
     assert f / s <= Q("0.03")
-    assert f / (s * J) + 2 / N < Q("4e-9")
-    extra += f * f / (2 * s) - f**3 / (6 * s**3) - (f - Tlo + Q("4e-9")) * f / s
+    assert f / (s * J) + Q(2, N) < Q("4e-9")
+    extra += f * f / (2 * s) - f**3 / (6 * s**3) - (Q("1e-12") + Q("4e-9")) * f / s
 assert extra * (1 - Q(4, omega)) > f * Q("0.02470")
 lower = Tlo / 2 * (beta - Q("0.00101") - 2 * kappa / 3) + f * Q("0.02470") / 2
+assert all(isinstance(value, Q) for value in (Tlo, extra, lower))
 assert lower > Q("0.0018146")
 
 # Real determinant.
