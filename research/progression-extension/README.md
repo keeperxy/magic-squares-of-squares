@@ -21,6 +21,28 @@ If either has just two distinct prime divisors, a prime power
 must occur **partly** in one of its three progression gcds.
 In particular neither $c$ nor $d$ can be the product of two primes.
 
+For $x=p^kq^\ell$ at either of these two corners, write $G_1,G_2$
+for its gcds with the two neighbors, $G_3$ for the gcd with its
+opposite. The following restrictions concern the remaining cases.
+
+* If $G_1=p^g,\ G_2=q^h$ with $0<g<k,\ 0<h<\ell$, then the larger
+  of $g/k,h/\ell$ is **strictly greater than six fifths** of the
+  smaller. The [separation proof](../paired-pade/separation.md)
+  treats all rational shares, with no bound on their denominators.
+  [Sign alignment](../side-agreement/) and a
+  [finite obstruction](../pair-local/) apply to additional cases.
+* With only one nontrivial gcd, a side carrying just $p^g$ obeys
+  [two exponent inequalities](partial-side.md). For a
+  [diagonal](../partial-diagonal/) one of the two norm signs forces
+  $p^{3g}<58p^{2k}$. If the [same gcd carries both primes](../partial-double-support/),
+  each power forces a divisibility in the coordinates contributed
+  by the other prime.
+* For equal shares, the [reciprocal curves](../third-pair/) give
+  an independent exclusion of $1/3$. For $1/5$ the
+  [genus-eight calculation](../fifth-pair/) determines every
+  rational point on the auxiliary curve and proves rank six
+  for its Jacobian.
+
 Here is the more general obstruction. Choose any corner root $x$,
 write $z_1,z_2$ for its neighbors and $z_3$ for its opposite, and let
 $y_j$ be the root at the midpoint of the corresponding pair. Put

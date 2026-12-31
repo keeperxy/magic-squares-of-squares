@@ -52,7 +52,11 @@ solution their positive square roots must all be composite.
 power. The [two largest](research/progression-extension/two-primes.md)
 each have at least three prime factors counted with multiplicity.
 If either has just two distinct primes, some prime power must occur
-partly in its gcd with another of the four roots. If the least
+partly in its gcd with another of the four roots. When the two
+primes are shared partly on different sides of the coefficient
+array, the larger fraction of an exponent shared must exceed
+[six fifths of the smaller](research/paired-pade/separation.md).
+If the least
 entry is $M$, the [greatest entry](research/progression-descent/grid-height.md)
 is less than $M^{31/10}$. This uses all nine squares and three
 [exact power series calculations](research/progression-descent/grid_height.py).
@@ -183,6 +187,11 @@ in Long's research notes.
   leads to rational-point calculations over
   [$\mathbb Q(\sqrt2)$](research/side-sextic/) and
   [$\mathbb Q(\sqrt{17})$](research/diagonal-seventeen/).
+  For [two partial sides](research/paired-pade/separation.md),
+  equal gcd shares are excluded for all exponents by combining
+  [local orders](research/side-agreement/),
+  [residue classes](research/pair-local/) and two reciprocal
+  [Padé approximants](research/paired-pade/).
   [At most one corner](research/progression-descent/match-lifting.md)
   can have two incident progressions in the same Pell orbit.
   The [finite check](research/progression-descent/match-certificate.md)
@@ -249,7 +258,9 @@ in Long's research notes.
   from the Gaussian matrix rank above.
 - [Three parallel progressions](research/corner-transformation/) in
   either direction give points of rank at least two on the same
-  congruent number curve. If the rank is exactly two, the
+  congruent number curve. A [dependent pair](research/parallel-pair/)
+  must satisfy an additional product formula.
+  If the rank is exactly two, the
   [directional bound](research/slope-obstruction/directional.md)
   controls the center in terms of the reduced slope.
   On either of the two T quotients, [five marked points](research/geometric-extension/)
