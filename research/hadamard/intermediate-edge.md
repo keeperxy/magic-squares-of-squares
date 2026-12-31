@@ -25,6 +25,8 @@ $$
 $$
 This covers every negative index. The endpoint $9k/11$ on
 the positive side is included.
+The [second calculation](steep-edge.md) handles $9k/11<m<k$,
+completing the exclusion under these hypotheses.
 
 For four distinct center primes in this configuration the hypothesis
 on $N$ is automatic. Interchanging $a,b$ and negating $d$ switches
