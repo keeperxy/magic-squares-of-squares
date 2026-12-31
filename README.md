@@ -68,6 +68,13 @@ For either of the two largest side midpoints, multiply the three
 gcds of its root with the other side-midpoint roots. If this
 product equals the root itself, the root has [at least five
 distinct prime divisors](research/progression-extension/four-whole.md).
+If the root has exactly three distinct prime divisors and 7
+occurs to the first power, [at least two of the primes are
+shared](research/three-squarefree-one/#4-arbitrary-exponents-away-from-seven).
+
+For all four side midpoints, [the product of their roots](research/three-primitive-characters/all-gcds.md)
+is congruent to $1$ or $-1$ modulo 24. This restriction allows
+arbitrary common factors between the roots.
 
 If the least entry is $M$, the [greatest entry](research/progression-descent/grid-height.md)
 is less than $M^{31/10}$. This uses all nine squares and three
@@ -195,6 +202,11 @@ in Long's research notes.
   gcd exponents at a prime-power least root. An [absolute estimate
   in terms of the cofactor](research/least-corner-method/uniform.md)
   removes one whole prime power from that root.
+  The [character of 3](research/three-primitive-characters/all-gcds.md)
+  relates opposite gcds, while [characters at 5, 7 and 17](research/three-primitive-characters/small-primes.md)
+  give further restrictions. When the three incident gcds are
+  trivial, [three local sign patterns](research/three-primitive-characters/)
+  impose fourth-power conditions on entire prime blocks.
   A [product of three Pell elements](research/progression-extension/two-primes.md)
   leads to rational-point calculations over
   [$\mathbb Q(\sqrt2)$](research/side-sextic/) and

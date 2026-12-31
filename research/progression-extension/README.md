@@ -34,6 +34,11 @@ incident gcds equals $x=c$ or $d$, then $x$ has
 Even without full coverage the same argument gives
 $x<19(x/G)^5$ if the product $G$ has at most three distinct primes.
 
+If $x$ has just three distinct prime divisors with $7\parallel x$,
+[at least two primes are shared](../three-squarefree-one/#4-arbitrary-exponents-away-from-seven).
+At each of the four corners the quotient by the two side gcds is
+[$\pm1$ modulo 24](../three-primitive-characters/all-gcds.md#1-results).
+
 For $x=p^kq^\ell$ at either of these two corners, write $G_1,G_2$
 for its gcds with the two neighbors, $G_3$ for the gcd with its
 opposite. The following restrictions concern the remaining cases.
