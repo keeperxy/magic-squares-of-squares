@@ -190,13 +190,19 @@ in Long's research notes.
 - [Three center primes](research/three-prime-bound/) traces the case
   split and the upper bound. A [balanced prime](research/two-intermediate-balanced/)
   would give a zero index and is excluded. In both remaining cases
-  the three sign rows are mutually orthogonal.
+  the three sign rows are mutually orthogonal. At primes
+  [5 modulo 8](research/three-prime-next/) the other central gcds
+  determine the three ordinary signs up to simultaneous reversal.
+  The [calculation at two](research/three-prime-signs/) restricts
+  the magnitudes of the exceptional indices.
 - [Up to five center primes in rank three](research/four-prime-curves/)
   explains how the relative signs of square roots enter the prime count.
   A [calculation at 2](research/four-prime-curves/dyadic.md) detects
   two different signs at the same direction. For
   [six primes](research/four-prime-curves/six.md) the two remaining
-  families have four different rows up to scaling. Above a computable
+  families have four different rows up to scaling. For each family
+  the [exact rows](research/six-prime-extension/) restrict the
+  positions and sizes of the gaps from a full row. Above a computable
   bound at least three [outer progressions](research/four-prime-curves/progressions.md)
   have nonsquare gcds of their three roots. Taken together with
   [eight signed forms](research/four-prime-curves/moving-arithmetic-triples.md),
@@ -295,6 +301,9 @@ in Long's research notes.
   roots of an opposite edge pair then it [exceeds a billion](research/one-balanced/sieve.md#5-completed-calculation).
   The [three remaining offsets](research/one-balanced/advance.md)
   force `e > 7 × 10^36` in this case.
+  A [paired sign calculation](research/four-prime-extension/)
+  also works for a matching block with several primes when their
+  axial signs agree.
 - [No proportional pair in ratio two](research/phase-square/) proves that
   one offset phase cannot be the square or inverse square of another.
   The proof includes a quartic-field descent for two edges.
