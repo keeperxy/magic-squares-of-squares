@@ -35,10 +35,10 @@ This computer-assisted argument uses only the seven roots above.
 For the remaining two-change pattern the
 [combined interval bound](two-change-interval.md) gives
 $$
-      2^{30}<AB<2^{435},\qquad 68<\min(2r-1,2s-1)<975 .
+      2^{31}<AB<2^{78},\qquad 73<\min(2r-1,2s-1)<825 .
 $$
 The [height calculation](two-change-interval.md#4-bounding-the-larger-slope-and-the-corner-root)
-also gives $\max(2r-1,2s-1)<5000$ and $x<10^{8000}$.
+also gives $\max(2r-1,2s-1)<4100$ and $x<10^{6800}$.
 This uses [local polynomials](two-changes-range.md),
 [reversed evaluations](reversed-jets.md) with
 [alternation of Taylor pairs](alternating-steps.md), and a finite

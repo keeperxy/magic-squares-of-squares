@@ -127,7 +127,7 @@ STEPS = [
     (95, 120, 380, 8),
     (105, 100, 385, 9),
     (112, 90, 385, 9),
-    (125, 80, 385, 9),
+    (125, 78, 385, 9),
     (140, 70, 390, 10),
     (150, 65, 390, 10),
     (165, 60, 395, 11),
@@ -159,13 +159,14 @@ def height():
     """Combine consecutive thresholds with the finite lower bound."""
     check(STEPS[0][:2] == (68, 435))
     for (R, H, _, m), (T, stop, *_) in pairwise(STEPS):
-        check(R < T and H > stop >= 30)
-        a, eps = amounts(R, 30, m)
-        check(0 < a < 1 and (a + eps) / (1 - a) < min(11, Q(5000, T)))
+        check(R < T and H > stop >= 31)
+        a, eps = amounts(R, 31, m)
+        check(0 < a < 1 and (a + eps) / (1 - a) < min(11, Q(4100, T)))
+        H = min(H, 78)
         a, eps = amounts(R, H, m)
-        check(H * (1 + T * (2 * a + eps)) < 2 * 26500)
-        if stop == 30:
-            check(T == 975 and 2**26500 < 10**8000)
+        check(H * (1 + T * (2 * a + eps)) < 2 * 22550)
+        if stop == 31:
+            check(T == 825 and 2**22550 < 10**6800)
             print("combined height and both slopes verified")
             return
     raise ArithmeticError("missing final threshold")

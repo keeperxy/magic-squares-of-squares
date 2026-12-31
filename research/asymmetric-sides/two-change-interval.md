@@ -9,9 +9,9 @@ agree with each other and disagree with the diagonal.
 
 **Theorem.** With $\rho=2k/g-1$ and $\sigma=2\ell/h-1$ we have
 $$
-          \boxed{2^{30}<AB<2^{435},\qquad 68<\min(\rho,\sigma)<975.}
+          \boxed{2^{31}<AB<2^{78},\qquad 73<\min(\rho,\sigma)<825.}
 $$
-We also have $\max(\rho,\sigma)<5000$ and $x<10^{8000}$.
+We also have $\max(\rho,\sigma)<4100$ and $x<10^{6800}$.
 The existence of solutions inside these bounds remains open.
 
 ## 1. Order of the arguments
@@ -21,15 +21,18 @@ excludes $AB<2^{28}$ without any extra slope assumption.
 Next [the square and strip certificates](two-changes-range.md)
 give $AB<2^{28}$ if the smaller slope is at most 68. Thus both
 slopes exceed 68. We now extend the product test using this
-conclusion. Finally the [sharper four-target argument](reversed-threshold.md)
+conclusion. The [sharper four-target argument](reversed-threshold.md)
 gives $AB<2^{30}$ if both slopes are at least 32768, contradicting
 the extended product test. The [alternating determinant](alternating-steps.md)
-strengthens this last step to 975 and gives the intermediate bounds
-used in §4. It does not depend on the 32768 estimate.
+strengthens this last step to 825 and gives the intermediate bounds
+used in §4. It does not depend on the 32768 estimate. Finally the
+[weighted certificates](weighted-overlap.md) cover the lower slopes
+more efficiently and give $H<78$ and $\min(\rho,\sigma)>73$,
+where $H=\log_2(AB)$.
 
-## 2. Two more intervals
+## 2. Three more intervals
 
-Write $D=AB$. For $2^{28}<D<2^{30}$ keep the four ratios per
+Write $D=AB$. For $2^{28}<D<2^{31}$ keep the four ratios per
 pair of powers, the local relation (1), the linear congruence (4)
 and the distance test (5) of the original product proof.
 We can dispense with the short-exponent loop. Indeed $A>2^{14}$
@@ -64,11 +67,12 @@ ratio is checked using GMP.
 
 Compile as in [the original proof](two-change-product.md#4-reproduction).
 The invocation without arguments still covers the full range
-below $2^{28}$. Run the two further intervals separately.
+below $2^{28}$. Run the three further intervals separately.
 
 ~~~sh
 OMP_NUM_THREADS=8 ./two_change_product 29
 OMP_NUM_THREADS=8 ./two_change_product 30
+OMP_NUM_THREADS=8 ./two_change_product 31
 ~~~
 
 The outputs in order are
@@ -76,26 +80,28 @@ The outputs in order are
 ~~~text
 prime-power pairs 7214034 traces 28856136 higher precision checks 98
 prime-power pairs 14194799 traces 56779196 higher precision checks 155
+prime-power pairs 27934831 traces 111739324 higher precision checks 294
 ~~~
 
 Every higher precision test succeeds. Together with the original
-interval these runs cover 28,865,847 pairs and 115,463,388 traces.
+interval these runs cover 56,800,678 pairs and 227,202,712 traces.
 
 ## 4. Bounding the larger slope and the corner root
 
 Temporarily order the slopes as $\rho\le\sigma$, exchanging
 the indices and powers as in [the two height estimates](alternating-steps.md#1-two-height-estimates).
 Use base-two logs and their notation $H=a+b=\log(AB)$,
-$P=\rho a$, $Q=\sigma b$. The rows at 68 and 975 give $H<435$
-and $\rho<975$, since $H>30$. For consecutive rows starting
-at $R,T$ with $R\le\rho<T$, write $U$ for the height threshold
-in the row at $R$. Thus $30<H<U$. Use its value of $m_0$.
-Write $c(V),\epsilon(V)$ for the bounds in §1 there with $H_0=V$.
-Taking $V=30$ gives
+$P=\rho a$, $Q=\sigma b$. The row at 825 gives
+$\rho<825$, since $H>31$. For consecutive rows starting
+at $R,T$ with $R\le\rho<T$, write $U$ for the smaller of 78
+and the threshold at $R$, using the [weighted bound](weighted-overlap.md).
+Thus $31<H<U$. Use the value of $m_0$ at $R$.
+Write $c(V),\epsilon(V)$ for the bounds in §1 of the alternating determinant with $H_0=V$.
+Taking $V=31$ gives
 $$
       \frac{\sigma}{\rho}=\frac{Q}{\rho b}
-            \le\frac{c(30)+\epsilon(30)}{1-c(30)}
-            <\min(11,5000/T).
+            \le\frac{c(31)+\epsilon(31)}{1-c(31)}
+            <\min(11,4100/T).
 $$
 For the height, take $V=H$ in those same elementary estimates.
 Both $Vc(V)$ and $V\epsilon(V)$ are increasing affine functions.
@@ -103,9 +109,9 @@ Therefore
 $$
    2\log x=H+P+Q
       \le H(1+\rho(2c(H)+\epsilon(H)))
-      <U(1+T(2c(U)+\epsilon(U)))<53000 .
+      <U(1+T(2c(U)+\epsilon(U)))<45100 .
 $$
 The [rational check](alternating_steps.py) verifies both strict
-numerical comparisons for all 26 intervals and $2^{26500}<10^{8000}$.
+numerical comparisons for all 25 intervals and $2^{22550}<10^{6800}$.
 Run it with Python 3 from this directory. The final line reads
 `combined height and both slopes verified`.
