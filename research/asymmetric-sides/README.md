@@ -35,7 +35,7 @@ This computer-assisted argument uses only the seven roots above.
 For the remaining two-change pattern the
 [combined interval bound](two-change-interval.md) gives
 $$
-                 AB>2^{30},\qquad 58<\min(2r-1,2s-1)<32768 .
+                 AB>2^{30},\qquad 68<\min(2r-1,2s-1)<32768 .
 $$
 This uses [local polynomials](two-changes-range.md),
 [reversed evaluations](reversed-jets.md) with

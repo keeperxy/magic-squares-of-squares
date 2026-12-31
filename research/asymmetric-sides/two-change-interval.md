@@ -9,7 +9,7 @@ agree with each other and disagree with the diagonal.
 
 **Theorem.** With $\rho=2k/g-1$ and $\sigma=2\ell/h-1$ we have
 $$
-          \boxed{AB>2^{30},\qquad 58<\min(\rho,\sigma)<32768.}
+          \boxed{AB>2^{30},\qquad 68<\min(\rho,\sigma)<32768.}
 $$
 This leaves the interior of the indicated interval open. In
 particular, the upper bound applies to the **smaller** slope.
@@ -19,8 +19,8 @@ particular, the upper bound applies to the **smaller** slope.
 First the [original product test](two-change-product.md)
 excludes $AB<2^{28}$ without any extra slope assumption.
 Next [the square and strip certificates](two-changes-range.md)
-give $AB<2^{28}$ if the smaller slope is at most 58. Thus both
-slopes exceed 58. We now extend the product test using this
+give $AB<2^{28}$ if the smaller slope is at most 68. Thus both
+slopes exceed 68. We now extend the product test using this
 conclusion. Finally the [sharper four-target argument](reversed-threshold.md)
 gives $AB<2^{30}$ if both slopes are at least 32768, contradicting
 the extended product test.
@@ -34,7 +34,7 @@ We can dispense with the short-exponent loop. Indeed $A>2^{14}$
 and
 $$
           p^{31g-1}\ge A^{30}>2^{420},\qquad
-                   2k=(1+\rho)g>59g.
+                   2k=(1+\rho)g>69g.
 $$
 With $m$ the least integer such that $p^m\ge2^{232}$ or
 $p^m\ge2^{288}$, this gives $m+1\le31g<2k$ in either case.
