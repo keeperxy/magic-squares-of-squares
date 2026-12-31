@@ -65,8 +65,10 @@ $$
 for Gaussian ratios $\lambda,\rho$ with primitive parameters of
 norms $P,N$ respectively. This separates their poles.
 
-Assume $L_b$ square. We have the two rational axial roots by
-[the edge factorization](endpoint-axis.md#1-a-disk-with-a-pole-on-only-one-side).
+Assume $L_b$ square. The
+[edge factorization](../one-balanced/edge.md#2-two-axes-and-their-outer-gcds)
+gives the two rational axial roots as in the
+[endpoint argument](endpoint-axis.md#1-a-disk-with-a-pole-on-only-one-side).
 Use $h^2=R_a-\eta(R_c-R_d)/2$ and $T=h/Z_a$ where $R_j=\Re Z_j^2$.
 At the unique pole of $\rho$ the other two vertices are units,
 so $T^2\equiv1$ by [the first axial identity](axial-poles.md#2-a-pole-of-order-three).
@@ -104,9 +106,10 @@ Use the following weights on $1,Y,S,V$ respectively.
   are $0,2,3,2$. Every term has weight at most 13, with leading
   coefficients at that weight $-2^{17},0,2^{17},0$ respectively.
 
-There are no other odd poles. At two the three nonconstant
-functions vanish modulo $1+\mathrm i$ by the original formulas,
-and $A(1,1)$ is odd, so $H\ne0$.
+There are no other odd poles. At two the normalized ratios give
+$u,x\equiv1\pmod4$, hence $U,X\equiv1\pmod4$. The three
+nonconstant functions vanish modulo $1+\mathrm i$ by the original
+formulas, and $A(1,1)$ is odd, so $H\ne0$.
 
 At the pole of $X$, $S/X^3=(1+1/(ux^3))/T$ reduces to one.
 Thus $(A+B Y-C S-F V)/X^{13}$ reduces to $-2^{18}$, a unit.
@@ -124,9 +127,11 @@ absolute value at most $P^9$. Hence
 $$
        P^{12}/8<N^6\le 720781906\,P^9,\qquad P<1794 .
 $$
-Odd exponents are excluded by the sieve above, already with
-limit 42025. At even exponents the [edge theorem](../one-balanced/edge.md#1-statement)
-gives $P\ge73^2$, also impossible.
+The [edge theorem](../one-balanced/edge.md#1-statement) gives
+$p\ge73$, excluding every $k\ge2$. For $\epsilon=1$ the stronger
+comparison $P^4<2N$ yields $P^{15}<64\cdot720781906<6^{15}$,
+again impossible. Only $\epsilon=-1$, $k=1$ needs the sieve
+above, already with limit 42025.
 
 To verify the four polynomial tests and the small odd range, run
 from the repository root with PARI/GP and python-flint 0.9.0,
