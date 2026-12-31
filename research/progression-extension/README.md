@@ -19,7 +19,9 @@ further requires exponent at least two in that case.
 The [two-prime theorem](two-primes.md) goes further at $c,d$.
 If either has just two distinct prime divisors, a prime power
 must occur **partly** in one of its three progression gcds.
-In particular neither $c$ nor $d$ can be the product of two primes.
+Moreover, [neither prime power can occur in full](no-whole-power.md).
+Thus both primes still divide the quotient by all three gcds.
+Neither $c$ nor $d$ can be the product of two primes.
 
 For $x=p^kq^\ell$ at either of these two corners, write $G_1,G_2$
 for its gcds with the two neighbors, $G_3$ for the gcd with its

@@ -17,6 +17,11 @@ least three primes. In particular **neither can be a product of
 two primes**, including a repeated prime by the [prime-power
 exclusion](README.md).
 
+**Stronger consequence.** Every nonzero exponent shared with
+another corner is strictly partial. See the
+[case split for a whole power](no-whole-power.md), which uses the
+theorem above when the other power is unshared.
+
 The main case reduces a product of three elements of norm $-1$
 to a unit with just three possible exponents. Two of the resulting
 curves use the [side calculation](../side-sextic/) and the

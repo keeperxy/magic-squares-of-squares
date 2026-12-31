@@ -52,15 +52,15 @@ solution their positive square roots must all be composite.
 [Only the smallest](research/progression-extension/) can be a prime
 power. The [two largest](research/progression-extension/two-primes.md)
 each have at least three prime factors counted with multiplicity.
-If either has just two distinct primes, some prime power must occur
-partly in its gcd with another of the four roots. When the two
+If either has just two distinct primes, it must share a prime
+with another of the four roots. [Neither prime power can be
+shared in full](research/progression-extension/no-whole-power.md).
+When the two
 primes are shared partly on different sides of the coefficient
 array, the larger fraction of an exponent shared must exceed
 [six fifths of the smaller](research/paired-pade/separation.md).
 For these two partial sides, [an explicit height bound](research/asymmetric-sides/height.md)
-holds even with just seven of the nine squares. Sharing one whole
-power and one partial power on [different sides](research/full-side-pair/)
-is impossible.
+holds even with just seven of the nine squares.
 If just one prime is shared, there is an effective height bound
 both for a [side](research/single-side/height.md) and for a
 [diagonal](research/diagonal-series/height.md). In the latter case

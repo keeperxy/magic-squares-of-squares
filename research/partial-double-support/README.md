@@ -6,6 +6,9 @@ does **not** exclude the case it studies. It proves where the
 exceptional prime powers must sit, and derives residue and height
 restrictions from that.
 
+The [full-power exclusion](../full-double-support/) now shows
+that both exponents in this gcd must be strictly partial.
+
 ## Setting
 
 Use the notation of the [two-prime theorem](../progression-extension/two-primes.md).

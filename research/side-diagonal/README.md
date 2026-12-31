@@ -7,6 +7,11 @@ both primes.
 
 ## 1. The three patterns
 
+When one power is shared in full, a
+[full side](../full-mixed/) is excluded using seven roots, and a
+[full diagonal](full-diagonal.md) using all nine. The arguments
+below address two strictly partial powers.
+
 Use a corner root $x=c$ or $d$ of a primitive proper grid in
 coefficient order. Let $z_1,z_2$ be its neighbors, $z_3$ the
 opposite root, and $y_i$ the midpoint roots. Assume
