@@ -11,6 +11,15 @@ $n,m>20$ for all nine roots. The [congruence exclusion](agreement-12.md)
 then rules out agreement of lines 1 and 2 at every height. Its
 seven-root version assumes $2n-1\ge39$.
 
+For agreement of lines 2 and 3, the [local test](agreement-23-product.md)
+gives $B>2^{33}$ with seven roots. With nine roots we obtain
+[the strict bound $m>50$](../mixed-lines/mixed_diagonal_50.md)
+and [the uniform bound $\ln\ln x<53$](agreement_23_side.md).
+For $m\ge2\cdot10^6$ the [adjusted operator](agreement_23_large.md)
+gives $B<2^{47}$ and the [prime-power test](agreement_23_power.md)
+forces $h=1$. The [reversal](agreement_23_side.md) also gives
+$A<256$ for $m\ge10^7$. All these claims are proposed results.
+
 ## 1. The three patterns
 
 When one power is shared in full, a
