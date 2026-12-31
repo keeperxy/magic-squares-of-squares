@@ -22,9 +22,9 @@ must occur **partly** in one of its three progression gcds.
 Moreover, [neither prime power can occur in full](no-whole-power.md).
 Thus both primes still divide the quotient by all three gcds.
 For such a root the [sum of the two exponents](no-whole-power.md#two-consequences-for-multiplicities)
-is at least **32**, rising to **42** if both primes are shared.
-If only one prime is shared it must occur
-[on the diagonal](../single-side/lifts.md).
+is at least **42**. If only one prime is shared, it must occur
+[on the diagonal](../single-side/lifts.md), and the sum is
+[at least 43](../diagonal-series/forty.md).
 There is now [an effective upper bound](two-prime-height.md)
 $\log\log x<780$ for all remaining ways of sharing primes, including
 arbitrary unequal exponents. This does not decide existence.
@@ -37,6 +37,10 @@ $x<19(x/G)^5$ if the product $G$ has at most three distinct primes.
 
 If $x$ has just three distinct prime divisors with $7\parallel x$,
 [at least two primes are shared](../three-squarefree-one/#4-arbitrary-exponents-away-from-seven).
+For squarefree $x=7qr$, the [other shared prime](../three-squarefree-two/)
+has to be on the diagonal. With three primes and arbitrary exponents,
+the [number of grids](../three-squarefree-two/all-three.md)
+with $x\le Y$ is $O_\epsilon(Y^{1/3+\epsilon})$.
 At each of the four corners the quotient by the two side gcds is
 [$\pm1$ modulo 24](../three-primitive-characters/all-gcds.md#1-results).
 
@@ -90,8 +94,8 @@ opposite. The following restrictions concern the remaining cases.
   [common argument for both locations](../single-height/)
   gives $\log\log x<150$ for a side and $<500$ for a diagonal.
   For a single shared diagonal power the [shifted exponent sieve](../single-side/diagonal-lifts.md)
-  and [two further forms](../diagonal-series/longer.md) yield
-  $p^g>10^8$ and $30g<k$.
+  gives $p^g>10^8$. The [next two forms](../diagonal-series/longer.md)
+  and [one longer interval](../diagonal-series/forty.md) yield $83g<2k$.
   If the [same gcd carries both primes](../partial-double-support/),
   both shares are below one twentieth, whether on
   [a side](../partial-double-support/side-slopes/high.md) or

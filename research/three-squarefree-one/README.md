@@ -33,6 +33,13 @@ other two primes must also be shared. Indeed
 [the character at 7](../three-primitive-characters/small-primes.md#2-counting-zero-endpoints-at-7)
 forces sharing at 7.
 
+The [eight-gcd argument](characters.md) further shows that for
+a single shared prime $p\le100000$, the shared line must be a side.
+In the right table below its norm sign must be $\nu=+1$. The
+unshared primes may have any positive exponents. If $7\parallel x$
+and no prime is partially shared, [the second shared power](../three-squarefree-two/)
+must be on the diagonal.
+
 The sign row at a prime means its orders, up to simultaneous
 negation. The two unshared rows must differ. There are two cases.
 

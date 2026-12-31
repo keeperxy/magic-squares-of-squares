@@ -30,7 +30,8 @@ then raises the general lower bound to $G\ge7921$.
 **Stronger result.** The [two-exponent sieve](../single-side/diagonal-lifts.md)
 uses the theorem here and the [finite-place bound](../single-height/)
 to give $G>10^8$. Then [two further Laurent forms](longer.md)
-give $30g<k$. These improvements apply after the proof below.
+give $30g<k$. [A single further form](forty.md) yields
+$83g<2k$. These improvements apply after the proof below.
 On the fixed curve, [the spaces of functions with small poles](simple-poles.md)
 explain the triple pole in the height proof. The [three square classes](square-classes.md)
 remain independent upon specialization.

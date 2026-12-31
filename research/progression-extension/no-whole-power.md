@@ -45,14 +45,14 @@ the midpoints between $z_3$ and $z_1,z_2$. This proves the theorem.
 
 If $q$ is unshared, the only nontrivial gcd is $p^g$.
 The [two-exponent proof](../single-side/lifts.md) rules out
-both sides. On the [diagonal](../diagonal-series/longer.md) we
-have $30g<k$. In particular
+both sides. On the [diagonal](../diagonal-series/forty.md) we
+have $83g<2k$, hence $k\ge42$ and $k+\ell\ge43$. In particular
 $$
-          \ell=1\quad\Longrightarrow\quad k\ge31 .
+          \ell=1\quad\Longrightarrow\quad k\ge42 .
 $$
 More generally, for every two-prime root $x=c$ or $d$,
 $$
-                 \boxed{\max(k,\ell)\ge21,\qquad k+\ell\ge32.}
+                 \boxed{\max(k,\ell)\ge21,\qquad k+\ell\ge42.}
 $$
 When **both** primes occur in the three gcds, $k+\ell\ge42$.
 Here is the breakdown with $p^g,q^h$ the shared powers.
@@ -68,8 +68,9 @@ For different sides the [one-change exclusion](../asymmetric-sides/one-change.md
 forces two changes. The [product lower bound](../asymmetric-sides/two-change-product.md)
 and the range estimate give $2k/g-1,2\ell/h-1>50$, hence
 $k,\ell\ge26$. In each other row both exponents are at least 21.
-Thus equality at 32 requires $(k,\ell)=(31,1)$ up to exchange,
-with just $p$ shared on the diagonal. These are necessary
+Thus equality at 42 requires $(k,\ell)=(21,21)$ and
+$g=h=1$, with at least one of the two powers shared on
+the diagonal or both on the same side. These are necessary
 conditions only.
 
 ## When the opposite corner is coprime

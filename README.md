@@ -55,11 +55,10 @@ each have at least three prime factors counted with multiplicity.
 If either has just two distinct primes, it must share a prime
 with another of the four roots. [Neither prime power can be
 shared in full](research/progression-extension/no-whole-power.md).
-In that case it has [at least 32 prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities),
-or at least 42 if both primes are shared.
+In that case it has [at least 42 prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities).
 A [two-exponent argument](research/single-side/lifts.md)
 rules out sharing just one prime with a neighboring corner.
-If one exponent is 1, the other is [at least 31](research/diagonal-series/longer.md).
+If one exponent is 1, the other is [at least 42](research/diagonal-series/forty.md).
 For this two-prime root $x$, [all remaining possibilities](research/progression-extension/two-prime-height.md)
 give **$\log\log x<780$** with natural logarithms, independently
 of the center. Every root is below $\sqrt2\,x$. The bound is too
@@ -72,6 +71,11 @@ distinct prime divisors](research/progression-extension/four-whole.md).
 If the root has exactly three distinct prime divisors and 7
 occurs to the first power, [at least two of the primes are
 shared](research/three-squarefree-one/#4-arbitrary-exponents-away-from-seven).
+For a squarefree root $7qr$, [one prime is shared on the diagonal](research/three-squarefree-two/).
+For **any** three distinct prime divisors, with arbitrary positive
+exponents, [the number of primitive grids](research/three-squarefree-two/all-three.md)
+with such a root at most $Y$ is $O_\epsilon(Y^{1/3+\epsilon})$
+for every $\epsilon>0$. This bounds their number, leaving existence open.
 
 For all four side midpoints, [the product of their roots](research/three-primitive-characters/all-gcds.md)
 is congruent to $1$ or $-1$ modulo 24. This restriction allows
