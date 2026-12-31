@@ -13,7 +13,12 @@ The [one-twentieth theorem](mixed_double_change.md) gives
 $$
                 \min(g/k,h/j)<1/20 .
 $$
-In particular $k>20$ or $j>20$. The table distinguishes the three
+The [individual side bound](mixed_extension.md) also gives
+$$
+                        g/k<1/12
+$$
+for every sign pattern and every diagonal share. In particular
+$k>12$, and either $k>20$ or $j>20$. The table distinguishes the three
 possible relative sign patterns defined in
 [the initial reduction](mixed_twelfth.md#1-signs-and-traces).
 
@@ -21,7 +26,7 @@ possible relative sign patterns defined in
 |---|---|---|
 | Agreement on the pair primitive at $p$ | $g/k<1/20$ | [One agreement](mixed_single_change.md) |
 | Agreement on the pair primitive at $q$ | $h/j<1/20$ | [One agreement](mixed_single_change.md) |
-| Two changes | $g/k<1/8$ | [Side bound](mixed_side.md) |
+| Two changes | $g/k<1/12$ | [First side bound](mixed_side.md) and [extension](mixed_extension.md) |
 
 The [one-twelfth bound](mixed_twelfth.md) supplies the initial
 rectangles, both series expansions and the finite trace tests.
@@ -32,7 +37,7 @@ roots of the full grid.
 
 ## Reproduction
 
-Run all five checks from the repository root with standard Python
+Run all six checks from the repository root with standard Python
 3.9 or later and assertions enabled. Each note gives the expected
 output. All coefficient files are included.
 
@@ -42,4 +47,5 @@ python3 -B research/mixed-lines/mixed_agreement.py
 python3 -B research/mixed-lines/mixed_single_change.py
 python3 -B research/mixed-lines/mixed_double_change.py
 python3 -B research/mixed-lines/mixed_side.py
+python3 -B research/mixed-lines/mixed_extension.py
 ~~~
