@@ -27,6 +27,11 @@ with natural logarithms. Christian's [seven-root estimate](seven-bound.md),
 When exactly one of the powers is
 shared in full, [no such septuple exists](../full-side-pair/).
 
+The [one-change exclusion](one-change.md) leaves only one sign
+pattern for two partial powers. The two sides must agree with
+one another and disagree with the diagonal in the sense of §1.
+This computer-assisted argument uses only the seven roots above.
+
 This page proves the first step for two partial powers.
 The [discriminant argument](unbounded.md) controls the cases in
 which both ratios grow. The final step uses two gaps in a single
