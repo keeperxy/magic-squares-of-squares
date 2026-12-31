@@ -7,6 +7,9 @@ coordinates in (6) were checked by symbolic expansion. This note does
 common prime power for one of the two signs $\nu$ and leaves the other
 sign open.
 
+The later [two-midpoint construction](../diagonal-series/) proves
+$15g<k$ for **both** signs using two more squares of the grid.
+
 ## Setting
 
 Use the notation of the [partial double-support note](../partial-double-support/README.md)

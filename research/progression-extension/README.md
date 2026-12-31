@@ -31,12 +31,17 @@ opposite. The following restrictions concern the remaining cases.
   treats all rational shares, with no bound on their denominators.
   [Sign alignment](../side-agreement/) and a
   [finite obstruction](../pair-local/) apply to additional cases.
+  Even for [seven roots](../asymmetric-sides/), along a sequence
+  of growing height both shares must tend to zero and their
+  [larger-to-smaller ratio](../asymmetric-sides/unbounded.md)
+  must tend to two.
 * With only one nontrivial gcd, a side carrying just $p^g$ obeys
   [two exponent inequalities](partial-side.md). The
   [reciprocal determinant](../single-side/) strengthens them to
-  $6g<k$ and $p^g<10^6$. For a
-  [diagonal](../partial-diagonal/) one of the two norm signs forces
-  $p^{3g}<58p^{2k}$. If the [same gcd carries both primes](../partial-double-support/),
+  $6g<k$ and $p^g<10^6$. For a diagonal the
+  [two other midpoints](../diagonal-series/) give $15g<k$ for
+  both signs of the [diagonal factorization](../partial-diagonal/).
+  If the [same gcd carries both primes](../partial-double-support/),
   each power forces a divisibility in the coordinates contributed
   by the other prime.
 * For equal shares, the [reciprocal curves](../third-pair/) give
