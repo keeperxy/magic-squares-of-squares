@@ -14,12 +14,13 @@ $$
                 \min(g/k,h/j)<1/20 .
 $$
 The [individual side bound](mixed_extension.md) and
-[individual diagonal bound](mixed_diagonal.md) also give
+[individual diagonal bound](mixed_high_diagonal.md) also give
 $$
-                   g/k<1/12,\qquad h/j<2/11
+                   g/k<1/12,\qquad h/j<1/12
 $$
 for every sign pattern. In particular, both powers are partial,
-$k>12$, $j\ge6$ and either $k>20$ or $j>20$. The table distinguishes the three
+$k>12$, $j>12$ and either $k>20$ or $j>20$. The table
+distinguishes the three
 possible relative sign patterns defined in
 [the initial reduction](mixed_twelfth.md#1-signs-and-traces).
 
@@ -38,7 +39,7 @@ roots of the full grid.
 
 ## Reproduction
 
-Run all seven checks from the repository root with standard Python
+Run all eight checks from the repository root with standard Python
 3.9 or later and assertions enabled. Each note gives the expected
 output. All coefficient files are included.
 
@@ -50,4 +51,5 @@ python3 -B research/mixed-lines/mixed_double_change.py
 python3 -B research/mixed-lines/mixed_side.py
 python3 -B research/mixed-lines/mixed_extension.py
 python3 -B research/mixed-lines/mixed_diagonal.py
+python3 -B research/mixed-lines/mixed_high_diagonal.py
 ~~~
