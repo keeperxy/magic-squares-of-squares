@@ -3,7 +3,8 @@
 **2026-12-31. Proposed elementary proof, AI-generated and unrefereed.**
 This argument uses the three progressions through one corner and no
 height cutoff. It gives a restriction on which lines can agree at
-both primes.
+both primes. The [combined height bound](../progression-extension/two-prime-height.md#2-the-mixed-case)
+covers every possible pair of exponents.
 
 ## 1. The three patterns
 
@@ -66,7 +67,20 @@ where $R/D=2n-1$ in lowest terms. The
 [weighted Laurent argument](weighted.md) gives a uniform
 bound for $2n-1<1024$ independent of the denominator.
 
-**Effective finiteness.** Using the midpoint between $z_1,z_3$,
+**Effective finiteness.** For every $n,m>1$ we obtain
+$\log\log x<10^8$. Put $\tau=2n-1$ and $\nu=2m-1$.
+
+* If 1 and 3 agree, use the [Laurent reduction](../mixed-bounded-i/)
+  for $\min(\tau,\nu)<10^{12}$ and the
+  [sixteen local expansions](mixed-jets.md) above that range.
+* If 1 and 2 agree, use the [side estimate](../mixed-bounded-ii/)
+  for $\tau<48$ and the [single-prime estimate](unbalanced.md)
+  for $\tau\ge48$. These give $\log\log x<741$.
+* If 2 and 3 agree, use the [four series](../mixed-bounded-iii/)
+  for $m<1024$ and the [single-prime estimate](unbalanced.md)
+  for $m\ge1024$. These give $\log\log x<434$.
+
+**Estimates in smaller ranges.** Using the midpoint between $z_1,z_3$,
 a [common expansion](common-branch.md) bounds $AB$ for agreement
 of 1 and 3. The [asymmetric estimate](asymmetric.md) treats
 agreement of 1 and 2 when $n<m$. A

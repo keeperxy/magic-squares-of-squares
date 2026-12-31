@@ -23,6 +23,9 @@ Moreover, [neither prime power can occur in full](no-whole-power.md).
 Thus both primes still divide the quotient by all three gcds.
 For such a root the [sum of the two exponents](no-whole-power.md#two-consequences-for-multiplicities)
 is at least five, and at least eight if either exponent is one.
+There is now [an effective upper bound](two-prime-height.md)
+$\log\log x<10^8$ for all six ways of sharing primes, including
+arbitrary unequal exponents. This does not decide existence.
 
 For $x=p^kq^\ell$ at either of these two corners, write $G_1,G_2$
 for its gcds with the two neighbors, $G_3$ for the gcd with its
@@ -38,7 +41,11 @@ opposite. The following restrictions concern the remaining cases.
   [two-gap argument](../asymmetric-sides/finiteness.md)
   gives finiteness for all shares together. The
   [effective argument](../asymmetric-sides/height.md) gives
-  $\log\log x<10^{10}$. A [partial and a full power](../full-side-pair/)
+  $\log\log x<10^{10}$. Christian's
+  [weighted four-row argument](../asymmetric-sides/weighted-height.md)
+  sharpens this to $x<10^{10^{29}}$. Moreover
+  [at least one share is below one twentieth](twentieth.md).
+  A [partial and a full power](../full-side-pair/)
   on different sides are impossible, again using just seven roots.
 * For a partial side and a partial diagonal the
   [sign restrictions](../side-diagonal/) and
@@ -47,6 +54,8 @@ opposite. The following restrictions concern the remaining cases.
   [monomial section argument](../side-diagonal/toric.md) makes
   this uniform whenever the larger of $2k/g-1,2\ell/h-1$ is
   at most six fifths of the smaller.
+  The [three sign cases](two-prime-height.md#2-the-mixed-case)
+  together cover **all** ratios.
 * With only one nontrivial gcd, a side carrying just $p^g$ obeys
   [two exponent inequalities](partial-side.md). The
   [reciprocal determinant](../single-side/) strengthens them to

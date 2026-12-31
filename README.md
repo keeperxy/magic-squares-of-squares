@@ -56,12 +56,10 @@ If either has just two distinct primes, it must share a prime
 with another of the four roots. [Neither prime power can be
 shared in full](research/progression-extension/no-whole-power.md).
 In that case it has [at least five prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities).
-If the opposite coefficient corner is coprime to this two-prime
-root $x$, then [all possible patterns of sharing](research/progression-extension/no-whole-power.md#when-the-opposite-corner-is-coprime)
-give $\log\log x<10^{10}$. When the only shared factor is a
-power of one prime on the diagonal, its [share of the exponent
-is below one fifteenth](research/diagonal-series/) and there is
-also an [explicit height bound](research/diagonal-series/height.md).
+For this two-prime root $x$, [all six ways of sharing the primes](research/progression-extension/two-prime-height.md)
+give **$\log\log x<10^8$** with natural logarithms, independently
+of the center. Every root is below $\sqrt2\,x$. The bound is too
+large for enumeration and leaves existence open.
 
 If the least entry is $M$, the [greatest entry](research/progression-descent/grid-height.md)
 is less than $M^{31/10}$. This uses all nine squares and three
@@ -202,11 +200,15 @@ in Long's research notes.
   [two simultaneous truncations](research/asymmetric-sides/finiteness.md)
   rule out the last [limiting ratio](research/asymmetric-sides/unbounded.md).
   A [Runge argument](research/asymmetric-sides/runge.md) makes
-  the finiteness proof effective.
+  the finiteness proof effective. The [weighted four-row bound](research/asymmetric-sides/weighted-height.md)
+  gives $x<10^{10^{29}}$, and [at least one of the two shares](research/progression-extension/twentieth.md)
+  is below one twentieth.
   With a [partial side and a partial diagonal](research/side-diagonal/),
   the [height bounds](research/side-diagonal/height.md)
   cover [comparable exponent ratios](research/side-diagonal/toric.md)
-  of any size, including all equal rational ratios.
+  of any size, including all equal rational ratios. The
+  [three choices of agreeing lines](research/progression-extension/two-prime-height.md#2-the-mixed-case)
+  now give effective bounds at arbitrary ratios.
   With [only one nontrivial gcd on a side](research/single-side/),
   if it is a power of one prime, its share is below one sixth
   and the gcd is [at least 71](research/single-side/classes.md)

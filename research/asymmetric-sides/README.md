@@ -21,7 +21,10 @@ $$
 **Main result.** There are [only finitely many such septuples](finiteness.md)
 even with both ratios unrestricted. The [Runge argument](runge.md)
 and [explicit estimate](height.md) give $\log\log x<10^{10}$
-with natural logarithms. When exactly one of the powers is
+with natural logarithms. Christian's [seven-root estimate](seven-bound.md),
+[two-place bound](direct-height.md) and
+[weighted argument](weighted-height.md) give $x<10^{10^{29}}$.
+When exactly one of the powers is
 shared in full, [no such septuple exists](../full-side-pair/).
 
 This page proves the first step for two partial powers.

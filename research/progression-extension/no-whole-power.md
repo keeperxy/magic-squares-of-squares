@@ -65,10 +65,14 @@ $$
 
 ## When the opposite corner is coprime
 
+The [six-pattern theorem](two-prime-height.md) gives an upper
+bound with no requirement on $G_3$. In this section just the
+three cases with $G_3=1$ give a sharper estimate.
+
 **Corollary.** If $x=c$ or $d$ has exactly two distinct primes
 and $G_3=1$, then, with natural logarithms,
 $$
-                          \log\log x<10^{10}.
+                          \log\log x<240000.
 $$
 This is an effective finiteness result for the primitive grids
 in this case. All roots are below $2x$ by the corner equations.
@@ -82,7 +86,7 @@ The following three cases exhaust the possibilities.
 | --- | ---: |
 | Only one prime | [240000](../single-side/height.md) |
 | Both in the same gcd | [600](../double-series/height.md) |
-| Both in different gcds | [$10^{10}$](../asymmetric-sides/height.md) |
+| Both in different gcds | [68](../asymmetric-sides/weighted-height.md) |
 
 The last two estimates require just the seven roots on the
 three progressions through $x$, once the gcd pattern is given.
