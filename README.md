@@ -55,9 +55,10 @@ each have at least three prime factors counted with multiplicity.
 If either has just two distinct primes, it must share a prime
 with another of the four roots. [Neither prime power can be
 shared in full](research/progression-extension/no-whole-power.md).
-In that case it has [at least ten prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities).
+In that case it has [at least 23 prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities).
 A [two-exponent argument](research/single-side/lifts.md)
 rules out sharing just one prime with a neighboring corner.
+If one exponent is 1, the other is [at least 31](research/diagonal-series/longer.md).
 For this two-prime root $x$, [all remaining possibilities](research/progression-extension/two-prime-height.md)
 give **$\log\log x<780$** with natural logarithms, independently
 of the center. Every root is below $\sqrt2\,x$. The bound is too
@@ -210,7 +211,8 @@ in Long's research notes.
   the finiteness proof effective. The [weighted four-row bound](research/asymmetric-sides/weighted-height.md)
   gives $x<10^{10^{29}}$, and [at least one of the two shares](research/progression-extension/twentieth.md)
   is below one twentieth. The [remaining sign pattern](research/asymmetric-sides/one-change.md)
-  forces [both shares below two ninths](research/progression-extension/both-sides.md).
+  forces [both shares below two ninths](research/progression-extension/both-sides.md)
+  and a [product of gcds above $2^{28}$](research/asymmetric-sides/two-change-product.md).
   With a [partial side and a partial diagonal](research/side-diagonal/),
   the [height bounds](research/side-diagonal/height.md)
   cover [comparable exponent ratios](research/side-diagonal/toric.md)
@@ -225,12 +227,17 @@ in Long's research notes.
   [rational cubic](research/single-side/height.md) gives a
   first effective bound. The [sharper bound](research/single-height/)
   combines with [congruences in two exponents](research/single-side/lifts.md)
-  to exclude the case.
+  to exclude the case. With a single prime shared on a diagonal,
+  the [shifted congruences](research/single-side/diagonal-lifts.md)
+  give a gcd above $10^8$.
   If one side carries **both primes**, a [reduction to plane
   curves](research/double-reduction/), a [boundary argument](research/double-boundary/)
   and [two series in the same variable](research/double-series/)
   give [a uniform height bound](research/double-series/height.md)
-  for seven roots. On either a side or a diagonal, sharing
+  for seven roots. For both primes shared on
+  [one side](research/partial-double-support/side-twentieths.md) or
+  [one diagonal](research/partial-double-support/diagonal-twentieths.md),
+  the smaller share is below one twentieth. On either line, sharing
   [at least half of both exponents](research/partial-double-support/halves.md)
   in the same gcd would contradict Fermat's descent.
   [A calculation of quadratic norms](research/partial-double-support/cube.md)

@@ -19,6 +19,10 @@ exponents to be divisible by an integer larger than that
 difference. No loop ranges over the possible values of $x$,
 $q$, $k$ or $\ell$.
 
+The [diagonal version](diagonal-lifts.md) uses the same tables
+with shifted indices. In that case we obtain a lower bound on the
+shared power.
+
 ## 1. Short ratios and two free exponents
 
 The [three incident gcds](../progression-extension/README.md#2-a-signed-norm-at-a-corner)

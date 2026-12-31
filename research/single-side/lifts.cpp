@@ -1,4 +1,4 @@
-// Finite local certificates for one partial side.
+// Finite local certificates for a single prime shared at one corner.
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
@@ -6,6 +6,7 @@
 #include <numeric>
 #include <set>
 #include <stdexcept>
+#include <string>
 #include <vector>
 using namespace std;
 using i64 = int64_t;
@@ -32,27 +33,42 @@ bool prime(int p) {
 }
 bool split(int p) { return p % 8 == 1 || p % 8 == 7; }
 int cycle(int p) { return (p - (split(p) ? 1 : -1)) / 2; }
-Elem mul(Elem x, Elem y) { return {x.a * y.a + 2 * x.b * y.b, x.a * y.b + x.b * y.a}; }
+Elem mul(Elem x, Elem y) {
+    i64 a = i64(x.a) * y.a + 2 * i64(x.b) * y.b;
+    i64 b = i64(x.a) * y.b + i64(x.b) * y.a;
+    require(0 < a && a < (i64(1) << 31) && -a < b && b < a);
+    return {int(a), int(b)};
+}
 int mod(i64 x, int p) {
     int r = x % p;
     return r < 0 ? r + p : r;
 }
-constexpr int bound = 1000000;
 // For each split prime choose one generator and both possible orientations.
 // Keep alpha^g in (1,eta) by a running unit correction. Only one extra
 // power of eta can satisfy the trace bound for t.
-vector<Model> models() {
-    vector<Elem> gen(bound);
+vector<Model> models(bool diagonal) {
+    const int bound = diagonal ? 100000000 : 1000000;
+    vector<bool> composite(bound);
+    for (int i = 2; i * i < bound; ++i)
+        if (!composite[i])
+            for (int j = i * i; j < bound; j += i)
+                composite[j] = true;
+    // Only one residue mod 8 occurs in diagonal mode.
+    auto relevant = [&](int p) {
+        return (diagonal ? p % 8 == 1 : split(p)) && !composite[p];
+    };
+    const int stride = diagonal ? 8 : 1;
+    vector<Elem> gen(bound / stride);
     for (int r = 1; r * r < 3 * bound; r += 2)
         for (int s = 1; r * r + 2 * s * s < 3 * bound; ++s) {
             int p = abs(r * r - 2 * s * s);
-            if (p >= 7 && p < bound && r * r + 2 * s * s < 3 * p)
-                gen[p] = {r * r + 2 * s * s, 2 * r * s};
+            if (p >= 7 && p < bound && relevant(p) && r * r + 2 * s * s < 3 * p)
+                gen[p / stride] = {r * r + 2 * s * s, 2 * r * s};
         }
     vector<Model> all;
     for (int p = 7; p < bound; ++p)
-        if (split(p) && prime(p)) {
-            auto [a, b] = gen[p];
+        if (relevant(p)) {
+            auto [a, b] = gen[p / stride];
             require(i64(a) * a - 2 * i64(b) * b == i64(p) * p && gcd(a, b) == 1 && b > 0);
             for (int v : {b, -b}) {
                 Elem alpha = {a, v}, w = {1, 0};
@@ -73,6 +89,10 @@ vector<Model> models() {
                         auto t = j ? mul(w, {3, 2}) : w;
                         if (t.a >= 4 * G)
                             continue;
+                        if (diagonal) {
+                            all.push_back({p, g, int(G), e + j, alpha, t, 0});
+                            continue;
+                        }
                         for (int sign : {1, -1}) {
                             if (sign == 1 && t.a >= 3 * G)
                                 continue;
@@ -174,7 +194,7 @@ struct Field {
     }
 };
 struct Test {
-    int a, b, d;
+    int a, b, d, shift;
     const byte_t *row;
 };
 struct Pair {
@@ -204,7 +224,12 @@ vector<Test> tests(const Model &z, const Stage &stage) {
         if (f.p != z.p) {
             int t = f.encode(z.t, z.G), a = f.encode(z.alpha, z.p);
             require(t == mod(z.g * a + z.e * f.eta, f.d));
-            eq.push_back({2 * a % f.d, f.eta, f.d, f.allowed[z.sign < 0].data() + t * f.d});
+            // The diagonal is the negative-sign table after exchanging b and i.
+            int shift = 0;
+            if (z.sign == 0)
+                shift = t = mod(-t, f.d);
+            eq.push_back(
+                {2 * a % f.d, f.eta, f.d, shift, f.allowed[z.sign <= 0].data() + t * f.d});
         }
     return eq;
 }
@@ -220,7 +245,7 @@ vector<Pair> base_sieve(const Model &z, const vector<Stage> &stages) {
                     int k = v.k + i * st.M, m = v.m + j * st.M;
                     bool ok = true;
                     for (auto &e : eq)
-                        if (!e.row[(i64(k) * e.a + i64(m) * e.b) % e.d]) {
+                        if (!e.row[(i64(k) * e.a + i64(m) * e.b + e.shift) % e.d]) {
                             ok = false;
                             break;
                         }
@@ -302,8 +327,12 @@ struct RStep {
                 int t = f.encode(z.t, z.G), a = f.encode(z.alpha, z.p);
                 int h = f.d / r, iv = rec[h % r];
                 int start = mod(2 * i64(a) * seed.k + i64(f.eta) * seed.m, f.d);
+                if (z.sign == 0) {
+                    t = mod(-t, f.d);
+                    start = mod(start + t, f.d);
+                }
                 eq[len++] = {&f, (2 * a % r) * iv % r, (f.eta % r) * iv % r, t, start,
-                             h,  int(z.sign < 0)};
+                             h,  int(z.sign <= 0)};
             }
         // Express all other linear forms in the first independent pair.
         int u = 0;
@@ -364,9 +393,11 @@ struct Job {
     int quality;
 };
 
-int main() {
+int main(int argc, char **argv) {
+    bool diagonal = argc == 2 && string(argv[1]) == "diagonal";
+    require(argc == 1 || diagonal);
     constexpr int N = 1531530;
-    const auto all = models();
+    const auto all = models(diagonal);
     const auto stages = setup({6, 5, 2, 3, 2, 3, 7, 2, 5, 11, 13, 2, 17}, 2600);
     require(N > (1 << 20) && stages.back().M * stages.back().r == 240 * N);
     vector<vector<Pair>> seeds(all.size());

@@ -45,33 +45,33 @@ the midpoints between $z_3$ and $z_1,z_2$. This proves the theorem.
 
 If $q$ is unshared, the only nontrivial gcd is $p^g$.
 The [two-exponent proof](../single-side/lifts.md) rules out
-both sides. On the [diagonal](../diagonal-series/) we have
-$15g<k$. In particular
+both sides. On the [diagonal](../diagonal-series/longer.md) we
+have $30g<k$. In particular
 $$
-          \ell=1\quad\Longrightarrow\quad k\ge16 .
+          \ell=1\quad\Longrightarrow\quad k\ge31 .
 $$
-More generally, we have
+More generally, for every two-prime root $x=c$ or $d$,
 $$
-                    \boxed{k+\ell\ge10.}
+                 \boxed{\max(k,\ell)\ge21,\qquad k+\ell\ge23.}
 $$
 
-Indeed, in the preceding case $k+\ell\ge17$. Otherwise write
+Indeed, in the preceding case $k+\ell\ge32$. Otherwise write
 $p^g,q^h$ for the two shared powers. Then $k,\ell\ge2$ and the
 location gives the following bounds.
 
 | Shared powers | Proven restriction | Lower bound for $k+\ell$ |
 |---|---|---:|
 | [Same side](../partial-double-support/side-twentieths.md) | $\min(g/k,h/\ell)<1/20$ | 23 |
-| [Same diagonal](../partial-double-support/diagonal-sevenths.md) | $\min(g/k,h/\ell)<1/7$ | 10 |
+| [Same diagonal](../partial-double-support/diagonal-twentieths.md) | $\min(g/k,h/\ell)<1/20$ | 23 |
 | [Different sides](twentieth.md) | $\min(g/k,h/\ell)<1/20$ and $\max(g/k,h/\ell)<2/9$ | 26 |
 | [A side and a diagonal](../mixed-lines/) | $\max(g/k,h/\ell)<1/20$ | 42 |
 
 For different sides the [one-change exclusion](../asymmetric-sides/one-change.md)
 forces two changes, so the [larger-share bound](both-sides.md)
 applies. The two exponents are at least 21 and 5, in some order.
-For the same diagonal the corresponding bounds are 8 and 2.
-Thus equality at ten requires $(k,\ell)=(8,2)$ up to exchange,
-with $g=h=1$ on the diagonal. These are necessary conditions only.
+For the same line the corresponding bounds are 21 and 2.
+Thus equality at 23 requires $(k,\ell)=(21,2)$ up to exchange,
+with $g=h=1$ on the same line. These are necessary conditions only.
 
 ## When the opposite corner is coprime
 

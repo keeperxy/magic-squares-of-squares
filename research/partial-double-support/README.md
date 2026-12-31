@@ -23,10 +23,13 @@ The [side proof](side-fifths.md) uses sixteen sextics. The
 [diagonal proof](diagonal-fifths.md) uses four forms of degree
 sixteen. Both check finite coefficient identities valid for all
 input exponents, independently of the earlier third bound.
-Further restrictions use [two different expansions on the diagonal](diagonal-sevenths.md)
-to give $\min(e/k,f/l)<1/7$ and [sixteen Laurent polynomials
-on a side](side-twentieths.md) to give $\min(e/k,f/l)<1/20$.
-The latter uses [a lower bound on the denominator](small-support.md).
+The [diagonal estimate of one seventh](diagonal-sevenths.md)
+is a step toward a common **one-twentieth bound**.
+The [side proof](side-twentieths.md) uses sixteen Laurent forms,
+and the [diagonal proof](diagonal-twentieths.md) uses eight.
+For $M=\gcd(G,x/G)$ the required inputs are
+[$M>20000$ on a side](small-support.md) and
+[$M>10^6$ on the diagonal](small-diagonal.md).
 
 For a side the [uniform bound](../double-series/height.md)
 is $\log\log x<600$, even if only the seven incident roots are

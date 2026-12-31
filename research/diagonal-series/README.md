@@ -27,6 +27,14 @@ give $G\ge5329$, with $p>100000$ whenever $g$ is odd.
 [A comparison of three exponent classes](../single-side/matching.md)
 then raises the general lower bound to $G\ge7921$.
 
+**Stronger result.** The [two-exponent sieve](../single-side/diagonal-lifts.md)
+uses the theorem here and the [finite-place bound](../single-height/)
+to give $G>10^8$. Then [two further Laurent forms](longer.md)
+give $30g<k$. These improvements apply after the proof below.
+On the fixed curve, [the spaces of functions with small poles](simple-poles.md)
+explain the triple pole in the height proof. The [three square classes](square-classes.md)
+remain independent upon specialization.
+
 The proof removes $q^\ell$ from the denominators of **two more
 square roots**, using both side midpoints away from $x$. This
 gives an eight-column expansion at a prime above $p$. A family
