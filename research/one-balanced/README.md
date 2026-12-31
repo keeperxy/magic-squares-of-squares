@@ -29,7 +29,8 @@ is separate.
   They are $5\bmod8$ precisely when $e/P\equiv9\bmod16$.
 * **Sizes at all heights.** The [three-slot argument](advance.md)
   strengthens the [product bounds](bounds.md). At a corner
-  $e>2^{-116}P^{10}$, and at an edge $e>2^{-27}P^5$. Conversely
+  $e>2^{-116}P^{10}$. At an edge a [further calculation](advance-opposite.md)
+  gives $e>2^{-81/5}P^{51/10}$ and $e>2^{-683/4}P^{21/4}$. Conversely
   [each full block](advance-individual.md) must satisfy $e<(8Q_i)^{35/3}$.
   The number of grids with $e\le H$ is at most $H^{1/10+o(1)}$ for
   [corners](advance-corner.md) and $H^{2/11+o(1)}$ for
@@ -43,8 +44,8 @@ using just $P$ and its Gaussian factor. In the edge case the
 [certificate](sieve.py) combines this with character conditions
 at the full primes and at auxiliary primes away from the center.
 For **odd** $k$ and an omitted edge, it gives **$P>10^9$** with
-no height bound on the full blocks. The [edge bound](advance-edge.md)
-then forces $e>10^{45}/2^{27}>7\cdot10^{36}$. See [reproduction and output](sieve.md#5-completed-calculation).
+no height bound on the full blocks. The [edge bound](advance-opposite.md)
+then forces $e>10^{41}$. See [reproduction and output](sieve.md#5-completed-calculation).
 
 The edge case above the computed range, the edge case with even
 $k$, and the corner case remain open. The all-height restrictions
