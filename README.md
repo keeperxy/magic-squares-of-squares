@@ -315,6 +315,14 @@ in Long's research notes.
   A [paired sign calculation](research/four-prime-extension/)
   also works for a matching block with several primes when their
   axial signs agree.
+- When one [projective vertex is the cube of another](research/hadamard/cube-relations.md),
+  the [prime classes in the six rows](research/cube-extension/)
+  require at least 24 or 28 distinct center primes for an unchanged
+  corner and at least 36 for an unchanged edge. In the last case
+  the [outer lines](research/cube-extension/outer-branches.md)
+  raise this to 128 at sufficiently large heights. A
+  [disk algorithm](research/cube-extension/enumeration.md)
+  gives a theoretical complexity bound for this special family.
 - [No proportional pair in ratio two](research/phase-square/) proves that
   one offset phase cannot be the square or inverse square of another.
   The proof includes a quartic-field descent for two edges.
