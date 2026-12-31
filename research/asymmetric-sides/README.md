@@ -32,6 +32,12 @@ pattern for two partial powers. The two sides must agree with
 one another and disagree with the diagonal in the sense of §1.
 This computer-assisted argument uses only the seven roots above.
 
+For the remaining two-change pattern both slopes $2r-1,2s-1$
+[exceed 42](two-changes-range.md), using the
+[product lower bound](two-change-product.md).
+When both are at least $10^{10}$, the
+[reversed evaluations](reversed-jets.md) give $AB<2^{29}$.
+
 This page proves the first step for two partial powers.
 The [discriminant argument](unbounded.md) controls the cases in
 which both ratios grow. The final step uses two gaps in a single

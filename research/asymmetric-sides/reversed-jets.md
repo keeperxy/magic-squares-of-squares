@@ -454,4 +454,3 @@ $$
 $$
 Hence (7) implies $0.0037996H<0.110131+3\cdot10^{-8}H$,
 contrary to $H\ge29$. This proves (1).
-
