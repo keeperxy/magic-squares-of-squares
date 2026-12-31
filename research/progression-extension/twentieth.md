@@ -15,6 +15,8 @@ $$
 If the pair of lines primitive at $p$ has the same relative
 sign at both primes, then $a/k<1/20$ independently of $b/j$.
 The analogous assertion holds upon exchanging the sides.
+With two sign changes the [follow-up proof](both-sides.md) also
+bounds the larger fraction by $\max(a/k,b/j)<2/9$.
 
 Write $P=p^k$, $Q=q^j$, $M=AB$, $\rho=2k/a-1$ and
 $\sigma=2j/b-1$. The [trace bounds](partial.md) give
