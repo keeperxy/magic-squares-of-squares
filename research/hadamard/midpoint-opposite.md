@@ -15,7 +15,9 @@ prime-power block $N$. The two nonmatching directions are unrestricted.
 root gcds at $1\pm a$ is nonsquare.
 
 The [next four intervals](midpoint-sectors.md) extend the range through
-$5k/7$. For $m=0$ see the earlier proofs for
+$5k/7$. The [steep interval](midpoint-steep.md) also covers
+all $5k/7<\delta m<k$ in the orientation of §1.
+For $m=0$ see the earlier proofs for
 [one orientation](split-y-13.md) and [the other](split-y-31.md).
 For equal endpoint signs see [the companion calculation](midpoint-equal.md).
 Here an explicit set of Laurent polynomials detects the first

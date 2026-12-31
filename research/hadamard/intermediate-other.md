@@ -39,9 +39,8 @@ negating $d$ preserves $m$, exchanges the axes and switches the
 comparison of the missing edge signs. Thus, with the
 [opposite-sign result](steep-edge.md), both products are nonsquares
 in the indicated ranges for four center primes.
-The [middle interval](intermediate-middle.md) and
-[large indices](intermediate-high.md) extend this conclusion
-to all $-k<m<3k/5$ with $m\ne0$ and to $11k/12\le m<k$.
+The [full subdivision](intermediate-further.md#consequence-for-both-axes)
+now extends this conclusion to every $0<|m|<k$ in this configuration.
 
 ## 1. The sign at the exceptional prime
 
