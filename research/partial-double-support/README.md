@@ -10,6 +10,9 @@ The [full-power exclusion](../full-double-support/) now shows
 that both exponents in this gcd must be strictly partial.
 The [elementary descent](halves.md) also gives
 $\min(e/k,f/l)<1/2$.
+The [side quadrics](common-side.md), [diagonal quartics](common-diagonal.md)
+and [unit calculation](cube.md) sharpen this to
+**$\min(e/k,f/l)<1/3$**, with no upper limit on the exponents.
 For a side the [uniform bound](../double-series/height.md)
 is $\log\log x<600$, even if only the seven incident roots are
 required. A [Laurent reduction](../double-reduction/) and
@@ -22,6 +25,10 @@ gives $\log\log x<10^8$ for all shares and either pair of midpoint
 signs. This includes the [bounded-ratio reduction](../diagonal-reduction/)
 and the [unused midpoint sign](../diagonal-boundary/) on the
 resulting curves.
+For more than two primes, the [two-midpoint construction](../diagonal-jets-multiple/)
+gives a bound under explicit conditions on the orientations,
+midpoint signs and shares. A [small additional factor](../diagonal-jets-multiple/exceptions.md)
+may have completely independent signs.
 
 ## Setting
 

@@ -67,7 +67,7 @@ opposite. The following restrictions concern the remaining cases.
   A [four-term truncation](../diagonal-series/height.md) then
   gives effective finiteness for that diagonal.
   If the [same gcd carries both primes](../partial-double-support/),
-  [at least one share is below half](../partial-double-support/halves.md).
+  [at least one share is below a third](../partial-double-support/cube.md).
   On a side we then have [a bound of $\log\log x<600$](../double-series/height.md)
   using just seven roots. On a diagonal the [fixed jet argument](../diagonal-jets/)
   gives $\log\log x<10^8$ with one more midpoint. This covers

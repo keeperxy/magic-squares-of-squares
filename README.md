@@ -222,11 +222,16 @@ in Long's research notes.
   for seven roots. On either a side or a diagonal, sharing
   [at least half of both exponents](research/partial-double-support/halves.md)
   in the same gcd would contradict Fermat's descent.
+  [A calculation of quadratic norms](research/partial-double-support/cube.md)
+  forces one of these shares below a third.
   The [last half-power pattern](research/mixed-halves/) on a
   side and a diagonal is also impossible. If the diagonal carries
   both primes, [sixteen Taylor expansions on a genus-five curve](research/diagonal-jets/)
   combine with a [finite list of plane curves](research/diagonal-reduction/)
   to give an explicit height bound at every ratio.
+  With both extra midpoints, [interpolation for several primes](research/diagonal-jets-multiple/)
+  permits [up to six classes of signs](research/diagonal-jets-multiple/complementary.md)
+  under explicit conditions on the shares.
   [At most one corner](research/progression-descent/match-lifting.md)
   can have two incident progressions in the same Pell orbit.
   The [finite check](research/progression-descent/match-certificate.md)
