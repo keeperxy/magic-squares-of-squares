@@ -55,7 +55,8 @@ each have at least three prime factors counted with multiplicity.
 If either has just two distinct primes, it must share a prime
 with another of the four roots. [Neither prime power can be
 shared in full](research/progression-extension/no-whole-power.md).
-In that case it has [at least 23 prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities).
+In that case it has [at least 32 prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities),
+or at least 42 if both primes are shared.
 A [two-exponent argument](research/single-side/lifts.md)
 rules out sharing just one prime with a neighboring corner.
 If one exponent is 1, the other is [at least 31](research/diagonal-series/longer.md).

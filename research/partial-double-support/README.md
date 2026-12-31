@@ -31,6 +31,15 @@ For $M=\gcd(G,x/G)$ the required inputs are
 [$M>20000$ on a side](small-support.md) and
 [$M>10^6$ on the diagonal](small-diagonal.md).
 
+A second family of forms gives the stronger conclusion
+$$
+                       \boxed{\max(e/k,f/l)<1/20}
+$$
+on [a side](side-slopes/high.md) and on
+[the diagonal](diagonal-strips.md). These arguments handle an
+unbounded slope by proving that entire coefficient series vanish.
+In particular $k,l\ge21$.
+
 For a side the [uniform bound](../double-series/height.md)
 is $\log\log x<600$, even if only the seven incident roots are
 required. A [Laurent reduction](../double-reduction/) and

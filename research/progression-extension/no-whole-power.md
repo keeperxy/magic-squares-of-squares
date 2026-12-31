@@ -52,26 +52,25 @@ $$
 $$
 More generally, for every two-prime root $x=c$ or $d$,
 $$
-                 \boxed{\max(k,\ell)\ge21,\qquad k+\ell\ge23.}
+                 \boxed{\max(k,\ell)\ge21,\qquad k+\ell\ge32.}
 $$
-
-Indeed, in the preceding case $k+\ell\ge32$. Otherwise write
-$p^g,q^h$ for the two shared powers. Then $k,\ell\ge2$ and the
-location gives the following bounds.
+When **both** primes occur in the three gcds, $k+\ell\ge42$.
+Here is the breakdown with $p^g,q^h$ the shared powers.
 
 | Shared powers | Proven restriction | Lower bound for $k+\ell$ |
 |---|---|---:|
-| [Same side](../partial-double-support/side-twentieths.md) | $\min(g/k,h/\ell)<1/20$ | 23 |
-| [Same diagonal](../partial-double-support/diagonal-twentieths.md) | $\min(g/k,h/\ell)<1/20$ | 23 |
-| [Different sides](twentieth.md) | $\min(g/k,h/\ell)<1/20$ and $\max(g/k,h/\ell)<2/9$ | 26 |
+| [Same side](../partial-double-support/side-slopes/high.md) | $\max(g/k,h/\ell)<1/20$ | 42 |
+| [Same diagonal](../partial-double-support/diagonal-strips.md) | $\max(g/k,h/\ell)<1/20$ | 42 |
+| [Different sides](../asymmetric-sides/two-changes-range.md) | $\max(g/k,h/\ell)<2/51$ | 52 |
 | [A side and a diagonal](../mixed-lines/) | $\max(g/k,h/\ell)<1/20$ | 42 |
 
 For different sides the [one-change exclusion](../asymmetric-sides/one-change.md)
-forces two changes, so the [larger-share bound](both-sides.md)
-applies. The two exponents are at least 21 and 5, in some order.
-For the same line the corresponding bounds are 21 and 2.
-Thus equality at 23 requires $(k,\ell)=(21,2)$ up to exchange,
-with $g=h=1$ on the same line. These are necessary conditions only.
+forces two changes. The [product lower bound](../asymmetric-sides/two-change-product.md)
+and the range estimate give $2k/g-1,2\ell/h-1>50$, hence
+$k,\ell\ge26$. In each other row both exponents are at least 21.
+Thus equality at 32 requires $(k,\ell)=(31,1)$ up to exchange,
+with just $p$ shared on the diagonal. These are necessary
+conditions only.
 
 ## When the opposite corner is coprime
 

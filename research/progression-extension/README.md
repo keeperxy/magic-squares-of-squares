@@ -22,7 +22,8 @@ must occur **partly** in one of its three progression gcds.
 Moreover, [neither prime power can occur in full](no-whole-power.md).
 Thus both primes still divide the quotient by all three gcds.
 For such a root the [sum of the two exponents](no-whole-power.md#two-consequences-for-multiplicities)
-is at least **23**, and one exponent is at least 21. If only one prime is shared it must occur
+is at least **32**, rising to **42** if both primes are shared.
+If only one prime is shared it must occur
 [on the diagonal](../single-side/lifts.md).
 There is now [an effective upper bound](two-prime-height.md)
 $\log\log x<780$ for all remaining ways of sharing primes, including
@@ -58,8 +59,10 @@ opposite. The following restrictions concern the remaining cases.
   sharpens this to $x<10^{10^{29}}$. Moreover
   [at least one share is below one twentieth](twentieth.md).
   The [one-change exclusion](../asymmetric-sides/one-change.md)
-  makes the [two-ninths bound on both shares](both-sides.md) unconditional
-  in this case. The [product $G_1G_2$ exceeds $2^{28}$](../asymmetric-sides/two-change-product.md).
+  makes the [two-ninths bound](both-sides.md) apply to both shares.
+  Combining the [product bound](../asymmetric-sides/two-change-product.md)
+  with the [slope estimate](../asymmetric-sides/two-changes-range.md)
+  now gives $\max(g/k,h/\ell)<2/51$.
   A [partial and a full power](../full-side-pair/)
   on different sides are impossible, again using just seven roots.
 * For a partial side and a partial diagonal the
@@ -90,8 +93,9 @@ opposite. The following restrictions concern the remaining cases.
   and [two further forms](../diagonal-series/longer.md) yield
   $p^g>10^8$ and $30g<k$.
   If the [same gcd carries both primes](../partial-double-support/),
-  the smaller share is [below one twentieth on a side](../partial-double-support/side-twentieths.md)
-  and [below one twentieth on a diagonal](../partial-double-support/diagonal-twentieths.md).
+  both shares are below one twentieth, whether on
+  [a side](../partial-double-support/side-slopes/high.md) or
+  [a diagonal](../partial-double-support/diagonal-strips.md).
   On a side we then have [a bound of $\log\log x<600$](../double-series/height.md)
   using just seven roots. On a diagonal the [two evaluation points](../diagonal-jets/quotient.md)
   give $\log\log x<780$ with one more midpoint. This covers
