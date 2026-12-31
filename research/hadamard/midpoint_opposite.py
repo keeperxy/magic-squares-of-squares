@@ -54,7 +54,7 @@ def basis(delta, sign, cap):
     return [[mon(), Y, S, V, *real], [mon(), Y, Sc, Vc, *real]]
 
 
-def check_local(coeff, delta, sign, rays, lead):
+def check_local(coeff, delta, sign, rays, lead, step=4):
     if delta == 1:
         offsets = (
             ((0, 0), (0, 0), (0, 0), (0, 0), (3, 5), (4, 4), (5, 3)),
@@ -90,19 +90,30 @@ def check_local(coeff, delta, sign, rays, lead):
     if edge:
         D = lcm(*(c.denominator for c in edge.values()))
         assert D.bit_count() == 1
-        assert all((i - min(edge)) % 4 == 0 for i in edge)
-        poly = [int(D * edge.get(i, 0)) for i in range(min(edge), max(edge) + 1, 4)]
+        assert all((i - min(edge)) % step == 0 for i in edge)
+        poly = [int(D * edge.get(i, 0)) for i in range(min(edge), max(edge) + 1, step)]
     return value[lead], poly
 
 
 def det(rows):
-    if not rows:
-        return 1
-    return sum(
-        (-1) ** i * c * det([row[:i] + row[i + 1 :] for row in rows[1:]])
-        for i, c in enumerate(rows[0])
-        if c
-    )
+    # Fraction-free elimination also handles the larger boundary polynomials.
+    n = len(rows)
+    sign, prev = 1, 1
+    for i in range(n - 1):
+        pivot = next((k for k in range(i, n) if rows[k][i]), None)
+        if pivot is None:
+            return 0
+        if pivot != i:
+            rows[i], rows[pivot] = rows[pivot], rows[i]
+            sign = -sign
+        top = rows[i]
+        for j in range(i + 1, n):
+            below = rows[j]
+            for k in range(i + 1, n):
+                below[k], rem = divmod(top[i] * below[k] - below[i] * top[k], prev)
+                assert rem == 0
+        prev = top[i]
+    return sign * rows[-1][-1]
 
 
 def resultant(first, second):

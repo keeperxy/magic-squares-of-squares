@@ -64,14 +64,14 @@ def pole_basis(cap):
             [mon(), y, mon(), tau*z**2*ui**4, *real]]
 
 
-def check_pole(coeff):
+def check_pole(coeff, depth=30):
     # Separate the coefficient of conjugate(S) with pole order at most 5.
-    basis = pole_basis(30)
+    basis = pole_basis(depth)
     value = defaultdict(int)
     for i, j, m, c, k in terms(coeff):
         block = int(m >= 4 or (k and m in (2, 3)))
         start = j-2*i-4*(k and m == 1)
-        assert 5*block-start <= 31
+        assert 5*block-start <= depth+1
         for (n, w, h), v in basis[k][m].items():
             if start+n < 5*block:
                 value[block, start+n, i+w, h] += c*v
