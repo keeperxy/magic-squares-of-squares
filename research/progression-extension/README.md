@@ -21,7 +21,8 @@ If either has just two distinct prime divisors, a prime power
 must occur **partly** in one of its three progression gcds.
 Moreover, [neither prime power can occur in full](no-whole-power.md).
 Thus both primes still divide the quotient by all three gcds.
-Neither $c$ nor $d$ can be the product of two primes.
+For such a root the [sum of the two exponents](no-whole-power.md#two-consequences-for-multiplicities)
+is at least five, and at least eight if either exponent is one.
 
 For $x=p^kq^\ell$ at either of these two corners, write $G_1,G_2$
 for its gcds with the two neighbors, $G_3$ for the gcd with its
@@ -59,8 +60,9 @@ opposite. The following restrictions concern the remaining cases.
   If the [same gcd carries both primes](../partial-double-support/),
   [at least one share is below half](../partial-double-support/halves.md).
   On a side we then have [a bound of $\log\log x<600$](../double-series/height.md)
-  using just seven roots. This completes the [height bound when
-  the opposite corner is coprime](no-whole-power.md#when-the-opposite-corner-is-coprime).
+  using just seven roots. On a diagonal the [fixed jet argument](../diagonal-jets/)
+  gives $\log\log x<10^8$ with one more midpoint. This covers
+  every instance of a single nontrivial gcd.
 * For equal shares, the [reciprocal curves](../third-pair/) give
   an independent exclusion of $1/3$. For $1/5$ the
   [genus-eight calculation](../fifth-pair/) determines every

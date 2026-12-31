@@ -56,8 +56,12 @@ $x$. For $k+\ell=4$ the only possibility is $k=\ell=2$ and
 both primes must be shared. They cannot be shared on two
 different sides by [the separation theorem](../paired-pade/separation.md).
 The [half-power descent](../partial-double-support/halves.md)
-also excludes both in one gcd. This leaves a side and a diagonal
-for that multiplicity.
+also excludes both in one gcd. The last pattern, on a side
+and a diagonal, is excluded by [two quadratic identities](../mixed-halves/).
+Consequently
+$$
+                    \boxed{k+\ell\ge5.}
+$$
 
 ## When the opposite corner is coprime
 

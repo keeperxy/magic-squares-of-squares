@@ -17,6 +17,12 @@ required. A [Laurent reduction](../double-reduction/) and
 ratios. The [large-ratio argument](../double-series/) uses two
 different truncations to avoid a possible cancellation at 2.
 
+For a diagonal, [interpolation on a conic](../diagonal-jets/)
+gives $\log\log x<10^8$ for all shares and either pair of midpoint
+signs. This includes the [bounded-ratio reduction](../diagonal-reduction/)
+and the [unused midpoint sign](../diagonal-boundary/) on the
+resulting curves.
+
 ## Setting
 
 Use the notation of the [two-prime theorem](../progression-extension/two-primes.md).

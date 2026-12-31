@@ -55,7 +55,7 @@ each have at least three prime factors counted with multiplicity.
 If either has just two distinct primes, it must share a prime
 with another of the four roots. [Neither prime power can be
 shared in full](research/progression-extension/no-whole-power.md).
-In that case it has at least four prime factors with multiplicity.
+In that case it has [at least five prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities).
 If the opposite coefficient corner is coprime to this two-prime
 root $x$, then [all possible patterns of sharing](research/progression-extension/no-whole-power.md#when-the-opposite-corner-is-coprime)
 give $\log\log x<10^{10}$. When the only shared factor is a
@@ -220,6 +220,11 @@ in Long's research notes.
   for seven roots. On either a side or a diagonal, sharing
   [at least half of both exponents](research/partial-double-support/halves.md)
   in the same gcd would contradict Fermat's descent.
+  The [last half-power pattern](research/mixed-halves/) on a
+  side and a diagonal is also impossible. If the diagonal carries
+  both primes, [sixteen Taylor expansions on a genus-five curve](research/diagonal-jets/)
+  combine with a [finite list of plane curves](research/diagonal-reduction/)
+  to give an explicit height bound at every ratio.
   [At most one corner](research/progression-descent/match-lifting.md)
   can have two incident progressions in the same Pell orbit.
   The [finite check](research/progression-descent/match-certificate.md)
