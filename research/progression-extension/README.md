@@ -33,7 +33,10 @@ opposite. The following restrictions concern the remaining cases.
   [finite obstruction](../pair-local/) apply to additional cases.
   Even for [seven roots](../asymmetric-sides/) the
   [two-gap argument](../asymmetric-sides/finiteness.md)
-  gives finiteness for all shares together.
+  gives finiteness for all shares together. The
+  [effective argument](../asymmetric-sides/height.md) gives
+  $\log\log x<10^{10}$. A [partial and a full power](../full-side-pair/)
+  on different sides are impossible, again using just seven roots.
 * For a partial side and a partial diagonal the
   [sign restrictions](../side-diagonal/) and
   [rational cubics](../side-diagonal/height.md) give effective
@@ -43,9 +46,9 @@ opposite. The following restrictions concern the remaining cases.
 * With only one nontrivial gcd, a side carrying just $p^g$ obeys
   [two exponent inequalities](partial-side.md). The
   [reciprocal determinant](../single-side/) strengthens them to
-  $6g<k$ and $p^g<10^6$. The [gcd seven obstruction](../single-side/seven.md)
+  $6g<k$ and $p^g<10^6$. The [elliptic exclusions](../single-side/classes.md)
   and the [height bound](../single-side/height.md) give
-  $p^g\ge17$ and effective finiteness. For a diagonal the
+  $p^g\ge71$ and effective finiteness. For a diagonal the
   [two other midpoints](../diagonal-series/) give $15g<k$ for
   both signs of the [diagonal factorization](../partial-diagonal/).
   A [four-term truncation](../diagonal-series/height.md) then

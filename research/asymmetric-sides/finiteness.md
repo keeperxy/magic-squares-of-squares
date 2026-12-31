@@ -23,7 +23,8 @@ This includes the two partial side gcds at either of the two
 largest coefficient corners of a primitive magic square of
 nine distinct positive squares. The two remaining midpoints
 are not required. The proof gives no height cutoff and does
-not exclude isolated solutions.
+not exclude isolated solutions. The [effective version](runge.md)
+uses the two gaps below and gives a [numerical bound](height.md).
 
 ## 1. Reduction to the large exponents
 

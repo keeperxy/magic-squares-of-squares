@@ -19,7 +19,12 @@ $$
 $$
 
 **Main result.** There are [only finitely many such septuples](finiteness.md)
-even with both ratios unrestricted. This page proves the first step.
+even with both ratios unrestricted. The [Runge argument](runge.md)
+and [explicit estimate](height.md) give $\log\log x<10^{10}$
+with natural logarithms. When exactly one of the powers is
+shared in full, [no such septuple exists](../full-side-pair/).
+
+This page proves the first step for two partial powers.
 The [discriminant argument](unbounded.md) controls the cases in
 which both ratios grow. The final step uses two gaps in a single
 series and a nonvanishing argument at 2.

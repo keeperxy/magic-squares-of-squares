@@ -57,8 +57,10 @@ partly in its gcd with another of the four roots. When the two
 primes are shared partly on different sides of the coefficient
 array, the larger fraction of an exponent shared must exceed
 [six fifths of the smaller](research/paired-pade/separation.md).
-For these two partial sides, [only finitely many configurations](research/asymmetric-sides/finiteness.md)
-are possible even with just seven of the nine squares.
+For these two partial sides, [an explicit height bound](research/asymmetric-sides/height.md)
+holds even with just seven of the nine squares. Sharing one whole
+power and one partial power on [different sides](research/full-side-pair/)
+is impossible.
 If just one prime is shared, there is an effective height bound
 both for a [side](research/single-side/height.md) and for a
 [diagonal](research/diagonal-series/height.md). In the latter case
@@ -201,13 +203,15 @@ in Long's research notes.
   With [only seven of the roots](research/asymmetric-sides/),
   [two simultaneous truncations](research/asymmetric-sides/finiteness.md)
   rule out the last [limiting ratio](research/asymmetric-sides/unbounded.md).
+  A [Runge argument](research/asymmetric-sides/runge.md) makes
+  the finiteness proof effective.
   With a [partial side and a partial diagonal](research/side-diagonal/),
   the [height bounds](research/side-diagonal/height.md)
   cover comparable large exponent ratios and
   [all equal rational ratios](research/side-diagonal/weighted.md).
   With [only one nontrivial gcd on a side](research/single-side/),
   if it is a power of one prime, its share is below one sixth
-  and the gcd is [at least 17](research/single-side/seven.md)
+  and the gcd is [at least 71](research/single-side/classes.md)
   and below a million. The
   [rational cubic](research/single-side/height.md) gives an
   effective upper bound for the whole grid in that case.

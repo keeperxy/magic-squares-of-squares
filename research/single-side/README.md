@@ -22,8 +22,9 @@ finiteness, with $\log\log x<240000$. The
 [half-trace numerator](square-trace.md) cannot be a square.
 At $G=7$ a [Jacobi symbol argument](rotations.md) leaves just
 two residue classes of the two exponents. An
-[elliptic projection](seven.md) rules out both, so in fact
-$17\le G<10^6$.
+[elliptic projection](seven.md) rules out both. A
+[rank and reduction argument](classes.md) for the next 25
+models then gives $71\le G<10^6$.
 
 The [Padé argument](pade.md) gives the inequalities used in §3
 and the uniform bound for $k>6g$. The [certificate](verify.py)
