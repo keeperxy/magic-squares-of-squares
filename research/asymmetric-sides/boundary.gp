@@ -24,6 +24,10 @@ row(n,i)={
   E=4^(2*d)*[B,A,C,R];
   if(denominator(E)!=1,error("integrality",n,i));
   for(j=1,4,if(vecsum(abs(Vec(E[j])))>2^(40*n),error("height",n,i)));
+  if(denominator(B)!=1,error("integral b",n,i));
+  E=4^(2*n-d+1)*[B,A,C,R];
+  if(denominator(E)!=1,error("smaller denominator",n,i));
+  for(j=1,4,if(vecsum(abs(Vec(E[j])))>2^(15*n+4)*(2*d+1)*(d+1)^6,error("refined height",n,i)));
   E
 };
 test(n)={

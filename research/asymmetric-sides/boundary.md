@@ -46,6 +46,10 @@ $\rho/n\to2$ and $\sigma/n\to4$, both strictly inside the
 required interval after normalization by $n$. This proves
 the theorem once (1) is established.
 
+The [explicit large-slope estimate](numerical.md) uses the same
+four rows with a smaller common denominator. It gives $A<2^{108}$
+for $A\ge B$ and $\rho\ge10000$ in either sign pattern.
+
 ## 1. A common local branch
 
 Here are the hypotheses on the coordinates used below. They
