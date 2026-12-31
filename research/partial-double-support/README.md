@@ -8,6 +8,14 @@ restrictions from that.
 
 The [full-power exclusion](../full-double-support/) now shows
 that both exponents in this gcd must be strictly partial.
+The [elementary descent](halves.md) also gives
+$\min(e/k,f/l)<1/2$.
+For a side the [uniform bound](../double-series/height.md)
+is $\log\log x<600$, even if only the seven incident roots are
+required. A [Laurent reduction](../double-reduction/) and
+[analysis of the boundary](../double-boundary/) handle bounded
+ratios. The [large-ratio argument](../double-series/) uses two
+different truncations to avoid a possible cancellation at 2.
 
 ## Setting
 
@@ -84,9 +92,8 @@ Section 5 explains why these restrictions do not close the case.
 Choose the sign of $z_j$ so that $w_i,w_j$ have the same orders at the
 two places over $q$. Both are $\pm l$ there since the lines are
 primitive. If they also had the same orders over $p$, then $w_i/w_j$
-would be a unit, so the two lines would lie in one unit orbit. This
-contradicts the [one-step theorem](../progression-descent/one-step.md)
-at the two largest corners. So at the places over $p$ the orders of
+would be a unit. The [primitive trace calculation](../double-series/README.md#1-the-common-variable-and-height-recurrence)
+rules this out using just the seven roots. So at the places over $p$ the orders of
 $w_i$ are $(k,-k)$ and those of $w_j$ are $(-k,k)$.
 
 Hence $w_iw_j$ has orders $0$ over $p$ and $(2l,-2l)$ over $q$, and

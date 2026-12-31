@@ -55,16 +55,14 @@ each have at least three prime factors counted with multiplicity.
 If either has just two distinct primes, it must share a prime
 with another of the four roots. [Neither prime power can be
 shared in full](research/progression-extension/no-whole-power.md).
-When the two
-primes are shared partly on different sides of the coefficient
-array, the larger fraction of an exponent shared must exceed
-[six fifths of the smaller](research/paired-pade/separation.md).
-For these two partial sides, [an explicit height bound](research/asymmetric-sides/height.md)
-holds even with just seven of the nine squares.
-If just one prime is shared, there is an effective height bound
-both for a [side](research/single-side/height.md) and for a
-[diagonal](research/diagonal-series/height.md). In the latter case
-the [shared fraction is below one fifteenth](research/diagonal-series/).
+In that case it has at least four prime factors with multiplicity.
+If the opposite coefficient corner is coprime to this two-prime
+root $x$, then [all possible patterns of sharing](research/progression-extension/no-whole-power.md#when-the-opposite-corner-is-coprime)
+give $\log\log x<10^{10}$. When the only shared factor is a
+power of one prime on the diagonal, its [share of the exponent
+is below one fifteenth](research/diagonal-series/) and there is
+also an [explicit height bound](research/diagonal-series/height.md).
+
 If the least entry is $M$, the [greatest entry](research/progression-descent/grid-height.md)
 is less than $M^{31/10}$. This uses all nine squares and three
 [exact power series calculations](research/progression-descent/grid_height.py).
@@ -196,7 +194,7 @@ in Long's research notes.
   [$\mathbb Q(\sqrt2)$](research/side-sextic/) and
   [$\mathbb Q(\sqrt{17})$](research/diagonal-seventeen/).
   For [two partial sides](research/paired-pade/separation.md),
-  equal gcd shares are excluded for all exponents by combining
+  the larger share exceeds six fifths of the smaller by combining
   [local orders](research/side-agreement/),
   [residue classes](research/pair-local/) and two reciprocal
   [Padé approximants](research/paired-pade/).
@@ -215,6 +213,13 @@ in Long's research notes.
   and below a million. The
   [rational cubic](research/single-side/height.md) gives an
   effective upper bound for the whole grid in that case.
+  If one side carries **both primes**, a [reduction to plane
+  curves](research/double-reduction/), a [boundary argument](research/double-boundary/)
+  and [two series in the same variable](research/double-series/)
+  give [a uniform height bound](research/double-series/height.md)
+  for seven roots. On either a side or a diagonal, sharing
+  [at least half of both exponents](research/partial-double-support/halves.md)
+  in the same gcd would contradict Fermat's descent.
   [At most one corner](research/progression-descent/match-lifting.md)
   can have two incident progressions in the same Pell orbit.
   The [finite check](research/progression-descent/match-certificate.md)

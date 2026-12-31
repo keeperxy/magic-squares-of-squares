@@ -57,8 +57,10 @@ opposite. The following restrictions concern the remaining cases.
   A [four-term truncation](../diagonal-series/height.md) then
   gives effective finiteness for that diagonal.
   If the [same gcd carries both primes](../partial-double-support/),
-  each power forces a divisibility in the coordinates contributed
-  by the other prime.
+  [at least one share is below half](../partial-double-support/halves.md).
+  On a side we then have [a bound of $\log\log x<600$](../double-series/height.md)
+  using just seven roots. This completes the [height bound when
+  the opposite corner is coprime](no-whole-power.md#when-the-opposite-corner-is-coprime).
 * For equal shares, the [reciprocal curves](../third-pair/) give
   an independent exclusion of $1/3$. For $1/5$ the
   [genus-eight calculation](../fifth-pair/) determines every

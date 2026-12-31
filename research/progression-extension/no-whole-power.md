@@ -55,3 +55,30 @@ of its two primes. This proves $k+\ell\ge4$ for every two-prime
 $x$. For $k+\ell=4$ the only possibility is $k=\ell=2$ and
 both primes must be shared. They cannot be shared on two
 different sides by [the separation theorem](../paired-pade/separation.md).
+The [half-power descent](../partial-double-support/halves.md)
+also excludes both in one gcd. This leaves a side and a diagonal
+for that multiplicity.
+
+## When the opposite corner is coprime
+
+**Corollary.** If $x=c$ or $d$ has exactly two distinct primes
+and $G_3=1$, then, with natural logarithms,
+$$
+                          \log\log x<10^{10}.
+$$
+This is an effective finiteness result for the primitive grids
+in this case. All roots are below $2x$ by the corner equations.
+The bound is much too large for enumeration.
+
+Indeed, the theorem leaves only strictly partial powers in
+the two neighboring gcds, at least one of which is nontrivial.
+The following three cases exhaust the possibilities.
+
+| Primes shared with neighbors | Upper bound for $\log\log x$ |
+| --- | ---: |
+| Only one prime | [240000](../single-side/height.md) |
+| Both in the same gcd | [600](../double-series/height.md) |
+| Both in different gcds | [$10^{10}$](../asymmetric-sides/height.md) |
+
+The last two estimates require just the seven roots on the
+three progressions through $x$, once the gcd pattern is given.
