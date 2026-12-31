@@ -7,7 +7,7 @@ magic square of nine distinct positive squares with center $e^2$.
 
 **Theorem.** Suppose both products $L_a,L_b$ of the outer root
 gcds are nonsquare. If a vertex has reduced denominator $n=P^3$
-for a prime power $P=p^k$ with $k$ even, then $P>10^9$.
+for a prime power $P=p^k$ with $k$ even, then $P>10^{10}$.
 There are no restrictions on the other center primes.
 
 ## 1. Consequences for four center primes
@@ -45,11 +45,12 @@ The following are lower bounds on the **center root**.
 |---|---:|---|---:|---:|
 | Edge | 1 | odd | $P>10^9$ | $e>1.5\cdot10^{67}$ |
 | Edge | 1 | even | $P>10^{16}$ | $e>1.5\cdot10^{123}$ |
-| Edge | 3 | either | $P>10^9$ | $e>7\cdot10^{36}$ |
+| Edge | 3 | odd | $P>10^9$ | $e>7\cdot10^{36}$ |
+| Edge | 3 | even | $P>10^{10}$ | $e>7\cdot10^{41}$ |
 | Corner | 1 | odd | $P>10^8$ | $e>9\cdot10^{70}$ |
 | Corner | 1 | even | $P>10^{16}$ | $e>9\cdot10^{206}$ |
 | Corner | 3 | odd | $P>10^7$ | $e>7\cdot10^{54}$ |
-| Corner | 3 | even | $P>10^9$ | $e>7\cdot10^{72}$ |
+| Corner | 3 | even | $P>10^{10}$ | $e>7\cdot10^{81}$ |
 
 For $m=1$ the tables in [edge-index.md](edge-index.md) and
 [other-axis.md](other-axis.md) apply. For $m=3$ combine the theorem
@@ -75,7 +76,7 @@ $p$ with positive odd real part and positive even imaginary part.
 Write $u+\mathrm i v$ for its $(k/2)$-th power. This enumerates
 all choices up to signs and conjugation, which are handled by the
 [vertex symmetries](variable-denominators.md). The bound on $p$
-is $\lfloor\sqrt{10^9}\rfloor$.
+is $10^5$.
 
 Use
 $$
@@ -140,9 +141,9 @@ The [checker](even_cube.py) accepts a worker count and an optional
 The complete result is
 
 ~~~
-powers 1718 max factors 14 late powers 18 late rows 64 survivors 0
+powers 4825 max factors 15 late powers 48 late rows 628 survivors 0
 ~~~
 
-There are 1,718 prime powers in the enumeration, with at most
-14 distinct factors of $K$. Exactly 18 powers contribute the 64
+There are 4,825 prime powers in the enumeration, with at most
+15 distinct factors of $K$. Exactly 48 powers contribute the 628
 late rows. The last test rejects all of them.

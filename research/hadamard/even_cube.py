@@ -12,7 +12,7 @@ from flint import fmpz
 ROWS = ((1, 1, 1, 1), (1, 1, -1, -1), (1, -1, 1, -1), (1, -1, -1, 1))
 CHOICES = (0, 1, 2, 4, 8)
 ALL = (1 << 16) - 1
-LIMIT = 10**9
+LIMIT = 10**10
 
 
 def chi(value, p):

@@ -36,6 +36,7 @@ def root(x, seed):
     for j in range(1, len(x)):
         v = x[j]-sum((y[k]*y[j-k] for k in range(1, j)), ZERO)
         y.append(divide(v, 2*seed))
+    assert multiply(y, y) == x
     return y
 
 
@@ -45,6 +46,7 @@ def quotient(x, y, seed):
     for j in range(len(x)):
         v = x[j]-sum((q[k]*y[j-k] for k in range(j)), ZERO)
         q.append(divide(v, seed))
+    assert multiply(q, y) == x
     return q
 
 
