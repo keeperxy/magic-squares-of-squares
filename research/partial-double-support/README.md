@@ -13,6 +13,17 @@ $\min(e/k,f/l)<1/2$.
 The [side quadrics](common-side.md), [diagonal quartics](common-diagonal.md)
 and [unit calculation](cube.md) sharpen this to
 **$\min(e/k,f/l)<1/3$**, with no upper limit on the exponents.
+For a side, [six additional quadrics](side-quarters.md) and
+[the equality case](side-fourth.md) give a strict quarter bound.
+The strongest common result is
+$$
+                    \boxed{\min(e/k,f/l)<1/5}.
+$$
+The [side proof](side-fifths.md) uses sixteen sextics. The
+[diagonal proof](diagonal-fifths.md) uses four forms of degree
+sixteen. Both check finite coefficient identities valid for all
+input exponents, independently of the earlier third bound.
+
 For a side the [uniform bound](../double-series/height.md)
 is $\log\log x<600$, even if only the seven incident roots are
 required. A [Laurent reduction](../double-reduction/) and

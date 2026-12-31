@@ -22,7 +22,7 @@ must occur **partly** in one of its three progression gcds.
 Moreover, [neither prime power can occur in full](no-whole-power.md).
 Thus both primes still divide the quotient by all three gcds.
 For such a root the [sum of the two exponents](no-whole-power.md#two-consequences-for-multiplicities)
-is at least five, and at least eight if either exponent is one.
+is at least eight.
 There is now [an effective upper bound](two-prime-height.md)
 $\log\log x<780$ for all six ways of sharing primes, including
 arbitrary unequal exponents. This does not decide existence.
@@ -69,7 +69,9 @@ opposite. The following restrictions concern the remaining cases.
   [common argument for both locations](../single-height/)
   gives $\log\log x<150$ for a side and $<500$ for a diagonal.
   If the [same gcd carries both primes](../partial-double-support/),
-  [at least one share is below a third](../partial-double-support/cube.md).
+  [a side](../partial-double-support/side-fifths.md) and
+  [a diagonal](../partial-double-support/diagonal-fifths.md)
+  both require at least one share below a fifth.
   On a side we then have [a bound of $\log\log x<600$](../double-series/height.md)
   using just seven roots. On a diagonal the [two evaluation points](../diagonal-jets/quotient.md)
   give $\log\log x<780$ with one more midpoint. This covers

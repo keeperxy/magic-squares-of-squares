@@ -1,0 +1,123 @@
+++++  -98t -552tt -329x -488xt +86xtt +21xx +414xxt +333xxx +12tb +317ttb -604xb
+      +28xtb -98xxb -484tc -25ttc -784xc +5xtc -13xxc +698tbc -267xbc -144xtbc
+      +213xxbc +118tdf +238ttdf -39xdf +402xtdf +192xxdf +16tbdf +538xbdf
+      -200tcdf +154xcdf +2tbcdf +339xbcdf +98yd +552ytd +402yxd -236yf -476ytf
+      -234yxf -12ybd -317ytbd +161yxbd -32ybf -276yxbf +484ycd +25ytcd +369yxcd
+      +400ycf -206yxcf -698ybcd -4ybcf
+
++++-  +7716t +3948tt -3903ttt +3326x -18331xt +7885xtt -5746xx +4652xxt -9391xxx
+      +11660tb -1388ttb +14266xb +16869xtb +17472xxb -22220tc +11110ttc +934xc
+      +524xtc -11459xxc -4836tbc -2928ttbc -5982xbc -7767xtbc -3220xxbc -128tdf
+      +64ttdf -32xdf +2768xtdf -3590xxdf +2880tbdf -2304xbdf -6496xcdf
+      +1088tbcdf +2560xbcdf -11660ya +1388yta -20704yxa -7716yba -7806ytba
+      +15560yxba +4836yca +2928ytca +4794yxca +22220ybca -2880ydaf +128ybdaf
+      -1088ycdaf
+
+++-+  +5616t +9880tt -7904x -5347xt +652xtt +32000xx -8638xxt -9553xxx +20216tb
+      +762ttb +8888xb -6552xtb +13412xxb -5944tc -7622ttc +4200xc -7444xtc
+      -3620xxc +5712tbc -4672xbc -905xtbc -2540xxbc -3456taf +1712xaf +4768xtaf
+      -22308xxaf +1408tbaf +3040xbaf -10752tcaf -5216xcaf +208xbcaf -5616yd
+      -9880ytd +2928yxd -20216ybd -762ytbd +3966yxbd +5944ycd +7622ytcd
+      +8926yxcd -5712ybcd +3456ydaf -1408ybdaf +10752ycdaf
+
+++--  -24ta -196tta +674xa -33xta -212xxa -72tf +36ttf -6xtf +437xxf +144tba
+      -38ttba -244xba -496xtba -150xxba +196tbf -88ttbf -306xbf +284xtbf
+      +171xxbf -48tca +298ttca -700xca +87xtca -240xxca -212tcf +106ttcf +138xcf
+      +33xtcf +7xxcf -328tbca +142xbca +344tbcf +296xbcf -288y +220yt -38ytt
+      -29yx -293yxt +278yxx +48yb +392ytb +51yxb +656yc -328ytc +347yxc +96ybc
+      -596ytbc -209yxbc -196yaf +88ytaf -140yxaf +72ybaf -344ycaf +212ybcaf
+
++-++  +70710td -12174ttd -11889xd +49393xtd +98286xxd -2880tf -4496ttf +41552xf
+      -9640xtf -107193xxf -75030tbd -3670ttbd +34285xbd -41639xtbd -67384xxbd
+      -1472tbf -67872xbf +12800xtbf +86969xxbf +11482tca -15623xca +776xtca
+      +4732xxca -2554tbca +5771xbca -128tcdaf +6888xcdaf -141420y +24348yt
+      -72458yx -831yxt +17930yxx +150060yb +7340ytb +2210yxb +2880ydf +4496ytdf
+      +12624yxdf +1472ybdf -11482ycda +256ycaf +2554ybcda
+
++-+-  +728020t -448796tt +42393ttt +80566x -198414xt +128536xtt +420141xx
+      -103899xxt -120948xxx -692540tb +77540ttb -1003278xb +376470xtb +324529xxb
+      -352644tdf +176322ttdf -51708xdf -30169xtdf -200080xxdf +346270tbdf
+      +517929xbdf -67034tcda +16141xcda +70940tcaf -33832xcaf +93198tbcda
+      +36063xbcda -108470tbcaf -23237xbcaf +692540ya -77540yta -256218yxa
+      -728020yba +84786ytba +257592yxba -186396ycd +93198ytcd -70882yxcd
+      +216940ycf -108470ytcf +83908yxcf +134068ybcd -141880ybcf -346270ydaf
+      +352644ybdaf
+
++--+  -397032t +61612tt +445164x +93416xt +4026xtt -559667xx +181862xxt
+      +44853xxx -293468tb +61968ttb -609574xb +149940xtb +158618xxb +191640taf
+      -124476xaf -28860xtaf +259644xxaf +90600tbaf +175452xbaf -151748tcda
+      +119726xcda +174312tcdf -136260xcdf -106266tbcda -222417xbcda +146712tbcdf
+      +270180xbcdf +397032yd -61612ytd -254023yxd +293468ybd -61968ytbd
+      +45062yxbd +303496yca -190267yxca -348624ycf +240568yxcf +212532ybca
+      -293424ybcf -191640ydaf -90600ybdaf
+
++---  -81552t +36284tt +2246ttt +124520x -112502xt +24053xtt +161772xx -51090xxt
+      -33283xxx +32676tb -24072ttb +157206xb -48758xtb -13083xxb -20384taf
+      +5860ttaf -57832xaf +18018xtaf -81911xxaf +37384tbaf -87204xbaf +22272tcda
+      -14808xcda +29912xcdf -47882tbcda -9767xbcda +33048tbcdf -1164xbcdf
+      -32676ya +24072yta -13075yxa -74768yf +37384ytf -71944yxf +81552yba
+      +4492ytba +4192yxba +40768ybf -11720ytbf +26280yxbf +95764ycd -47882ytcd
+      +15153yxcd -44544ybcd -33048ycdaf
+
+-+++  +118td +656ttd +441xd -288xtd -294xxd -148ta -794tta +384xa -240xta +43xxa
+      +884tf +1032ttf -26xf -29xtf -127xxf -1044tcd -318ttcd +1116xcd +159xtcd
+      +86xxcd -78tca -1493xca +138xtca +655xxca +200tcf -1332xcf -165xtcf
+      -25xxcf +516tdaf +46xdaf -482tcdaf +409xcdaf -236y -1312yt +2134yx -334yxt
+      -34yxx +2088yc +636ytc -1650yxc +148yda +794ytda +1083yxda -884ydf
+      -1032ytdf -177yxdf -1032yaf -1035yxaf +78ycda -200ycdf +964ycaf
+
+-++-  +4068t -81348tt +39657ttt -37274x +30076xt +1103xtt -209613xx +14743xxt
+      +66810xxx +105460tc -52730ttc -2190xc -12747xtc +46706xxc -35994tda
+      +35514ttda -79081xda +1150xtda -30644xxda +36976tdf -18488ttdf +46296xdf
+      -19884xtdf +89565xxdf -15744taf +29112ttaf +43248xaf +1156xtaf +34831xxaf
+      -60498tcda +22653xcda +13072xcdf +20496tcaf -26456xcaf +71988ybd
+      -71028ytbd +15960yxbd -4068yba +79314ytba +14506yxba +31488ybf -58224ytbf
+      -17504yxbf +120996ybcd -105460ybca -40992ybcf -36976ybdaf
+
+-+-+  +72096td +5656ttd +9948xd +36538xtd +29225xxd -121048ta -24224tta -35828xa
+      +28728xta +7604xxa -25472tbf -89280xbf -896xtbf +12474xxbf -16072tcd
+      +17556ttcd -30620xcd +25628xtcd -42027xxcd +76800tca -27724xca -13928xtca
+      +5818xxca -52448tbcf +63344xbcf +33072tbdaf +55080xbdaf -144192y -11312yt
+      -13948yx -1195yxt +54152yxx +32144yc -35112ytc +10248yxc +121048yda
+      +24224ytda +28850yxda +25472ybdf -66144ybaf -76800ycda +52448ybcdf
+
+-+--  -716496tf +358248ttf +41592xf +230244xtf -245974xxf -117660tbd +93908ttbd
+      -555454xbd -53730xtbd +170260xxbd -31772tba -121242ttba -66206xba
+      +32773xtba +87447xxba +560392tcf -280196ttcf -581292xcf -6858xtcf
+      -132146xxcf -86532tbcd +528750xbcd +237500tbca +521710xbca +353868tdaf
+      +251358xdaf -276584tcdaf -195908xcdaf +63544y +210712yt -121242ytt
+      -151092yx +157273yxt -106201yxx -475000yc +237500ytc +49406yxc +117660yda
+      -93908ytda +23509yxda -707736ybdf +716496ybaf +86532ycda +553168ybcdf
+      -560392ybcaf
+
+--++  +11808t +6388tt +7264x +35651xt -7019xtt -8502xx -5956xxt -6291xxx
+      -4496tbc -1240xbc -2833xtbc +1162xxbc +8182tda +5748ttda +9427xda
+      +12948xtda -1543xxda -4340tdf -8044ttdf +1714xdf -28054xtdf -14739xxdf
+      -3824taf -11812xaf -6556xtaf +20973xxaf +10306tbcda +12969xbcda
+      -13980tbcdf -7322xbcdf -7988xbcaf -11808yd -6388ytd -17460yxd -16364ya
+      -11496yta +112yxa +8680yf +16088ytf +22968yxf +4496ybcd -20612ybca
+      +27960ybcf +3824ydaf
+
+--+-  -228t -58tt +86ttt +326x -337xt +109xtt +714xx -83xxt -378xxx -44tbc
+      +322ttbc -270xbc +89xtbc -92xxbc -56tda +110ttda +278xda -69xtda +76xxda
+      +212tdf -106ttdf -134xdf +175xtdf -483xxdf +254taf -76ttaf -163xaf +32xtaf
+      +76xxaf -64tbcda -434xbcda -188tbcdf +146xbcdf -22tbcaf +279xbcaf +112ybd
+      -220ytbd -139yxbd +228yba +172ytba +340yxba -508ybf +152ytbf -231yxbf
+      +128ycd -64ytcd -129yxcd +44yca -322ytca +466yxca +44ycf -22ytcf -27yxcf
+      -212ybdaf +188ycdaf
+
+---+  +1175684t -207344tt +347466x -745509xt +94312xtt -475519xx +65991xxt
+      +180396xxx +65580tbc +129230xbc -57063xtbc -54961xxbc -1367908tda
+      -60030ttda -224618xda +160685xtda +240053xxda +83688tbdf -136540xbdf
+      +162520tbaf -78308xbaf +145624tcdf +30652xcdf +202728tcaf -188220xcaf
+      +152716tbcda +358686xbcda -1175684yd +207344ytd +331976yxd +2735816ya
+      +120060yta -1399188yxa -167376ybf +208368yxbf -291248ycf +166192yxcf
+      -65580ybcd -305432ybca -162520ybdaf -202728ycdaf
+
+----  -26208tf +13104ttf -163120xf +29896xtf -50686xxf -35720tbd +11340ttbd
+      -16600xbd +24155xtbd +1653xxbd +58396tba -25367ttba +109640xba -29708xtba
+      +9832xxba +15400tcd -7700ttcd +49032xcd -7645xtcd +15854xxcd +70980tca
+      -12271ttca +23048xca -19600xtca +11367xxca +11872tbcf -25168xbcf
+      -47360tdaf +11584xdaf -116792y +109130yt -25367ytt +29133yx -3360yxt
+      -6322yxx -141960ybc +24542ytbc +36707yxbc +35720yda -11340ytda -23728yxda
+      +94720ybdf +26208ybaf -11872ycaf -15400ybcda

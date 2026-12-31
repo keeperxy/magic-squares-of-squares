@@ -49,19 +49,27 @@ If $\ell=1$, then the only nontrivial gcd is $p^g$. For a
 $$
           \ell=1\quad\Longrightarrow\quad k\ge7 ,
 $$
-and $k\ge16$ in the diagonal case. In particular a two-prime
-$x$ with $k+\ell<8$ must be divisible by the square of each
-of its two primes. This proves $k+\ell\ge4$ for every two-prime
-$x$. For $k+\ell=4$ the only possibility is $k=\ell=2$ and
-both primes must be shared. They cannot be shared on two
-different sides by [the separation theorem](../paired-pade/separation.md).
-The [half-power descent](../partial-double-support/halves.md)
-also excludes both in one gcd. The last pattern, on a side
-and a diagonal, is excluded by [two quadratic identities](../mixed-halves/).
-Consequently
+and $k\ge16$ in the diagonal case. More generally, we have
 $$
-                    \boxed{k+\ell\ge5.}
+                    \boxed{k+\ell\ge8.}
 $$
+
+Indeed, let $p^g$ be a shared power. If $q$ is unshared, the
+same argument gives $k\ge7$ and $\ell\ge1$. Otherwise write
+$q^h$ for the second shared power. Then $k,\ell\ge2$ and the
+location gives the following bounds.
+
+| Shared powers | Proven restriction | Lower bound for $k+\ell$ |
+|---|---|---:|
+| One [side](../partial-double-support/side-fifths.md) or one [diagonal](../partial-double-support/diagonal-fifths.md) | $\min(g/k,h/\ell)<1/5$ | 8 |
+| [Different sides](twentieth.md) | $\min(g/k,h/\ell)<1/20$ | 23 |
+| [A side and a diagonal](../mixed-lines/) | $\min(g/k,h/\ell)<1/20$ and $\max(g/k,h/\ell)<1/12$ | 34 |
+
+For example, the first row gives one exponent at least six and
+the other at least two. Equality in the bound eight can only
+occur with $(k,\ell)=(7,1)$ on one side or $(k,\ell)=(6,2)$
+on the same line, up to exchange. Every shared exponent would
+then be one. These are necessary conditions only.
 
 ## When the opposite corner is coprime
 
