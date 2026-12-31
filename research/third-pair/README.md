@@ -45,7 +45,10 @@ determines all rational points. For exponent seven the
 The
 [uniform separation theorem](../paired-pade/separation.md)
 excludes equal shares in the grid without requiring a separate
-rational-point calculation for each exponent.
+rational-point calculation for each exponent. For the curves
+themselves, [Runge's method with the other two midpoints](../pair-runge/)
+gives an explicit height bound for arbitrary exponents and up to
+seven distinct denominator primes.
 
 ## 1. Signs at the two primes
 
