@@ -41,8 +41,9 @@ integer divisible by a power of $p$ larger than its absolute value.
 Together with [the lower interval](intermediate-other.md),
 [the two exceptions](intermediate-half.md) and
 [the upper interval](intermediate-high.md), the argument
-excludes the negative sign for every $0<|m|<k$. The positive
-sign can remain only for $3k/5\le m<11k/12$.
+excludes the negative sign for every $0<|m|<k$. The [larger basis](intermediate-plus.md)
+and [subsequent intervals](intermediate-further.md#consequence-for-both-axes)
+extend the exclusion to the positive sign throughout the same range.
 
 Run from the repository root with python-flint 0.9.0 and assertions
 enabled. The output follows the lower-interval format.
