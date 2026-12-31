@@ -18,6 +18,10 @@ $$
                          \boxed{15g<k.}
 $$
 
+The [height argument](height.md) treats all remaining ratios at once.
+It gives $\log\log x<3000000$ with natural logarithms, hence effective
+finiteness in this case. The bound is far too large for enumeration.
+
 The proof removes $q^\ell$ from the denominators of **two more
 square roots**, using both side midpoints away from $x$. This
 gives an eight-column expansion at a prime above $p$. A family

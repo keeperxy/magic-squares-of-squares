@@ -37,8 +37,9 @@ opposite. The following restrictions concern the remaining cases.
 * For a partial side and a partial diagonal the
   [sign restrictions](../side-diagonal/) and
   [rational cubics](../side-diagonal/height.md) give effective
-  finiteness for comparable large ratios, including all equal
-  integral ratios greater than one.
+  finiteness for comparable large ratios. A
+  [weighted argument](../side-diagonal/weighted.md) extends the
+  bound to all equal rational ratios greater than one.
 * With only one nontrivial gcd, a side carrying just $p^g$ obeys
   [two exponent inequalities](partial-side.md). The
   [reciprocal determinant](../single-side/) strengthens them to
@@ -47,6 +48,8 @@ opposite. The following restrictions concern the remaining cases.
   $p^g\ge17$ and effective finiteness. For a diagonal the
   [two other midpoints](../diagonal-series/) give $15g<k$ for
   both signs of the [diagonal factorization](../partial-diagonal/).
+  A [four-term truncation](../diagonal-series/height.md) then
+  gives effective finiteness for that diagonal.
   If the [same gcd carries both primes](../partial-double-support/),
   each power forces a divisibility in the coordinates contributed
   by the other prime.

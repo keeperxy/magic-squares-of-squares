@@ -58,8 +58,10 @@ array, the larger fraction of an exponent shared must exceed
 [six fifths of the smaller](research/paired-pade/separation.md).
 For these two partial sides, [only finitely many configurations](research/asymmetric-sides/finiteness.md)
 are possible even with just seven of the nine squares.
-If just one prime power is shared and only on the diagonal,
-its [shared fraction is below one fifteenth](research/diagonal-series/).
+If just one prime is shared, there is an effective height bound
+both for a [side](research/single-side/height.md) and for a
+[diagonal](research/diagonal-series/height.md). In the latter case
+the [shared fraction is below one fifteenth](research/diagonal-series/).
 If the least entry is $M$, the [greatest entry](research/progression-descent/grid-height.md)
 is less than $M^{31/10}$. This uses all nine squares and three
 [exact power series calculations](research/progression-descent/grid_height.py).
@@ -200,7 +202,8 @@ in Long's research notes.
   rule out the last [limiting ratio](research/asymmetric-sides/unbounded.md).
   With a [partial side and a partial diagonal](research/side-diagonal/),
   the [height bounds](research/side-diagonal/height.md)
-  cover comparable large exponent ratios.
+  cover comparable large exponent ratios and
+  [all equal rational ratios](research/side-diagonal/weighted.md).
   With [only one nontrivial gcd on a side](research/single-side/),
   if it is a power of one prime, its share is below one sixth
   and the gcd is [at least 17](research/single-side/seven.md)

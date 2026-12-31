@@ -6,20 +6,20 @@ and natural logarithms. The [common expansion](common-branch.md)
 bounds $M=AB$ even when the exponents grow. A rational
 $S$-integral point now bounds the exponents themselves.
 
-**Theorem.** For equal integral exponents $n=m\ge2$, without
-any sign assumption,
+**Theorem.** For all equal rational exponents $n=m>1$,
+without any sign assumption,
 $$
                        \log\log x<753000 .                       \tag{1}
 $$
 More generally, set
-$\rho=\min(2n-1,2m-1)$ and $\Delta=2|n-m|$. The following
-bounds also apply to nonintegral exponents. The first two rows
-hold without a sign assumption or an ordering of $n,m$.
+$\rho=\min(2n-1,2m-1)$ and $\Delta=2|n-m|$. The first three
+rows hold without a sign assumption or an ordering of $n,m$.
 
 | Condition | Upper bound on $\log\log x$ |
 |---|---:|
 | $\rho\ge1024$, $\Delta=0$ | $753000$ |
 | $\rho\ge1024$, $\Delta\le\rho/5$ | $1943000$ |
+| $\rho<1024$, $\Delta\le10^{-60}$ | $146$ |
 | $\rho\ge4096$, $\Delta\le\rho/4$, lines 1 and 3 agree | $2433000$ |
 
 These are effective finiteness statements. They do not exclude
@@ -27,8 +27,9 @@ solutions below the bounds.
 
 ## The cubic
 
-By [the sign theorem](README.md), lines 2 and 3 cannot agree
-in these ranges, since $(n-1)/(m-1)\le1+\Delta/(\rho-1)<7/4$.
+For the rows with $\rho\ge1024$, [the sign theorem](README.md)
+excludes agreement of 2 and 3, since
+$(n-1)/(m-1)\le1+\Delta/(\rho-1)<7/4$.
 Thus lines 1 and $j$ agree for $j=2$ or 3. Let $s_1$ be the
 root at the midpoint between $z_1,z_j$, which is $y_3$ if $j=2$.
 Set
@@ -86,17 +87,20 @@ $$
     &<193031+540\log M+4050\log M_* .                           \tag{4}
  \end{aligned}
 $$
-For $j=3$ substitute $M<2^{176},2^{550},2^{704}$, respectively,
+For $j=3$ and the rows with $\rho\ge1024$, substitute
+$M<2^{176},2^{550},2^{704}$, respectively,
 from the [common expansion](common-branch.md). For $j=2$,
 the [two-side estimate](two-sides.md) excludes $n\ge m$ in the
 first two rows. For $n<m$ in the second row the
 [asymmetric estimate](asymmetric.md) gives $M<2^{700}$,
 $M_*=A<2^{500}$. These also give $\log\log x<1943000$ by (4).
 
-For integral $n=m\ge2$ the [sign theorem](README.md) forces
-agreement of 1 and 3. If $2n-1\ge1024$, the first line of
-the table applies. Otherwise the [elementary Runge bound](runge.md)
-gives $\log x=n\log M<512\cdot3400\cdot1024\log2$, hence
-$\log\log x<21$. This proves (1). Bounding $x$ bounds the
-whole primitive grid since the remaining corners are below
-$\sqrt2 x$ and the other entries are midpoints.
+For the row with $\rho<1024$ use the independent
+[weighted Laurent argument](weighted.md), which also treats
+unbounded reduced denominators. This row and the first prove
+(1). For equal integral exponents with $\rho<1024$ the
+[one-variable Runge bound](runge.md) gives the sharper
+$\log x=n\log M<512\cdot3400\cdot1024\log2$, hence
+$\log\log x<21$. Bounding $x$ bounds the whole primitive grid
+since the remaining corners are below $\sqrt2 x$ and the
+other entries are midpoints.

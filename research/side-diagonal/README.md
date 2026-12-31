@@ -55,10 +55,11 @@ For this remaining pattern the [complex Padé estimate](complex-pade.md)
 excludes $A\ge20000 B^2$ when $n$ is an integer at least 151
 and $m\le n$.
 
-For **every** rational $n=m>1$, without a sign assumption, the
-[Runge bound](runge.md) gives $AB<2^{3400RD}$ where $R/D=2n-1$
-in lowest terms. In particular each fixed equal exponent gives
-an effectively bounded problem.
+For every rational $n=m>1$, without a sign assumption, the
+[one-variable Runge bound](runge.md) gives $AB<2^{3400RD}$
+where $R/D=2n-1$ in lowest terms. The
+[weighted Laurent argument](weighted.md) gives a uniform
+bound for $2n-1<1024$ independent of the denominator.
 
 **Effective finiteness.** Using the midpoint between $z_1,z_3$,
 a [common expansion](common-branch.md) bounds $AB$ for agreement
@@ -68,15 +69,15 @@ agreement of 1 and 2 when $n<m$. Together with the
 $$
  \begin{array}{ll}
   \log\log x<753000
-    &\text{if }n=m\text{ is integral},\\
+    &\text{if }n=m>1,\\
   \log\log x<1943000
     &\text{if }\rho\ge1024,\quad 2|n-m|\le\rho/5,
  \end{array}
  \qquad \rho=\min(2n-1,2m-1).
 $$
-The second bound allows arbitrary rational exponents and either
-ordering. Both bounds use natural logarithms and leave open the
-existence of solutions below them.
+Both bounds allow arbitrary rational exponents and use natural
+logarithms. The second allows either ordering. They leave open
+the existence of solutions below them.
 
 ## 2. Two ratios and a signed norm
 
