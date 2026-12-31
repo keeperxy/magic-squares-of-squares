@@ -11,7 +11,8 @@ by the midpoint and corner identities. The proof uses a linear
 form in three logarithms in the fixed
 quadratic field. It needs no extension of that field and no
 additional midpoint condition. The bound does not establish
-nonexistence.
+nonexistence. A [weighted refinement](weighted-height.md) improves the
+bound to $x<10^{10^{29}}$.
 
 ## 1. Sizes of the two prime powers
 
