@@ -38,7 +38,9 @@ opposite. The following restrictions concern the remaining cases.
 * With only one nontrivial gcd, a side carrying just $p^g$ obeys
   [two exponent inequalities](partial-side.md). The
   [reciprocal determinant](../single-side/) strengthens them to
-  $6g<k$ and $p^g<10^6$. For a diagonal the
+  $6g<k$ and $p^g<10^6$. The [gcd seven obstruction](../single-side/seven.md)
+  and the [height bound](../single-side/height.md) give
+  $p^g\ge17$ and effective finiteness. For a diagonal the
   [two other midpoints](../diagonal-series/) give $15g<k$ for
   both signs of the [diagonal factorization](../partial-diagonal/).
   If the [same gcd carries both primes](../partial-double-support/),

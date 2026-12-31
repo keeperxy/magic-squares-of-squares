@@ -17,8 +17,13 @@ the [single-side restriction](../progression-extension/partial-side.md)
 and a reciprocal approximation related to the
 [two-side method](../paired-pade/). Removing the other prime power
 from a trace-zero expression is what makes the bound independent of
-$q^\ell$. The case of small fixed $G$ with arbitrarily large $k$
-remains open.
+$q^\ell$. A [rational cubic](height.md) then gives effective
+finiteness, with $\log\log x<240000$. The
+[half-trace numerator](square-trace.md) cannot be a square.
+At $G=7$ a [Jacobi symbol argument](rotations.md) leaves just
+two residue classes of the two exponents. An
+[elliptic projection](seven.md) rules out both, so in fact
+$17\le G<10^6$.
 
 The [Padé argument](pade.md) gives the inequalities used in §3
 and the uniform bound for $k>6g$. The [certificate](verify.py)

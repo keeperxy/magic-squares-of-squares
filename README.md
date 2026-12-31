@@ -200,7 +200,10 @@ in Long's research notes.
   after putting the larger share first.
   With [only one nontrivial gcd on a side](research/single-side/),
   if it is a power of one prime, its share is below one sixth
-  and the gcd is below a million.
+  and the gcd is [at least 17](research/single-side/seven.md)
+  and below a million. The
+  [rational cubic](research/single-side/height.md) gives an
+  effective upper bound for the whole grid in that case.
   [At most one corner](research/progression-descent/match-lifting.md)
   can have two incident progressions in the same Pell orbit.
   The [finite check](research/progression-descent/match-certificate.md)
