@@ -21,6 +21,9 @@ $$
 The [height argument](height.md) treats all remaining ratios at once.
 It gives $\log\log x<3000000$ with natural logarithms, hence effective
 finiteness in this case. The bound is far too large for enumeration.
+At the other end the [divisors of the short ratio](../single-side/diagonal.md)
+and a [finite residue certificate](../single-side/odd-diagonal.md)
+give $G\ge5329$, with $p>100000$ whenever $g$ is odd.
 
 The proof removes $q^\ell$ from the denominators of **two more
 square roots**, using both side midpoints away from $x$. This

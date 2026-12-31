@@ -25,6 +25,10 @@ two residue classes of the two exponents. An
 [elliptic projection](seven.md) rules out both. A
 [rank and reduction argument](classes.md) for the next 25
 models then gives $71\le G<10^6$.
+The [eight-gcd calculation](side-characters.md) also bounds each
+of the five remaining progression gcds by $14G^2$ in either
+orientation. A [related calculation](diagonal.md) treats a
+single partial diagonal.
 
 The [Padé argument](pade.md) gives the inequalities used in §3
 and the uniform bound for $k>6g$. The [certificate](verify.py)
