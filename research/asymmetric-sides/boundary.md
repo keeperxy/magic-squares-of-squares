@@ -20,7 +20,10 @@ and four auxiliary forms. The [limiting-ratio theorem](unbounded.md)
 and the [finite-share theorem](README.md) supply the remaining
 steps, including the reduction to this branch. Their use of
 Faltings's and Siegel's theorems means that the finiteness
-conclusion here gives no numerical height bound.
+conclusion in this argument gives no numerical height bound.
+The [absolute gcd estimate](seven-bound.md) and
+[finite-place estimate](direct-height.md) give an independent
+effective proof using the four-row inequality below.
 
 Let $A=p^g$, $B=q^h$, $\rho=2k/g-1$ and
 $\sigma=2\ell/h-1$. For every integer $n\ge2$ with
