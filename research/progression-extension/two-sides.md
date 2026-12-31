@@ -23,6 +23,9 @@ In particular this removes the equality assumption in the earlier
 [equal-fraction argument](equal-sides.md). The present proof uses
 all nine squares. It leaves arbitrarily small fractions open.
 
+The [supplementary calculation](twentieth.md) extends both cases
+to a strict upper bound of $1/20$ on the smaller fraction.
+
 ## 1. Two changes
 
 Write $P=p^k$, $Q=q^j$, $M=AB$. The trace bounds give
