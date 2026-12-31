@@ -55,6 +55,19 @@ the largest root $z_3$ to $z_3\ll x^{10/3}$ by a second square
 condition and to $z_3<5000x^{16/5}$ using an explicit polynomial
 approximation. It still requires only the seven entries.
 
+Using **all nine squares**, the [two-variable approximation](grid-height.md)
+gives $z_3<x^{31/10}$, with constant one and no lower cutoff.
+Its [exact certificate](grid_height.py) verifies three odd integer
+linear forms by power series arithmetic. The argument also proves
+that the two integer defects satisfy $D\ge28$ and $N\ge97$.
+
+At a [prime-power least corner](../least-corner-method/) two
+parallel progressions force an exact valuation $10g$ for a
+combination of second differences. The [uniform bound](../least-corner-method/uniform.md)
+removes one arbitrary prime power from the least root, and the
+[product comparison](../least-corner-method/product.md) controls
+the number of grids for a given primitive product exponent.
+
 The [six-entry height theorem](corner-height.md) uses one fewer
 midpoint, with a specified ordering. It gives the explicit bound
 $\log e<10^{38}x^2\log^6(10x)$ and at most $x^{o(1)}$

@@ -53,8 +53,9 @@ power. The [two largest](research/progression-extension/two-primes.md)
 each have at least three prime factors counted with multiplicity.
 If either has just two distinct primes, some prime power must occur
 partly in its gcd with another of the four roots. If the least
-entry is $M$, the [greatest entry](research/progression-descent/least-entry.md)
-is less than $M^{7/2}$.
+entry is $M$, the [greatest entry](research/progression-descent/grid-height.md)
+is less than $M^{31/10}$. This uses all nine squares and three
+[exact power series calculations](research/progression-descent/grid_height.py).
 
 After dividing all nine roots by their common gcd, write the center as
 $e^2$. The four offsets about the center have Gaussian indices, one row of
@@ -174,6 +175,10 @@ in Long's research notes.
   side midpoints the corners of the coefficient array.
   A [gap between the two largest roots](research/progression-extension/)
   rules out prime powers at every other corner than the least.
+  [Two parallel progressions](research/least-corner-method/) bound the
+  gcd exponents at a prime-power least root. An [absolute estimate
+  in terms of the cofactor](research/least-corner-method/uniform.md)
+  removes one whole prime power from that root.
   A [product of three Pell elements](research/progression-extension/two-primes.md)
   leads to rational-point calculations over
   [$\mathbb Q(\sqrt2)$](research/side-sextic/) and
@@ -230,8 +235,24 @@ in Long's research notes.
   rank [at least 384](research/global-descent/all-heights.md) on a
   Jacobian of dimension 321. With exactly three distinct prime divisors
   of the center root, the [lower bound is 484](research/global-descent/intermediate-pairs.md).
+  A [simultaneous specialization argument](research/geometric-extension/amplification.md)
+  raises the bound to 535 and gives 906 on the larger Jacobian
+  of dimension 769, outside finitely many grids and
+  [exceptional parameter curves](research/geometric-extension/exceptions.md).
   This rank measures rational points on the Jacobian and differs
   from the Gaussian matrix rank above.
+- [Three parallel progressions](research/corner-transformation/) in
+  either direction give points of rank at least two on the same
+  congruent number curve. If the rank is exactly two, the
+  [directional bound](research/slope-obstruction/directional.md)
+  controls the center in terms of the reduced slope.
+  On either of the two T quotients, [five marked points](research/geometric-extension/)
+  of rank at most three force $\log E<10^{55}$.
+  A [surface in a product of three elliptic curves](research/surface-differentials/)
+  gives finiteness for each fixed square class of either step.
+  The [reciprocity obstruction](research/global-reciprocity/)
+  relates the eight progression gcds to the signs of the two
+  central parametrizations.
 - [Two curves of genus three](research/aligned-curve/) would each
   have at least 56 rational points. A [right triangle test](research/aligned-curve/areas.md)
   raises the required ranks of both Jacobians. Other tests use
@@ -247,7 +268,9 @@ in Long's research notes.
   exception cannot occur. A [real quadratic descent](research/vertex-seventeen/)
   excludes denominator 17. [Matching two quartics](research/prime-vertices/)
   excludes **19 more prime denominators**, including 13, 29, 37,
-  61, 241 and 1409. This builds on Christian's arguments for
+  61, 241 and 1409. At [denominator 41](research/vertex-forty-one/)
+  a further covering of degree eight handles a surviving
+  class in the second descent. This work builds on Christian's arguments for
   [13](research/hadamard/thirteen-dyadic.md) and
   [29](research/hadamard/twenty-nine.md). His two cases for 25,
   [aligned](research/hadamard/twenty-five.md) and
