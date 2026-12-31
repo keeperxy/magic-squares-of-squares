@@ -16,8 +16,8 @@ many terms,
 In particular, for any fixed $\epsilon>0$ there are only
 finitely many septuples with
 $|\max(r,s)/\min(r,s)-2|\ge\epsilon$.
-This leaves the regime of a ratio approaching two open.
-There is no numerical height cutoff.
+The [two-gap argument](finiteness.md) rules out that remaining
+regime using only §§1–3 below. There is no numerical height cutoff.
 
 The new approximation applies to a discriminant on the surface
 $$

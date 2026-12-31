@@ -31,10 +31,14 @@ opposite. The following restrictions concern the remaining cases.
   treats all rational shares, with no bound on their denominators.
   [Sign alignment](../side-agreement/) and a
   [finite obstruction](../pair-local/) apply to additional cases.
-  Even for [seven roots](../asymmetric-sides/), along a sequence
-  of growing height both shares must tend to zero and their
-  [larger-to-smaller ratio](../asymmetric-sides/unbounded.md)
-  must tend to two.
+  Even for [seven roots](../asymmetric-sides/) the
+  [two-gap argument](../asymmetric-sides/finiteness.md)
+  gives finiteness for all shares together.
+* For a partial side and a partial diagonal the
+  [sign restrictions](../side-diagonal/) and
+  [rational cubics](../side-diagonal/height.md) give effective
+  finiteness for comparable large ratios, including all equal
+  integral ratios greater than one.
 * With only one nontrivial gcd, a side carrying just $p^g$ obeys
   [two exponent inequalities](partial-side.md). The
   [reciprocal determinant](../single-side/) strengthens them to

@@ -56,6 +56,8 @@ partly in its gcd with another of the four roots. When the two
 primes are shared partly on different sides of the coefficient
 array, the larger fraction of an exponent shared must exceed
 [six fifths of the smaller](research/paired-pade/separation.md).
+For these two partial sides, [only finitely many configurations](research/asymmetric-sides/finiteness.md)
+are possible even with just seven of the nine squares.
 If just one prime power is shared and only on the diagonal,
 its [shared fraction is below one fifteenth](research/diagonal-series/).
 If the least entry is $M$, the [greatest entry](research/progression-descent/grid-height.md)
@@ -193,11 +195,12 @@ in Long's research notes.
   [local orders](research/side-agreement/),
   [residue classes](research/pair-local/) and two reciprocal
   [Padé approximants](research/paired-pade/).
-  Even with [only seven of the roots](research/asymmetric-sides/),
-  any sequence of growing height with these two partial gcds
-  would require both shares to tend to zero and their
-  [ratio to tend to two](research/asymmetric-sides/unbounded.md)
-  after putting the larger share first.
+  With [only seven of the roots](research/asymmetric-sides/),
+  [two simultaneous truncations](research/asymmetric-sides/finiteness.md)
+  rule out the last [limiting ratio](research/asymmetric-sides/unbounded.md).
+  With a [partial side and a partial diagonal](research/side-diagonal/),
+  the [height bounds](research/side-diagonal/height.md)
+  cover comparable large exponent ratios.
   With [only one nontrivial gcd on a side](research/single-side/),
   if it is a power of one prime, its share is below one sixth
   and the gcd is [at least 17](research/single-side/seven.md)

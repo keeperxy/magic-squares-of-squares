@@ -1,4 +1,4 @@
-# Both partial side shares tend to zero
+# Two partial sides with only seven roots
 
 **Proposed proof, 2026-12-31. AI-generated and unrefereed.**
 
@@ -18,7 +18,13 @@ $$
  \end{gathered}
 $$
 
-**Theorem.** For each fixed real $R$ there are only finitely
+**Main result.** There are [only finitely many such septuples](finiteness.md)
+even with both ratios unrestricted. This page proves the first step.
+The [discriminant argument](unbounded.md) controls the cases in
+which both ratios grow. The final step uses two gaps in a single
+series and a nonvanishing argument at 2.
+
+**First step.** For each fixed real $R$ there are only finitely
 many such septuples with
 $$
                           \min(r,s)\le R .
@@ -28,8 +34,8 @@ case **both** $g/k$ and $h/\ell$ tend to zero. The primes and
 all four exponents may vary. The theorem includes the two-change
 and one-change sign patterns. The proof uses Faltings's theorem
 and Siegel's theorem and gives no numerical height cutoff.
-In that remaining regime the [limiting ratio argument](unbounded.md)
-forces the larger of $r,s$ divided by the smaller to tend to two.
+In the remaining regime a hypothetical infinite family would have
+the larger of $r,s$ divided by the smaller tending to two.
 No calculation of a lattice or residue certificate enters this proof.
 
 The hypotheses apply at either of the two largest coefficient
