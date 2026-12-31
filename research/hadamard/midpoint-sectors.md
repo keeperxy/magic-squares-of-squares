@@ -1,4 +1,4 @@
-# Two further intervals for opposite endpoint signs
+# Four further intervals for opposite endpoint signs
 
 **Proposed computer-assisted proof, AI-generated and unrefereed.**
 
@@ -9,8 +9,8 @@ opposite signs, one matching direction is absent and its partner
 is a prime power.
 
 **Theorem.** The product $L_b$ is nonsquare for
-$k/3<|m|\le3k/5$. Together with the previous calculation this
-covers $0<|m|\le3k/5$.
+$k/3<|m|\le5k/7$. Together with the previous calculation this
+covers $0<|m|\le5k/7$.
 
 ## 1. Subdivision by the ratio of the two orders
 
@@ -21,20 +21,21 @@ $$
      j=\left\lceil\frac{\max(A,B)}{\min(A,B)}\right\rceil
        =\left\lceil\frac{k+|m|}{k-|m|}\right\rceil .
 $$
-Thus $j=3$ for $k/3<|m|\le k/2$ and $j=4$ for
-$k/2<|m|\le3k/5$. Let $R=(j-1,1)$, $S=(j,1)$ when
+The four intervals $j=3,4,5,6$ have successive endpoints
+$k/3,k/2,3k/5,2k/3,5k/7$, each open on the left and closed
+on the right. Let $R=(j-1,1)$, $S=(j,1)$ when
 $A>B$, reversing the coordinates of both rays when $A<B$.
 The determinant has absolute value one. Therefore
 $$
        (A,B)=rR+sS,\quad r,s\in\mathbf Z,\quad r\ge0,\quad s\ge1 .
 $$
-We must have $A\equiv B\pmod2$, so $r$ is even for $j=3$
-and $s$ is even for $j=4$.
+We must have $A\equiv B\pmod2$, so $r$ is even for odd $j$
+and $s$ is even for even $j$.
 
-The [coefficient file](midpoint_sectors.json) contains two lists
+The [coefficient file](midpoint_sectors.json) contains four lists
 indexed by $j$ in ascending order. In each list the eight groups
 use the sign pairs $(+,+),(+,-),(-,+),(-,-)$ in order, first
-$A>B$ and then $A<B$ for each pair. The three polynomials per
+$A>B$ and then $A<B$ for each pair. The two or three polynomials per
 group use exactly the row encoding and seven basis entries of
 [the previous leading-term calculation](midpoint-opposite.md#3-leading-coefficients).
 The [verifier](midpoint_sectors.py) specifies the exponent
@@ -79,7 +80,7 @@ weights as before.
 
 For each polynomial, list all primes $p\equiv1\bmod4$ and
 pairs $r,s$ above with $p^G\le W$. The loops terminate using
-$g,l>0$ and $s\ge1$, or $s\ge2$ when $j=4$. For each prime
+$g,l>0$ and $s\ge1$, or $s\ge2$ when $j$ is even. For each prime
 write $p=c^2+d^2$ with $c$ odd and $d$ even. Up to conjugation
 $\lambda=(c+\mathrm i d)^2/p$. Use the inert-prime test from
 the preceding proof at $U=\lambda^A$ or $\lambda^{A+2B}$
@@ -118,4 +119,20 @@ inert prime used, with zeros for empty lists.
 4 6 3 56727719046717 0 0 0
 4 7 3 362298490319 0 0 0
 4 8 3 1528638187079448 3 16 47
+5 1 3 246105 0 0 0
+5 2 3 19822026 2 2 43
+5 3 3 2079092 0 0 0
+5 4 3 1274006477856 6 130458 191
+5 5 3 156372 0 0 0
+5 6 3 484199110562 3 1983 127
+5 7 3 11867542148 3 48 83
+5 8 3 895975199844805 9 3669914 239
+6 1 2 215642 0 0 0
+6 2 3 178835888 0 0 0
+6 3 3 1648196 0 0 0
+6 4 3 415174975389026300 6 4353 131
+6 5 2 10995 0 0 0
+6 6 3 201458027812 0 0 0
+6 7 3 35565703829 0 0 0
+6 8 3 81236224273095429191 3 1362 127
 ~~~

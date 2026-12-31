@@ -12,6 +12,8 @@ from midpoint_opposite import check_local, resultant
 LEADS = (
     ((2, 2), (0, 2), (4, -4), (-10, 8), (4, -4), (1, 3), (6, -8), (-4, 4)),
     ((2, 4), (-8, 4), (6, -12), (-18, 8), (6, -12), (4, 2), (8, -20), (-14, 6)),
+    ((2, 2), (-20, 6), (5, -13), (-20, 6), (4, -8), (-3, 3), (6, -18), (-18, 6)),
+    ((0, 12), (-24, 6), (4, -12), (-26, 6), (2, -2), (-2, 2), (4, -12), (-12, 4)),
 )
 
 
@@ -113,7 +115,7 @@ def verify(index, polys, lead, outer):
 
 def main():
     data = json.loads(Path(__file__).with_suffix(".json").read_text())
-    assert len(data) == len(LEADS) == 2
+    assert len(data) == len(LEADS) == 4
     for n, groups in enumerate(data):
         assert len(groups) == len(LEADS[n]) == 8
         for i, polys in enumerate(groups):

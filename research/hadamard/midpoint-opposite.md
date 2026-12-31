@@ -14,8 +14,8 @@ prime-power block $N$. The two nonmatching directions are unrestricted.
 **Theorem.** If $0<|m|\le k/3$, the product $L_b$ of the two outer
 root gcds at $1\pm a$ is nonsquare.
 
-The [next two intervals](midpoint-sectors.md) extend the range through
-$3k/5$. For $m=0$ see the earlier proofs for
+The [next four intervals](midpoint-sectors.md) extend the range through
+$5k/7$. For $m=0$ see the earlier proofs for
 [one orientation](split-y-13.md) and [the other](split-y-31.md).
 For equal endpoint signs see [the companion calculation](midpoint-equal.md).
 Here an explicit set of Laurent polynomials detects the first
