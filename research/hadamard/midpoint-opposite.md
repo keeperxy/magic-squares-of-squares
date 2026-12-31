@@ -20,8 +20,8 @@ all $5k/7<\delta m<k$ in the orientation of §1.
 The [seventh interval](midpoint-seven.md) and
 [signed-root bounds](midpoint-far.md) together extend the
 two-sided range to $0<|m|\le3k/4$.
-For $\delta=1$ the [next two intervals](midpoint-nine.md)
-also exclude $-4k/5\le m<-3k/4$.
+The [next three intervals](midpoint-nine.md) extend the two-sided
+range further to $0<|m|\le9k/11$ for both signs of $\delta$.
 For $m=0$ see the earlier proofs for
 [one orientation](split-y-13.md) and [the other](split-y-31.md).
 For equal endpoint signs see [the companion calculation](midpoint-equal.md).

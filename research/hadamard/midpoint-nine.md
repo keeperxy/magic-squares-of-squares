@@ -7,9 +7,13 @@ Use the hypotheses and notation of
 $A=k+\delta m$, $B=k-\delta m$ and $\delta=\epsilon\zeta$.
 The two nonmatching blocks are unrestricted.
 
-**Theorem.** A square $L_b$ is impossible when $\delta=1$ and
-$7A<B\le9A$. For $\sigma=1$ this follows from
-[the steep calculation](midpoint-steep.md).
+**Theorem.** A square $L_b$ is impossible when $7A<B\le10A$.
+
+For $\sigma=1$, this follows from
+[the steep calculation](midpoint-steep.md) for $\delta=1$
+and [the signed-root expansion](midpoint-far.md) for $\delta=-1$.
+Together with the previous intervals and $A>6B$ in the steep
+calculation, this gives nonsquareness for $0<|m|\le9k/11$.
 
 ## 1. Laurent certificates for $\sigma=-1$
 
@@ -19,7 +23,7 @@ $$
           (A,B)=r(1,j-1)+s(1,j),
           \qquad r=jA-B\ge0,\qquad s=B-(j-1)A\ge1.
 $$
-Since $A\equiv B\pmod2$, $s$ is even when $j=8$ and $r$
+Since $A\equiv B\pmod2$, $s$ is even when $j=8,10$ and $r$
 is even when $j=9$. Use the following leading pairs for the
 [coefficient groups](midpoint_nine.json) in file order.
 Each group uses the same row encoding and seven basis entries
@@ -29,6 +33,10 @@ as in the [original calculation](midpoint-opposite.md#3-leading-coefficients).
 |---|---|---|---|---|---|
 | 8 | 1 | $(-48,8)$ | 8 | 16 | 1198847904258601696081011073 |
 | 9 | 1 | $(-63,9)$ | 9 | 18 | 315183788657130811189472 |
+| 10 | 1 | $(-60,8)$ | 12 | 20 | 153812132046262399840161719927430778754 |
+| 8 | -1 | $(-20,4)$ | 8 | 12 | 67021020220244026 |
+| 9 | -1 | $(12,0)$ | 12 | 12 | 240621784979257592 |
+| 10 | -1 | $(12,0)$ | 12 | 12 | 50031862739294098317 |
 
 Apply the [seventh-interval tests](midpoint-seven.md) verbatim
 with the two rays above. The full-place calculation and both
@@ -74,4 +82,8 @@ and total number of interval trials.
 ~~~text
 8 1 3 1198847904258601696081011073 3 51490 507
 9 1 3 315183788657130811189472 9 82623539093 786976
+10 1 3 153812132046262399840161719927430778754 6 16911822767 930458
+8 -1 3 67021020220244026 3 1 1
+9 -1 3 240621784979257592 12 985586831 103235
+10 -1 3 50031862739294098317 3 839 51
 ~~~
