@@ -13,6 +13,12 @@ common value is at most $1/8$. The proof uses the
 and [twelve Laurent polynomials](side-run.md) for the exceptional
 identities at $1/3,1/5,1/7$.
 
+A [bivariate argument](two-sides.md) gives a stronger bound
+without requiring equal fractions. Together with the
+[single-agreement norm bound](sign-norm.md), it gives a strict
+upper bound of $1/12$ for equal fractions. The proof here provides
+an alternative route, including the seven-root calculation below.
+
 ## 1. Signs and an integer divisor
 
 Write the common fraction as $g/n$ in lowest terms, so that
