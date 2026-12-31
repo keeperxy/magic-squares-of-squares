@@ -44,14 +44,12 @@ exponent in a gcd is strictly partial.
 
 Exchange the primes and the neighbors as necessary. Write
 $A=p^g$, $B=q^h$ when present, with $0<g<k$, $0<h<\ell$.
-One shared prime can occur on a side or on the diagonal.
-Two shared primes can occur together on either kind of line,
-on the two sides, or on a side and the diagonal. These are
-exactly the following six rows.
+The location alone gives the following six patterns. The first
+one is impossible by a further application of its height bound.
 
 | $(G_1,G_2,G_3)$ | Upper bound for $\log\log x$ | Proof |
 | --- | ---: | --- |
-| $(A,1,1)$ | $150$ | [Single side](../single-height/) |
+| $(A,1,1)$ | [Excluded](../single-side/lifts.md) | [Single side bound of 150](../single-height/) |
 | $(1,1,A)$ | $500$ | [Single diagonal](../single-height/) |
 | $(AB,1,1)$ | $600$ | [Two primes on one side](../double-series/height.md) |
 | $(1,1,AB)$ | $780$ | [Two primes on one diagonal](../diagonal-jets/quotient.md) |
@@ -60,7 +58,9 @@ exactly the following six rows.
 
 The fourth row takes $A\ge B$ by relabeling the primes.
 The fifth row uses Christian's (keeperxy) bound $x<10^{10^{29}}$
-and $29\log 10+\log\log10<68$. It uses only the seven roots on
+and $29\log 10+\log\log10<68$. Also, the
+[one-change exclusion](../asymmetric-sides/one-change.md)
+forces agreement of the sides with one another. Each result uses only the seven roots on
 the three progressions after the pattern is known. An
 [independent estimate](../asymmetric-sides/height.md) gives
 $\log\log x<10^{10}$ in that row, so even without the sharper

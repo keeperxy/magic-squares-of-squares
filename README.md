@@ -55,11 +55,18 @@ each have at least three prime factors counted with multiplicity.
 If either has just two distinct primes, it must share a prime
 with another of the four roots. [Neither prime power can be
 shared in full](research/progression-extension/no-whole-power.md).
-In that case it has [at least eight prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities).
-For this two-prime root $x$, [all six ways of sharing the primes](research/progression-extension/two-prime-height.md)
+In that case it has [at least ten prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities).
+A [two-exponent argument](research/single-side/lifts.md)
+rules out sharing just one prime with a neighboring corner.
+For this two-prime root $x$, [all remaining possibilities](research/progression-extension/two-prime-height.md)
 give **$\log\log x<780$** with natural logarithms, independently
 of the center. Every root is below $\sqrt2\,x$. The bound is too
 large for enumeration and leaves existence open.
+
+For either of the two largest side midpoints, multiply the three
+gcds of its root with the other side-midpoint roots. If this
+product equals the root itself, the root has [at least five
+distinct prime divisors](research/progression-extension/four-whole.md).
 
 If the least entry is $M$, the [greatest entry](research/progression-descent/grid-height.md)
 is less than $M^{31/10}$. This uses all nine squares and three
@@ -202,19 +209,23 @@ in Long's research notes.
   A [Runge argument](research/asymmetric-sides/runge.md) makes
   the finiteness proof effective. The [weighted four-row bound](research/asymmetric-sides/weighted-height.md)
   gives $x<10^{10^{29}}$, and [at least one of the two shares](research/progression-extension/twentieth.md)
-  is below one twentieth.
+  is below one twentieth. The [remaining sign pattern](research/asymmetric-sides/one-change.md)
+  forces [both shares below two ninths](research/progression-extension/both-sides.md).
   With a [partial side and a partial diagonal](research/side-diagonal/),
   the [height bounds](research/side-diagonal/height.md)
   cover [comparable exponent ratios](research/side-diagonal/toric.md)
   of any size, including all equal rational ratios. The
   [three choices of agreeing lines](research/progression-extension/two-prime-height.md#2-the-mixed-case)
-  now give effective bounds at arbitrary ratios.
+  now give effective bounds at arbitrary ratios. Both shares are
+  [below one twentieth](research/mixed-lines/).
   With [only one nontrivial gcd on a side](research/single-side/),
   if it is a power of one prime, its share is below one sixth
   and the gcd is [at least 71](research/single-side/classes.md)
   and below a million. The
-  [rational cubic](research/single-side/height.md) gives an
-  effective upper bound for the whole grid in that case.
+  [rational cubic](research/single-side/height.md) gives a
+  first effective bound. The [sharper bound](research/single-height/)
+  combines with [congruences in two exponents](research/single-side/lifts.md)
+  to exclude the case.
   If one side carries **both primes**, a [reduction to plane
   curves](research/double-reduction/), a [boundary argument](research/double-boundary/)
   and [two series in the same variable](research/double-series/)

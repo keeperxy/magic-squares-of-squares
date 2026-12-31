@@ -43,39 +43,41 @@ the midpoints between $z_3$ and $z_1,z_2$. This proves the theorem.
 
 ## Two consequences for multiplicities
 
-If $\ell=1$, then the only nontrivial gcd is $p^g$. For a
-[side](../single-side/) we have $6g<k$, and for a
-[diagonal](../diagonal-series/) we have $15g<k$. Thus
+If $q$ is unshared, the only nontrivial gcd is $p^g$.
+The [two-exponent proof](../single-side/lifts.md) rules out
+both sides. On the [diagonal](../diagonal-series/) we have
+$15g<k$. In particular
 $$
-          \ell=1\quad\Longrightarrow\quad k\ge7 ,
+          \ell=1\quad\Longrightarrow\quad k\ge16 .
 $$
-and $k\ge16$ in the diagonal case. More generally, we have
+More generally, we have
 $$
-                    \boxed{k+\ell\ge8.}
+                    \boxed{k+\ell\ge10.}
 $$
 
-Indeed, let $p^g$ be a shared power. If $q$ is unshared, the
-same argument gives $k\ge7$ and $\ell\ge1$. Otherwise write
-$q^h$ for the second shared power. Then $k,\ell\ge2$ and the
+Indeed, in the preceding case $k+\ell\ge17$. Otherwise write
+$p^g,q^h$ for the two shared powers. Then $k,\ell\ge2$ and the
 location gives the following bounds.
 
 | Shared powers | Proven restriction | Lower bound for $k+\ell$ |
 |---|---|---:|
-| One [side](../partial-double-support/side-fifths.md) or one [diagonal](../partial-double-support/diagonal-fifths.md) | $\min(g/k,h/\ell)<1/5$ | 8 |
-| [Different sides](twentieth.md) | $\min(g/k,h/\ell)<1/20$ | 23 |
-| [A side and a diagonal](../mixed-lines/) | $\min(g/k,h/\ell)<1/20$ and $\max(g/k,h/\ell)<1/12$ | 34 |
+| [Same side](../partial-double-support/side-twentieths.md) | $\min(g/k,h/\ell)<1/20$ | 23 |
+| [Same diagonal](../partial-double-support/diagonal-sevenths.md) | $\min(g/k,h/\ell)<1/7$ | 10 |
+| [Different sides](twentieth.md) | $\min(g/k,h/\ell)<1/20$ and $\max(g/k,h/\ell)<2/9$ | 26 |
+| [A side and a diagonal](../mixed-lines/) | $\max(g/k,h/\ell)<1/20$ | 42 |
 
-For example, the first row gives one exponent at least six and
-the other at least two. Equality in the bound eight can only
-occur with $(k,\ell)=(7,1)$ on one side or $(k,\ell)=(6,2)$
-on the same line, up to exchange. Every shared exponent would
-then be one. These are necessary conditions only.
+For different sides the [one-change exclusion](../asymmetric-sides/one-change.md)
+forces two changes, so the [larger-share bound](both-sides.md)
+applies. The two exponents are at least 21 and 5, in some order.
+For the same diagonal the corresponding bounds are 8 and 2.
+Thus equality at ten requires $(k,\ell)=(8,2)$ up to exchange,
+with $g=h=1$ on the diagonal. These are necessary conditions only.
 
 ## When the opposite corner is coprime
 
-The [six-pattern theorem](two-prime-height.md) gives an upper
-bound with no requirement on $G_3$. In this section just the
-three cases with $G_3=1$ give a sharper estimate.
+The [general two-prime estimate](two-prime-height.md) gives an upper
+bound with no requirement on $G_3$. The case $G_3=1$ admits
+a sharper estimate.
 
 **Corollary.** If $x=c$ or $d$ has exactly two distinct primes
 and $G_3=1$, then, with natural logarithms,
@@ -88,13 +90,13 @@ The bound is much too large for enumeration.
 
 Indeed, the theorem leaves only strictly partial powers in
 the two neighboring gcds, at least one of which is nontrivial.
-The following three cases exhaust the possibilities.
+The [single-side exclusion](../single-side/lifts.md) requires
+both primes to be shared. Two cases remain.
 
 | Primes shared with neighbors | Upper bound for $\log\log x$ |
 | --- | ---: |
-| Only one prime | [150](../single-height/) |
 | Both in the same gcd | [600](../double-series/height.md) |
 | Both in different gcds | [68](../asymmetric-sides/weighted-height.md) |
 
-The last two estimates require just the seven roots on the
+Both estimates require just the seven roots on the
 three progressions through $x$, once the gcd pattern is given.

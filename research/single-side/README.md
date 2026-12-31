@@ -8,6 +8,10 @@ for two distinct primes. Assume that exactly one of its three
 incident progressions has a nontrivial gcd, on a side, and that
 this gcd is $G=p^g$.
 
+**Exclusion.** The [two-exponent calculation](lifts.md) rules
+out this entire case. It uses the following estimates together
+with [a finite-place height bound](../single-height/).
+
 **Theorem.** Under these assumptions,
 $$
                        6g<k,\qquad G<10^6.

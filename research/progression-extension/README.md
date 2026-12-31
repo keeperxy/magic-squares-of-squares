@@ -22,10 +22,17 @@ must occur **partly** in one of its three progression gcds.
 Moreover, [neither prime power can occur in full](no-whole-power.md).
 Thus both primes still divide the quotient by all three gcds.
 For such a root the [sum of the two exponents](no-whole-power.md#two-consequences-for-multiplicities)
-is at least eight.
+is at least ten. If only one prime is shared it must occur
+[on the diagonal](../single-side/lifts.md).
 There is now [an effective upper bound](two-prime-height.md)
-$\log\log x<780$ for all six ways of sharing primes, including
+$\log\log x<780$ for all remaining ways of sharing primes, including
 arbitrary unequal exponents. This does not decide existence.
+
+With **any number** of primes, if the product of the three
+incident gcds equals $x=c$ or $d$, then $x$ has
+[at least five distinct prime divisors](four-whole.md).
+Even without full coverage the same argument gives
+$x<19(x/G)^5$ if the product $G$ has at most three distinct primes.
 
 For $x=p^kq^\ell$ at either of these two corners, write $G_1,G_2$
 for its gcds with the two neighbors, $G_3$ for the gcd with its
@@ -45,6 +52,8 @@ opposite. The following restrictions concern the remaining cases.
   [weighted four-row argument](../asymmetric-sides/weighted-height.md)
   sharpens this to $x<10^{10^{29}}$. Moreover
   [at least one share is below one twentieth](twentieth.md).
+  The [one-change exclusion](../asymmetric-sides/one-change.md)
+  makes the [two-ninths bound on both shares](both-sides.md) unconditional.
   A [partial and a full power](../full-side-pair/)
   on different sides are impossible, again using just seven roots.
 * For a partial side and a partial diagonal the
@@ -55,13 +64,16 @@ opposite. The following restrictions concern the remaining cases.
   this uniform whenever the larger of $2k/g-1,2\ell/h-1$ is
   at most six fifths of the smaller.
   The [three sign cases](two-prime-height.md#2-the-mixed-case)
-  together cover **all** ratios.
+  together cover **all** ratios. Both shares must be
+  [below one twentieth](../mixed-lines/).
 * With only one nontrivial gcd, a side carrying just $p^g$ obeys
   [two exponent inequalities](partial-side.md). The
   [reciprocal determinant](../single-side/) strengthens them to
   $6g<k$ and $p^g<10^6$. The [elliptic exclusions](../single-side/classes.md)
   and the [height bound](../single-height/) give
-  $p^g\ge71$ and effective finiteness. For a diagonal the
+  $p^g\ge71$ and effective finiteness. A [two-exponent
+  calculation](../single-side/lifts.md) then excludes this side.
+  For a diagonal the
   [two other midpoints](../diagonal-series/) give $15g<k$ for
   both signs of the [diagonal factorization](../partial-diagonal/).
   A [four-term truncation](../diagonal-series/height.md) then
@@ -69,9 +81,8 @@ opposite. The following restrictions concern the remaining cases.
   [common argument for both locations](../single-height/)
   gives $\log\log x<150$ for a side and $<500$ for a diagonal.
   If the [same gcd carries both primes](../partial-double-support/),
-  [a side](../partial-double-support/side-fifths.md) and
-  [a diagonal](../partial-double-support/diagonal-fifths.md)
-  both require at least one share below a fifth.
+  the smaller share is [below one twentieth on a side](../partial-double-support/side-twentieths.md)
+  and [below one seventh on a diagonal](../partial-double-support/diagonal-sevenths.md).
   On a side we then have [a bound of $\log\log x<600$](../double-series/height.md)
   using just seven roots. On a diagonal the [two evaluation points](../diagonal-jets/quotient.md)
   give $\log\log x<780$ with one more midpoint. This covers

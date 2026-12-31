@@ -15,7 +15,9 @@ nontrivial gcd $G=p^g$, with $0<g<k$ and $p,q$ distinct primes.
 | [The diagonal](../diagonal-series/) | $\log\log x<500$ |
 
 For the side with $\epsilon=1$ in the notation below the bound
-is $110$. These estimates still leave individual solutions open.
+is $110$. The [two-exponent argument](../single-side/lifts.md)
+uses the side bound to rule out that case completely. The
+diagonal remains open.
 The restrictions on $G$ from the earlier arguments, including
 their computer-assisted steps, are used as inputs.
 
