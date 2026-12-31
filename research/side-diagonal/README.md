@@ -6,6 +6,11 @@ height cutoff. It gives a restriction on which lines can agree at
 both primes. The [combined height bound](../progression-extension/two-prime-height.md#2-the-mixed-case)
 covers every possible pair of exponents.
 
+The [individual bounds](../mixed-lines/mixed_individual.md) give
+$n,m>20$ for all nine roots. The [congruence exclusion](agreement-12.md)
+then rules out agreement of lines 1 and 2 at every height. Its
+seven-root version assumes $2n-1\ge39$.
+
 ## 1. The three patterns
 
 When one power is shared in full, a
