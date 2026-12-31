@@ -192,6 +192,9 @@ in Long's research notes.
   [local orders](research/side-agreement/),
   [residue classes](research/pair-local/) and two reciprocal
   [Padé approximants](research/paired-pade/).
+  With [only one nontrivial gcd on a side](research/single-side/),
+  if it is a power of one prime, its share is below one sixth
+  and the gcd is below a million.
   [At most one corner](research/progression-descent/match-lifting.md)
   can have two incident progressions in the same Pell orbit.
   The [finite check](research/progression-descent/match-certificate.md)

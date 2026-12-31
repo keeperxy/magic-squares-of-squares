@@ -39,7 +39,10 @@ gp -fq -s 160M research/third-pair/verify.gp
 For exponents five and seven the same signs give the paired
 curves of §3 using the [additional unit argument](units.md).
 For exponent five [the genus-eight proof](../fifth-pair/)
-determines all rational points. The
+determines all rational points. For exponent seven the
+[rational directions](../seventh-directions/) and
+[local images](../seventh-pair/) concern the curve itself.
+The
 [uniform separation theorem](../paired-pade/separation.md)
 excludes equal shares in the grid without requiring a separate
 rational-point calculation for each exponent.

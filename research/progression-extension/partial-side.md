@@ -20,6 +20,8 @@ $$
 In particular a second or first power of $p$ cannot occur in
 this pattern. The case of a gcd divisible by both primes has
 [separate restrictions](../partial-double-support/).
+For two distinct primes the [one-side determinant](../single-side/)
+uses the theorem below to prove $6g<k$ and $p^g<10^6$.
 
 The argument applies more generally to $x=PQ$ with $P=p^k$,
 $\gcd(P,Q)=1$ and $Q>1$, allowing $Q$ composite with arbitrarily

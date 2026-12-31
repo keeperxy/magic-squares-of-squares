@@ -32,7 +32,9 @@ opposite. The following restrictions concern the remaining cases.
   [Sign alignment](../side-agreement/) and a
   [finite obstruction](../pair-local/) apply to additional cases.
 * With only one nontrivial gcd, a side carrying just $p^g$ obeys
-  [two exponent inequalities](partial-side.md). For a
+  [two exponent inequalities](partial-side.md). The
+  [reciprocal determinant](../single-side/) strengthens them to
+  $6g<k$ and $p^g<10^6$. For a
   [diagonal](../partial-diagonal/) one of the two norm signs forces
   $p^{3g}<58p^{2k}$. If the [same gcd carries both primes](../partial-double-support/),
   each power forces a divisibility in the coordinates contributed
@@ -41,7 +43,10 @@ opposite. The following restrictions concern the remaining cases.
   an independent exclusion of $1/3$. For $1/5$ the
   [genus-eight calculation](../fifth-pair/) determines every
   rational point on the auxiliary curve and proves rank six
-  for its Jacobian.
+  for its Jacobian. The curve for $1/7$ has
+  [at least seven independent directions](../seventh-directions/)
+  and [explicit local descent images](../seventh-pair/). A
+  reciprocal pair there would force rank at least nine.
 
 Here is the more general obstruction. Choose any corner root $x$,
 write $z_1,z_2$ for its neighbors and $z_3$ for its opposite, and let
