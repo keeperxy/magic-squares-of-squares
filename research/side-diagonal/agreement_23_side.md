@@ -81,7 +81,19 @@ $$
 The two orders of $u$ over $p$ remain $\omega_p=\omega/(2c)$.
 Over $q$ they are $\omega$ in the first row and $\omega-2$
 in the second. The coefficients of the framed lists and $G_*$
-have order at least $-4j$ at index $j$ as before.
+have order at least $-4j$ at index $j$ over $p$ and in the
+first row over $q$ as before.
+
+At **both** places over $q$ in the second row, the matched
+chart has $\operatorname{ord}(m)=-1$. Write $R_*=m^2-1$.
+The constant term $G_*(0)=R_*$ has order $-2$. In contrast,
+the normalized series $G_*/R_*$ is integral since its square is
+$$
+       (1+6u/R_*-u^2/m^2)^2-4u^2/R_*^2
+$$
+and $m^{-1},R_*^{-1}$ are integral, with $q$ odd. Thus the
+coefficient of any index in the framed basis has order at
+least $-2$, as each entry contains at most one $G_*$.
 
 For curve derivatives take $\Delta=Gs\,d/ds$. It is nonzero
 at both targets, so using $\Delta^v$ in place of Taylor rows
@@ -170,10 +182,21 @@ $$
                   \end{cases}
 $$
 where $\Omega_i$ is the actual order of $u$ in §1.
-Indeed $j(\Omega_i-4)+\max(0,a_{ij})\ge N-6J_0$
-since $\omega_i-2\le\Omega_i\le\omega_i$.
-The multiplier of the Euler derivative is $G_*$ or
-$G_*/u^2$. The scalar derivative preserves each regularized
+The Euler multiplier is $G_*$ or $G_*/u^2$. At the ordinary
+charts, $\Omega_i=\omega_i$ and $N/\omega_i\le J_0$.
+Hence $j(\omega_i-4)+\max(0,a_{ij})\ge N-4J_0$.
+At the reversed target over $q$ we instead charge two units
+for the possible $G_*$ in the basis and two more per Euler
+multiplier. Euler differentiation of the normalized factors
+preserves integrality, and the term $u^{-2}$ at the second
+end is charged separately in the displayed bound. Thus
+$$
+  j(\omega-2)+\max(0,a_{qj})-2(v+1)
+       \ge N-2J_0-2(v+1)>N-6J_0 ,
+$$
+since $v<cJ_0\kappa<J_0/10$. For $j\ge J_0$ use
+$J_0\omega\ge N$ and monotonicity of $j(\omega-2)$.
+The scalar derivative preserves each regularized
 power at zero or infinity, losing the frame cost $n/2$ at
 both $q$ places. At the label $\epsilon$ the scalar parameter
 has order one at either $p$ place, and the loss is at most $k$.

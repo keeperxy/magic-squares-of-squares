@@ -38,6 +38,13 @@ c0, c1 = Q("0.17"), Q("0.262")
 assert c0 < t0 / (1 + eps) < t1 / (1 - eps) < c1
 k = Q(4, 11)
 assert 11 * k == 4 and 4 * c1 < 2
+# At each reversed diagonal place the unnormalized G has order -2.
+# Allow one basis factor and one factor per Euler multiplier.
+assert c1 * k < Q(1, 10)
+assert 2 * J + 2 * (c1 * k * J + 1) < 6 * J
+for j in (0, 1, J - 1, J, J + 1):
+    remaining = j * (omega - 2) + max(0, N - j * omega)
+    assert remaining >= N - 2 * J
 U = 1 + c1 * (2 + k * k)
 d = J * U + 44
 extra = 2 * d + 1

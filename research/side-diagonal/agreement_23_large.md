@@ -401,7 +401,7 @@ $$
        \mathcal L=\frac{\langle\log|\mathcal D_0|\rangle}
                           {2J_0 N^2}.
 $$
-Over each rational prime the two places of $K$ each have
+Over each of $p,q$ the two places of $K$ each have
 weight $1/2$ in the product formula divided by the field
 degree, including after passage to $F$. For each target
 sum (8) and (9) with weights $2tH,H$ respectively, before
