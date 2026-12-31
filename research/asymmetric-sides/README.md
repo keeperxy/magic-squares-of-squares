@@ -32,11 +32,15 @@ pattern for two partial powers. The two sides must agree with
 one another and disagree with the diagonal in the sense of §1.
 This computer-assisted argument uses only the seven roots above.
 
-For the remaining two-change pattern both slopes $2r-1,2s-1$
-[exceed 50](two-changes-range.md), using the
-[product lower bound](two-change-product.md).
-When both are at least $10^{10}$, the
-[reversed evaluations](reversed-jets.md) give $AB<2^{29}$.
+For the remaining two-change pattern the
+[combined interval bound](two-change-interval.md) gives
+$$
+                 AB>2^{30},\qquad 58<\min(2r-1,2s-1)<32768 .
+$$
+This uses [local polynomials](two-changes-range.md),
+[reversed evaluations](reversed-jets.md) with
+[sharper estimates](reversed-threshold.md), and a finite
+extension of the [product lower bound](two-change-product.md).
 
 This page proves the first step for two partial powers.
 The [discriminant argument](unbounded.md) controls the cases in
