@@ -38,6 +38,12 @@ We also give a partial result when $t$ is the diagonal.
 The same bounds hold for $\rho\ge10^7$ if $\theta\ge0.49$ and
 the midpoint in §3 has the same reduction sign at both primes.
 Only this diagonal assertion uses one additional square.
+The [opposite-sign argument](../double-diagonal/) gives the
+same bounds for $\theta\ge0.62$. The [small-share argument](../side-diagonal/small-share.md)
+applies to either sign when $\theta\le1/55$ and both powers
+are strictly partial. For $X$ on a fixed monomial section, the
+[boundary argument](../diagonal-boundary/) proves that some
+place on each geometric component is missed by the reductions.
 
 The two primes now occur in the **same** gcd. We use its ratio
 $X$ in both local expansions. The leading square root is
