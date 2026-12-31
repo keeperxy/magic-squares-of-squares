@@ -141,6 +141,19 @@ is isotropic. The call to core3 uses the reduced slots $-B,-A$.
 The optional redbal step shortens a known projective solution
 by ideal scaling and rational parametrizations through the point.
 
+If the third coordinate vanishes, redCon swaps a nonzero coordinate
+into that slot and applies the same swap to the diagonal coefficients.
+It restores the original coordinate order before returning. To test
+all six permutations of three points, run the
+[projective regression check](norm_charts.gp) in this directory.
+
+~~~sh
+gp -fq norm_charts.gp
+~~~
+
+The expected output is `Verified 36 projective reductions`. Each
+case checks both redCon and redbal against the original form.
+
 ## Adapting the routine
 
 Use towerStart with a vector of fields beginning with bnfinit(x)

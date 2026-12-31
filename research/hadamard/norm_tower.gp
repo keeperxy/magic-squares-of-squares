@@ -151,6 +151,12 @@ solve3(s,a,b)={
 
 \\ Optional projective reduction after a solution has been found.
 redCon(C,P,d,n)={
+ if(!P[3],
+    if(!P[1] && !P[2],error("redCon requires a nonzero projective point"));
+    \\ Move a nonzero coordinate to the affine denominator. Both swaps are involutions.
+    my(swap=if(P[1],[3,2,1],[1,3,2]));
+    return(vecextract(redCon(C,vecextract(P,swap),vecextract(d,swap),n),swap))
+ );
  my(w=P[3],u=P[1]/w,v=P[2]/w,M=matconcat([matid(2*n),matconcat([Mat(vector(n,j,nfalgtobasis(C,u*nfbasistoalg(C,matid(n)[,j]))));Mat(vector(n,j,nfalgtobasis(C,v*nfbasistoalg(C,matid(n)[,j]))))])]));
  my(D=denominator(M),B=mathnf(M*D),CL=B*qflll(B)/D);
  my(Q=vector(2*n,k,[nfbasistoalg(C,CL[1..n,k]),nfbasistoalg(C,CL[n+1..2*n,k]),0]));
