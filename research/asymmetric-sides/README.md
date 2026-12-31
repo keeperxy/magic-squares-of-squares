@@ -33,7 +33,7 @@ one another and disagree with the diagonal in the sense of §1.
 This computer-assisted argument uses only the seven roots above.
 
 For the remaining two-change pattern both slopes $2r-1,2s-1$
-[exceed 42](two-changes-range.md), using the
+[exceed 50](two-changes-range.md), using the
 [product lower bound](two-change-product.md).
 When both are at least $10^{10}$, the
 [reversed evaluations](reversed-jets.md) give $AB<2^{29}$.

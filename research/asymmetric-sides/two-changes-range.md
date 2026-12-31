@@ -15,10 +15,10 @@ $$
 where $p,q$ are distinct primes, $0<g<k$ and $0<h<\ell$.
 In the two-change orientation specified below,
 $$
-             \min(\rho,\sigma)\le42\quad\Longrightarrow\quad AB<2^{28}.
+             \min(\rho,\sigma)\le50\quad\Longrightarrow\quad AB<2^{28}.
 $$
 This contradicts the [lower bound](two-change-product.md), so both
-slopes exceed 42. The larger slope is unrestricted.
+slopes exceed 50. The larger slope is unrestricted.
 The two remaining midpoint equations
 of a nine-square grid do not enter.
 
@@ -235,7 +235,7 @@ $|w_3|^{\pm2}<6$. The same residue test at three now gives
 
 The consecutive strip endpoints are
 $$
-       5,6,7,8,9,11,13,15,17,20,23,26,30,36,42.
+       5,6,7,8,9,11,13,15,17,20,23,26,30,36,42,50.
 $$
 For each adjacent pair $a,b_0$ the strip covers
 $\rho\in[a,b_0]$, $\sigma\ge d+e$. Its matched square starts at
