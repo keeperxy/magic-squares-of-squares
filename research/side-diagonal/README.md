@@ -12,13 +12,17 @@ then rules out agreement of lines 1 and 2 at every height. Its
 seven-root version assumes $2n-1\ge39$.
 
 For agreement of lines 2 and 3, the [local test](agreement-23-product.md)
-gives $B>2^{33}$ with seven roots. With nine roots we obtain
-[the strict bound $m>50$](../mixed-lines/mixed_diagonal_50.md)
-and [the uniform bound $\ln\ln x<53$](agreement_23_side.md).
-For $m\ge2\cdot10^6$ the [adjusted operator](agreement_23_large.md)
-gives $B<2^{47}$ and the [prime-power test](agreement_23_power.md)
-forces $h=1$. The [reversal](agreement_23_side.md) also gives
-$A<256$ for $m\ge10^7$. All these claims are proposed results.
+gives $B>2^{33}$ with seven roots. For nine roots the proposed
+[lower slope bound](../mixed-lines/mixed_diagonal_50.md) and
+[simultaneous residue test](agreement_23_range.md) give
+$$
+         B>2^{39},\qquad 50<m<2\cdot10^6,\qquad \ln\ln x<22.
+$$
+The upper slope bound combines [distinct Taylor pairs](agreement_23_distinct.md)
+with the finite exclusion, including [higher powers](agreement_23_power.md).
+The [adjusted operator](agreement_23_large.md) provides the prior
+height bound used in the test. The [genus-one reversal](agreement_23_side.md)
+gives an independent refinement of that prior height bound.
 
 ## 1. The three patterns
 

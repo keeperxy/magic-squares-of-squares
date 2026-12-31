@@ -1,4 +1,4 @@
-# A prime diagonal gcd at large slope
+# A prime diagonal gcd below the new cutoff
 
 **Proposed computer-assisted proof, AI-generated and unrefereed.**
 
@@ -6,13 +6,16 @@ Use the full nine-root hypotheses of the
 [adjusted operator estimate](agreement_23_large.md), with
 agreement of the primitive side and the diagonal.
 
-**Theorem.** If $\ell/h\ge2\cdot10^6$, then $h=1$.
+**Theorem.** If $B<2^{39}$, then $h=1$.
 
 ## 1. Enumeration
 
-Suppose $h\ge2$. The adjusted operator estimate gives
+Suppose $h\ge2$ and $B<2^{39}$. The
+[diagonal lower bound](agreement-23-product.md),
+the uniform height corollary of the adjusted operator estimate
+and $2A^4<5B$ give
 $$
-        B=q^h<2^{47},\qquad \ln\ln x<56,\qquad A=p^g<4400 .
+        2^{33}<B=q^h<2^{39},\qquad \ln\ln x<56,\qquad A=p^g<1100 .
 $$
 Here $q\equiv1\bmod8$ and $p\equiv\pm1\bmod8$ are distinct.
 Use the [local relation](agreement-23-product.md#1-a-local-relation-for-a-unit-supported-at-the-side-prime)
@@ -24,7 +27,7 @@ $$
 at the place over $q$ where $X$ has order $h$.
 
 Write $\xi=3+2\sqrt2$. For each split prime $t$ up to
-$\lfloor\sqrt{2^{47}-1}\rfloor$, the function
+$\lfloor\sqrt{2^{39}-1}\rfloor$, the function
 $\texttt{split}$ of [mixed_common.py](../mixed-lines/mixed_common.py)
 uses an exact sieve and verifies a generator
 $\pi_t=(u+v\sqrt2)/t$ with $u^2-2v^2=t^2$, $t\nmid u$,
@@ -38,7 +41,7 @@ every $h\ge2$ in range, reducing the corresponding power of
 $\pi_q$ by powers of $\xi$ to the interval $[1,\xi)$.
 Multiplications by $\xi^{-2},\xi^{-1},1,\xi$ now suffice
 because $1/8<X<8$ and $\xi^2>8$. Keep both signs of $w$,
-discard $c\ge4B$, and try every possible $p<4400$ with
+discard $c\ge4B$, and try every possible $p<1100$ with
 $p^2\mid w$, allowing extra primes irrespective of $g$.
 
 ## 2. A congruence with bounded coefficients
@@ -49,7 +52,9 @@ $|j|=2k-g$ and $|u|<|j|+2$ as in
 In particular $|j|,|u|<2e^{56}/\ln7+2<10^{26}$.
 
 Set $m$ minimal with $M=q^m\ge2^{240}$, so $m\le60$ and
-$2m<2\ell$. Lift $\sqrt2$ from $-c/w\bmod q$ to $a$ modulo
+$m<\ell$. Indeed [the individual exponent bound](../mixed-lines/mixed_individual.md)
+gives $\ell>20h$, so $q^\ell>2^{660}$ while
+$q^m<2^{240}q<2^{260}$. Lift $\sqrt2$ from $-c/w\bmod q$ to $a$ modulo
 $M^2$, using Newton iteration. Evaluate
 $X=B/(c-wa)$ by unit division there. On units the map
 $$
@@ -84,5 +89,5 @@ The output counts powers $q^h$, admissible traces after
 reduction, and pairs of a trace with a possible side prime.
 
 ~~~text
-powers 196241 traces 459338 pairs 33738
+powers 15140 traces 35449 pairs 2549
 ~~~

@@ -51,10 +51,10 @@ def test(q, p, x, pi):
 def main():
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
-    cap = 2**47
+    cap = 2**39
     limit = isqrt(cap - 1)
     generators = split(limit)
-    sides = [(p, p * p) for p in generators if p < 4400]
+    sides = [(p, p * p) for p in generators if p < 1100]
     shifts = (mul(inverse, inverse), inverse, (1, 0), unit)
     powers = traces = matches = 0
     for q, pi in generators.items():
