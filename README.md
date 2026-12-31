@@ -57,7 +57,7 @@ with another of the four roots. [Neither prime power can be
 shared in full](research/progression-extension/no-whole-power.md).
 In that case it has [at least five prime factors with multiplicity](research/progression-extension/no-whole-power.md#two-consequences-for-multiplicities).
 For this two-prime root $x$, [all six ways of sharing the primes](research/progression-extension/two-prime-height.md)
-give **$\log\log x<10^8$** with natural logarithms, independently
+give **$\log\log x<780$** with natural logarithms, independently
 of the center. Every root is below $\sqrt2\,x$. The bound is too
 large for enumeration and leaves existence open.
 

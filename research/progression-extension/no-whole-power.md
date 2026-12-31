@@ -72,7 +72,7 @@ three cases with $G_3=1$ give a sharper estimate.
 **Corollary.** If $x=c$ or $d$ has exactly two distinct primes
 and $G_3=1$, then, with natural logarithms,
 $$
-                          \log\log x<240000.
+                          \log\log x<600.
 $$
 This is an effective finiteness result for the primitive grids
 in this case. All roots are below $2x$ by the corner equations.
@@ -84,7 +84,7 @@ The following three cases exhaust the possibilities.
 
 | Primes shared with neighbors | Upper bound for $\log\log x$ |
 | --- | ---: |
-| Only one prime | [240000](../single-side/height.md) |
+| Only one prime | [150](../single-height/) |
 | Both in the same gcd | [600](../double-series/height.md) |
 | Both in different gcds | [68](../asymmetric-sides/weighted-height.md) |
 

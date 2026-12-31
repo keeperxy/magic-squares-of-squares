@@ -2,6 +2,9 @@
 
 **2026-12-31. Proposed proof, AI-generated and unrefereed.**
 
+The [genus-three quotient](../diagonal-jets/quotient.md) sharpens
+the bound in this sign case to $\log\log x<780$.
+
 Use the [mixed hypotheses](README.md#1-the-three-patterns) with
 agreement of lines 1 and 3 and the midpoint between $z_1,z_3$.
 Let

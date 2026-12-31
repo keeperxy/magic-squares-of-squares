@@ -10,7 +10,7 @@ the four corners, with $a,d$ opposite. Put $x=c$ or $x=d$.
 
 **Theorem.** If $x$ has just two distinct prime divisors, then
 $$
-                         \boxed{\log\log x < 10^8.}
+                         \boxed{\log\log x < 780.}
 $$
 Every root in this grid is less than $\sqrt2\,x$. In particular
 there are effectively only finitely many primitive grids with
@@ -51,12 +51,12 @@ exactly the following six rows.
 
 | $(G_1,G_2,G_3)$ | Upper bound for $\log\log x$ | Proof |
 | --- | ---: | --- |
-| $(A,1,1)$ | $240000$ | [Single side](../single-side/height.md) |
-| $(1,1,A)$ | $3000000$ | [Single diagonal](../diagonal-series/height.md) |
+| $(A,1,1)$ | $150$ | [Single side](../single-height/) |
+| $(1,1,A)$ | $500$ | [Single diagonal](../single-height/) |
 | $(AB,1,1)$ | $600$ | [Two primes on one side](../double-series/height.md) |
-| $(1,1,AB)$ | $10^8$ | [Two primes on one diagonal](../diagonal-jets/) |
+| $(1,1,AB)$ | $780$ | [Two primes on one diagonal](../diagonal-jets/quotient.md) |
 | $(A,B,1)$ | $68$ | [Weighted estimates for four Padé rows](../asymmetric-sides/weighted-height.md) |
-| $(A,1,B)$ | $10^8$ | [All three choices of agreeing pair](#2-the-mixed-case) |
+| $(A,1,B)$ | $780$ | [All three choices of agreeing pair](#2-the-mixed-case) |
 
 The fourth row takes $A\ge B$ by relabeling the primes.
 The fifth row uses Christian's (keeperxy) bound $x<10^{10^{29}}$
@@ -85,7 +85,7 @@ bounds for $\log\log x$.
 
 | Pair | First range | Complementary range |
 | --- | --- | --- |
-| $1,3$ | $\min(\tau,\nu)<10^{12}$ gives [243](../mixed-bounded-i/) | $\min(\tau,\nu)\ge10^{12}$ gives [$10^8$](../side-diagonal/mixed-jets.md) |
+| $1,3$ | $\min(\tau,\nu)<10^{12}$ gives [243](../mixed-bounded-i/) | $\min(\tau,\nu)\ge10^{12}$ gives [780](../diagonal-jets/quotient.md) |
 | $1,2$ | $\tau<48$ gives [741](../mixed-bounded-ii/) | $\tau\ge48$ gives [135](../side-diagonal/unbalanced.md) |
 | $2,3$ | $m<1024$ gives [20](../mixed-bounded-iii/) | $m\ge1024$ gives [434](../side-diagonal/unbalanced.md) |
 
@@ -93,10 +93,11 @@ For the first row the smaller ratio suffices. Below the threshold,
 a Laurent polynomial involving the extra midpoint gives two
 equations. Their orders place the solution on a curve with
 a point at infinity that the arithmetic coordinates cannot
-approach together. Above it, sixteen local expansions on a
-fixed genus-five curve give an interpolation problem on a conic.
-This bounds the product $AB$. Two estimates for linear forms in
-logarithms then bound the full root $x$.
+approach together. Above it, the [genus-five curve](../side-diagonal/mixed-jets.md)
+has a genus-three quotient with eight marked points. Interpolation
+on a conic, with both signs of one midpoint as evaluation points,
+gives $AB<2^{2000}$. A logarithmic form at the smaller prime
+then bounds the full root $x$.
 
 The second and third rows require a bound on just one specified
 ratio in their first ranges. In the other ranges an approximation

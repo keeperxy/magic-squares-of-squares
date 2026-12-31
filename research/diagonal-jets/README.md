@@ -2,6 +2,9 @@
 
 **2026-12-31. Proposed proof, AI-generated and unrefereed.**
 
+The [genus-three quotient](quotient.md) uses this construction
+with both midpoint signs as targets and gives $\log\log x<780$.
+
 At either of the two largest [coefficient corners](../progression-extension/)
 of a primitive magic square of nine distinct positive squares, let
 $x$ be the corner root, $z_t$ its opposite root and $z_i,z_j$

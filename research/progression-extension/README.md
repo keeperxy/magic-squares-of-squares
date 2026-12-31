@@ -24,7 +24,7 @@ Thus both primes still divide the quotient by all three gcds.
 For such a root the [sum of the two exponents](no-whole-power.md#two-consequences-for-multiplicities)
 is at least five, and at least eight if either exponent is one.
 There is now [an effective upper bound](two-prime-height.md)
-$\log\log x<10^8$ for all six ways of sharing primes, including
+$\log\log x<780$ for all six ways of sharing primes, including
 arbitrary unequal exponents. This does not decide existence.
 
 For $x=p^kq^\ell$ at either of these two corners, write $G_1,G_2$
@@ -60,17 +60,19 @@ opposite. The following restrictions concern the remaining cases.
   [two exponent inequalities](partial-side.md). The
   [reciprocal determinant](../single-side/) strengthens them to
   $6g<k$ and $p^g<10^6$. The [elliptic exclusions](../single-side/classes.md)
-  and the [height bound](../single-side/height.md) give
+  and the [height bound](../single-height/) give
   $p^g\ge71$ and effective finiteness. For a diagonal the
   [two other midpoints](../diagonal-series/) give $15g<k$ for
   both signs of the [diagonal factorization](../partial-diagonal/).
   A [four-term truncation](../diagonal-series/height.md) then
-  gives effective finiteness for that diagonal.
+  gives effective finiteness for that diagonal. A
+  [common argument for both locations](../single-height/)
+  gives $\log\log x<150$ for a side and $<500$ for a diagonal.
   If the [same gcd carries both primes](../partial-double-support/),
   [at least one share is below a third](../partial-double-support/cube.md).
   On a side we then have [a bound of $\log\log x<600$](../double-series/height.md)
-  using just seven roots. On a diagonal the [fixed jet argument](../diagonal-jets/)
-  gives $\log\log x<10^8$ with one more midpoint. This covers
+  using just seven roots. On a diagonal the [two evaluation points](../diagonal-jets/quotient.md)
+  give $\log\log x<780$ with one more midpoint. This covers
   every instance of a single nontrivial gcd.
 * For equal shares, the [reciprocal curves](../third-pair/) give
   an independent exclusion of $1/3$. For $1/5$ the
