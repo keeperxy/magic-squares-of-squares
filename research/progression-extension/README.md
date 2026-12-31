@@ -41,8 +41,9 @@ opposite. The following restrictions concern the remaining cases.
   [sign restrictions](../side-diagonal/) and
   [rational cubics](../side-diagonal/height.md) give effective
   finiteness for comparable large ratios. A
-  [weighted argument](../side-diagonal/weighted.md) extends the
-  bound to all equal rational ratios greater than one.
+  [monomial section argument](../side-diagonal/toric.md) makes
+  this uniform whenever the larger of $2k/g-1,2\ell/h-1$ is
+  at most six fifths of the smaller.
 * With only one nontrivial gcd, a side carrying just $p^g$ obeys
   [two exponent inequalities](partial-side.md). The
   [reciprocal determinant](../single-side/) strengthens them to

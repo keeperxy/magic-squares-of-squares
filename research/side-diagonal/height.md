@@ -12,14 +12,15 @@ $$
                        \log\log x<753000 .                       \tag{1}
 $$
 More generally, set
-$\rho=\min(2n-1,2m-1)$ and $\Delta=2|n-m|$. The first three
+$\rho=\min(2n-1,2m-1)$ and $\Delta=2|n-m|$. The first four
 rows hold without a sign assumption or an ordering of $n,m$.
 
 | Condition | Upper bound on $\log\log x$ |
 |---|---:|
 | $\rho\ge1024$, $\Delta=0$ | $753000$ |
-| $\rho\ge1024$, $\Delta\le\rho/5$ | $1943000$ |
+| $\Delta\le\rho/5$ | $1943000$ |
 | $\rho<1024$, $\Delta\le10^{-60}$ | $146$ |
+| $\rho<1024$, $\Delta\le\rho/2$ | $2310$ |
 | $\rho\ge4096$, $\Delta\le\rho/4$, lines 1 and 3 agree | $2433000$ |
 
 These are effective finiteness statements. They do not exclude
@@ -27,7 +28,7 @@ solutions below the bounds.
 
 ## The cubic
 
-For the rows with $\rho\ge1024$, [the sign theorem](README.md)
+For $\rho\ge1024$ in the indicated ranges, [the sign theorem](README.md)
 excludes agreement of 2 and 3, since
 $(n-1)/(m-1)\le1+\Delta/(\rho-1)<7/4$.
 Thus lines 1 and $j$ agree for $j=2$ or 3. Let $s_1$ be the
@@ -87,7 +88,7 @@ $$
     &<193031+540\log M+4050\log M_* .                           \tag{4}
  \end{aligned}
 $$
-For $j=3$ and the rows with $\rho\ge1024$, substitute
+For $j=3$ and $\rho\ge1024$, substitute
 $M<2^{176},2^{550},2^{704}$, respectively,
 from the [common expansion](common-branch.md). For $j=2$,
 the [two-side estimate](two-sides.md) excludes $n\ge m$ in the
@@ -95,10 +96,12 @@ first two rows. For $n<m$ in the second row the
 [asymmetric estimate](asymmetric.md) gives $M<2^{700}$,
 $M_*=A<2^{500}$. These also give $\log\log x<1943000$ by (4).
 
-For the row with $\rho<1024$ use the independent
-[weighted Laurent argument](weighted.md), which also treats
-unbounded reduced denominators. This row and the first prove
-(1). For equal integral exponents with $\rho<1024$ the
+For $\rho<1024$ the [weighted Laurent argument](weighted.md)
+proves the third row. That row and the first prove (1).
+The [monomial section argument](toric.md) proves the fourth
+row and thus also the second row at $\rho<1024$. Both
+arguments allow unbounded reduced denominators.
+For equal integral exponents with $\rho<1024$ the
 [one-variable Runge bound](runge.md) gives the sharper
 $\log x=n\log M<512\cdot3400\cdot1024\log2$, hence
 $\log\log x<21$. Bounding $x$ bounds the whole primitive grid

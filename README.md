@@ -207,8 +207,8 @@ in Long's research notes.
   the finiteness proof effective.
   With a [partial side and a partial diagonal](research/side-diagonal/),
   the [height bounds](research/side-diagonal/height.md)
-  cover comparable large exponent ratios and
-  [all equal rational ratios](research/side-diagonal/weighted.md).
+  cover [comparable exponent ratios](research/side-diagonal/toric.md)
+  of any size, including all equal rational ratios.
   With [only one nontrivial gcd on a side](research/single-side/),
   if it is a power of one prime, its share is below one sixth
   and the gcd is [at least 71](research/single-side/classes.md)

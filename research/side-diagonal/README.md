@@ -64,19 +64,23 @@ bound for $2n-1<1024$ independent of the denominator.
 **Effective finiteness.** Using the midpoint between $z_1,z_3$,
 a [common expansion](common-branch.md) bounds $AB$ for agreement
 of 1 and 3. The [asymmetric estimate](asymmetric.md) treats
-agreement of 1 and 2 when $n<m$. Together with the
-[rational cubic](height.md) these give, without a sign assumption,
+agreement of 1 and 2 when $n<m$. A
+[monomial section argument](toric.md) covers comparable
+bounded exponents. Together with the [rational cubic](height.md)
+these give, without a sign assumption,
 $$
  \begin{array}{ll}
   \log\log x<753000
     &\text{if }n=m>1,\\
   \log\log x<1943000
-    &\text{if }\rho\ge1024,\quad 2|n-m|\le\rho/5,
+    &\text{if }2|n-m|\le\rho/5,\\
+  \log\log x<2310
+    &\text{if }\rho<1024,\quad 2|n-m|\le\rho/2,
  \end{array}
  \qquad \rho=\min(2n-1,2m-1).
 $$
-Both bounds allow arbitrary rational exponents and use natural
-logarithms. The second allows either ordering. They leave open
+All bounds allow arbitrary rational exponents in either ordering
+and use natural logarithms. They leave open
 the existence of solutions below them.
 
 ## 2. Two ratios and a signed norm
