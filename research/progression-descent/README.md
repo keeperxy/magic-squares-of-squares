@@ -9,7 +9,13 @@ and a Pell recurrence. The [scanner](least_scan.cpp) and a separate
 [counting program](least_counts.py) agree on 596,402,905 possible
 least roots above one, with 7,396,610,923 starting points in total.
 
-The [adjacent-corner theorem](adjacent.md) proves that in a
+The [signed norm and midpoint gap](../progression-extension/) now
+locate the only possible prime power at the least corner. At
+either of the two largest corners, [two distinct primes](../progression-extension/two-primes.md)
+require a partial common factor in an incident line. In particular
+neither of those two roots can be a product of two primes.
+
+The earlier [adjacent-corner theorem](adjacent.md) proves that in a
 primitive proper grid at least three of the four coefficient
 corner roots each have at least two distinct prime factors.
 The remaining root is composite as well. This combines the

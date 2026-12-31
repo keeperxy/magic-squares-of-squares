@@ -47,9 +47,12 @@ Even writing out that endpoint is beyond reach.
 
 A restriction independent of the center primes concerns **the four
 entries halfway along the sides** of the magic square. In a primitive
-solution their positive square roots must all be composite. At least
-[three of those four roots](research/progression-descent/adjacent.md)
-must each have two or more distinct prime factors. If the least
+solution their positive square roots must all be composite.
+[Only the smallest](research/progression-extension/) can be a prime
+power. The [two largest](research/progression-extension/two-primes.md)
+each have at least three prime factors counted with multiplicity.
+If either has just two distinct primes, some prime power must occur
+partly in its gcd with another of the four roots. If the least
 entry is $M$, the [greatest entry](research/progression-descent/least-entry.md)
 is less than $M^{7/2}$.
 
@@ -169,6 +172,12 @@ in Long's research notes.
   give the composite-root restrictions and a way to search by the
   least entry. Rearranging the entries as $E+iA+jB$ makes the four
   side midpoints the corners of the coefficient array.
+  A [gap between the two largest roots](research/progression-extension/)
+  rules out prime powers at every other corner than the least.
+  A [product of three Pell elements](research/progression-extension/two-primes.md)
+  leads to rational-point calculations over
+  [$\mathbb Q(\sqrt2)$](research/side-sextic/) and
+  [$\mathbb Q(\sqrt{17})$](research/diagonal-seventeen/).
   [At most one corner](research/progression-descent/match-lifting.md)
   can have two incident progressions in the same Pell orbit.
   The [finite check](research/progression-descent/match-certificate.md)
