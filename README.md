@@ -27,12 +27,13 @@ searches can live here without changing the project identity.
 ## Current results
 
 **The general existence problem remains open.** A
-[search by the least root](research/progression-descent/least-scan.md)
-gives the proposed lower bound **$10^{20}$ for every entry**, with
-strict inequality. It excludes even a seven-entry configuration for
-all least roots through $10^{10}$. A polynomial bound on the other
-entries makes this finite without imposing a separate cutoff on the
-center. The computation builds on [Morgenstern's Pell search](http://multimagie.com/MorgensternMssSmallestEntry.pdf).
+[search by the least root](research/progression-descent/grid-scan.md)
+gives the proposed strict lower bound **$10^{24}$ for every entry**
+of a full grid. The [seven-entry search](research/progression-descent/least-scan.md)
+also excludes a weaker configuration for all least roots through
+$10^{10}$. A polynomial bound on the other entries makes both
+computations finite without a separate cutoff on the center.
+They build on [Morgenstern's Pell search](http://multimagie.com/MorgensternMssSmallestEntry.pdf).
 
 The [general height bound](research/global-height/) uses Lavault's
 geometry and a dimension argument from the same arithmetic library.

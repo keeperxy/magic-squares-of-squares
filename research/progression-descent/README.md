@@ -3,8 +3,14 @@
 **2026-12-29. Proposed AI-generated proofs.**
 Unrefereed. The unrestricted existence problem remains open.
 
-The [least-root search](least-scan.md) excludes every grid with an
-entry at most $10^{20}$. It uses the seven-root height theorem below
+The [full-grid search](grid-scan.md) excludes every grid with an
+entry at most $10^{24}$. Its [scanner](grid_scan.cpp) tested the
+remaining squares for pairs of Pell progressions, with 13,525,388
+exact checks after eight modular tests.
+
+The [seven-root search](least-scan.md) excludes even the weaker
+configuration with least entry at most $10^{20}$.
+It uses the seven-root height theorem below
 and a Pell recurrence. The [scanner](least_scan.cpp) and a separate
 [counting program](least_counts.py) agree on 596,402,905 possible
 least roots above one, with 7,396,610,923 starting points in total.

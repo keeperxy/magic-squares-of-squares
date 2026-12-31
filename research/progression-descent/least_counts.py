@@ -1,4 +1,4 @@
-"""Independent counts for least_scan.cpp using a prime-counting sieve."""
+"""Independent counts for least_scan.cpp and grid_scan.cpp using a prime-counting sieve."""
 from bisect import bisect_right
 from math import isqrt
 import sys
@@ -62,8 +62,8 @@ def counts(bound):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or not 2 <= int(sys.argv[1]) <= 10**10:
-        sys.exit("Usage: python3 least_counts.py upper  (2 <= upper <= 10^10)")
+    if len(sys.argv) != 2 or not 2 <= int(sys.argv[1]) <= 10**12:
+        sys.exit("Usage: python3 least_counts.py upper  (2 <= upper <= 10^12)")
     x = int(sys.argv[1])
     primes, roots, seeds, cubes = counts(x)
     print("Split primes through upper:", primes)
