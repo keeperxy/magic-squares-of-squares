@@ -35,8 +35,10 @@ up to 400 are $73,241,337$. More generally a fixed short ratio
 restricts all five remaining gcds to divisors of explicit small
 integers. The [single side](side-characters.md) admits similar tests.
 
-**Consequence.** Every single partial diagonal has $G\ge5329$.
-Section 6 proves this for even $g$. A separate
+**Consequence.** Every single partial diagonal has $G\ge7921$.
+Section 6 gives $G\ge5329$ for even $g$, and
+[matching the comparison characters](matching.md) excludes $73^2$.
+A separate
 [finite certificate for odd $g$](odd-diagonal.md) gives the
 stronger $p>100000$ in that case.
 

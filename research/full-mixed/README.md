@@ -7,16 +7,19 @@ $$
  x^2+z_i^2=2y_i^2\quad(i=1,2,3),\qquad
  z_1^2+z_2^2=x^2+z_3^2,\qquad z_3<x .
 $$
-Write $G_i=\gcd(x,z_i)$ and assume
+Write $G_i=\gcd(x,z_i)$. For positive integer exponents $k,\ell,g$
+assume
 $$
  x=p^k q^\ell,\qquad A=p^g,\qquad B=q^\ell,\qquad
- 0<g<k,\quad \ell\ge1,\quad p,q\text{ distinct primes}.
+ g<k,\quad p,q\text{ distinct primes}.
 $$
 
 * **Full side.** The pattern $(G_1,G_2,G_3)=(B,1,A)$ is impossible.
-* **Full diagonal.** For $(G_1,G_2,G_3)=(A,1,B)$ we obtain
-  $2A^4/5<B$ and $B^2<p^{2k-g}<297 A^2 B^2$,
-  together with a divisor condition in §3.
+* **Full diagonal.** For $(G_1,G_2,G_3)=(A,1,B)$ there are
+  [only finitely many septuples](full-diagonal.md), with
+  $\log\log x<10^7$ using natural logarithms.
+  The elementary argument below gives $2A^4/5<B$ and
+  $B^2<p^{2k-g}<99 A^2 B^2$.
 
 These statements apply at either $x=c$ or $d$ in the
 [two-prime problem](../progression-extension/two-primes.md).
@@ -28,6 +31,7 @@ and bound two real coordinates together.
 ## 1. Two kinds of coordinate divisibility
 
 Let $i$ be the index with $G_i=A$ and $j$ the one with $G_j=B$.
+In fact $G_2=1$ follows by reducing the corner identity at $p,q$.
 Since $G_2=1$, the second midpoint equation forces $x$ odd and
 makes $2$ a square modulo both primes. Thus $p,q\ge7$.
 At the prime shared with $z_3$, the corner identity also makes
@@ -187,13 +191,37 @@ $$
  C(R)+3=2C(s)C(u),\qquad ac+2bd+3AN=2e\,c/B^2 .
 $$
 In particular $F=c/B^2$ is a positive odd integer dividing
-$2bd+3AN$. Squaring and reducing modulo $F$ gives
+$2bd+3AN$. It is not a square. Otherwise $c=M^2$ for
+$M\ge B$, and the factorization in §1 gives $N=2M\pm1$,
+contradicting $M^2<3N$. Since (2) gives $\gcd(c,N)=1$, the
+factorization works for any odd $M$ when $N$ is a prime power.
+Squaring the congruence
+$2bd\equiv-3AN\pmod F$ gives
 $-2b^2 N^2\equiv 9A^2N^2\pmod F$ by $2d^2=c^2-N^2$.
 Hence
 $$
  F\mid a^2+8A^2=(3a-4b)(3a+4b),\qquad N<F B^2<3N .
 $$
-Here $C(u),C(R)<3$, so $C(t)=2C(R)C(u)-C(Ru)<17$ and
-$N<297 A^2 B^2$. This upper bound is compatible with $B^2<N$.
+In fact $F\equiv3a\pm4b\bmod16$ for both signs. All seven
+roots are odd by the midpoint equations modulo four. Thus
+$C(R)\equiv3\bmod16$ and $D(R)\equiv2\bmod4$, using odd
+denominators. The latter means that exactly one of the even
+integers $b,d$ is $2\bmod4$, since $AN D(R)=ad+bc$.
+Hence $aF\equiv ac\equiv3\bmod16$ by $AN\equiv B^2\equiv1\bmod16$.
+Also $a(3a\pm4b)=3A^2+2b(3b\pm2a)\equiv3\bmod16$.
+
+Here $1<C(u),C(R)<3$, so $C(t)=2C(R)C(u)-C(Ru)<6C(u)-1<17$.
+Retaining the factor $C(u)=c/N$ gives
+$$
+ \frac{N}{A^2 B^2}
+     =\frac{F}{A^2 C(u)}
+     \le\frac{C(t)^2+8}{C(u)}
+     <36C(u)-12+\frac9{C(u)}<99 ,
+$$
+where the last expression is increasing on $[1,3]$.
+This bound is compatible with $B^2<N$. The
+[seven-root finiteness proof](full-diagonal.md) uses the square
+of $(u+u^{-1})(s-s^{-1})$ to eliminate $q$.
 For nine roots, the [two further midpoints](../side-diagonal/full-diagonal.md)
-give $B^4<8AN$, which closes this case.
+give $B^4<8AN$. Thus $B^2<792A^3$ and $A^8<25B^2/4$,
+which would imply $A^5<4950<7^5$.

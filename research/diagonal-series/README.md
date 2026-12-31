@@ -24,6 +24,8 @@ finiteness in this case. The bound is far too large for enumeration.
 At the other end the [divisors of the short ratio](../single-side/diagonal.md)
 and a [finite residue certificate](../single-side/odd-diagonal.md)
 give $G\ge5329$, with $p>100000$ whenever $g$ is odd.
+[A comparison of three exponent classes](../single-side/matching.md)
+then raises the general lower bound to $G\ge7921$.
 
 The proof removes $q^\ell$ from the denominators of **two more
 square roots**, using both side midpoints away from $x$. This
