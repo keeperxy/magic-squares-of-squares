@@ -36,7 +36,9 @@ forces sharing at 7.
 The [eight-gcd argument](characters.md) further shows that for
 a single shared prime $p\le100000$, the shared line must be a side.
 In the right table below its norm sign must be $\nu=+1$. The
-unshared primes may have any positive exponents. If $7\parallel x$
+unshared primes may have any positive exponents. At $p=17$ the
+[rank-one argument](seventeen.md) also rules out the remaining
+right-table quotient. The left table at 17 is open. If $7\parallel x$
 and no prime is partially shared, [the second shared power](../three-squarefree-two/)
 must be on the diagonal.
 

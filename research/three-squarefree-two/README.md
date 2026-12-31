@@ -39,6 +39,15 @@ powers to vary even with an arbitrary cofactor. The
 $O_\epsilon(Y^{1/3+\epsilon})$ across **all** three-prime
 cases, allowing arbitrary partial sharing.
 
+There are also height bounds with an **arbitrary cofactor**.
+For $x=Mp^kq^\ell$, with $p,q$ distinct and prime to $M$,
+suppose $p$ is strictly partially shared. If $q$ is shared in
+full, then [the two orientations](full-height.md) give
+$x<2^{43}M^{24}$. If $q$ is free, [the approximation argument](free-height.md)
+gives $\log x<(2M)^{2\cdot10^9}$. For any number of primes,
+[alignment of the three orders](full-short.md) gives additional
+height and counting bounds.
+
 **If $7\parallel x$ and there is no partial sharing**, at least
 two primes must be shared by [the exclusion at seven](../three-squarefree-one/).
 Three are impossible. Name $P=7$ and let $Q$ be the other shared

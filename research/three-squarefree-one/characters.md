@@ -259,6 +259,9 @@ and square shared gcds are outside this finite assertion.
 
 ## 5. The remaining side quotient at 17
 
+The [rank-one argument](seventeen.md) excludes the quotient
+derived here. This completes the **right** sign table at 17.
+
 Take the right table with $g=P=17$ and $h=d$. Invert both lines
 if necessary so that $\tau>1$. Write $u+v\sqrt2=(a+b\sqrt2)^2$
 as in §4. From $a^2-2b^2=\pm289$ and $a^2+2b^2<4\cdot289$
